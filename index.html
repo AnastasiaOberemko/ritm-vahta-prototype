@@ -1,0 +1,726 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f1e8">
+  <title>Ритм — планировщик вахты</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+:root {
+  --bg: #edf6fa;
+  --surface: #f9fcfe;
+  --surface-strong: #ffffff;
+  --ink: #183448;
+  --muted: #718897;
+  --line: #d8e5eb;
+  --green: #238eb7;
+  --green-2: #42b6d4;
+  --green-light: #d8eff7;
+  --orange: #f2b84b;
+  --orange-light: #fff0ce;
+  --night: #2d3b78;
+  --night-light: #e2e7f7;
+  --cyan-light: #d9f0f6;
+  --shadow: 0 14px 40px rgba(28, 91, 119, .09);
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; background: #d9e8ee; color: var(--ink); font-family: "Manrope", sans-serif; }
+button, input, select { font: inherit; }
+button { color: inherit; }
+body { display: flex; justify-content: center; }
+.app-shell { width: min(100%, 760px); min-height: 100vh; background: var(--bg); position: relative; box-shadow: 0 0 60px rgba(25, 73, 96, .14); }
+.topbar { height: 78px; padding: max(17px, env(safe-area-inset-top)) 20px 10px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(16px); }
+.profile-button { width: 40px; height: 40px; border-radius: 50%; border: 0; background: var(--green); color: white; font-weight: 700; }
+.topbar-title { text-align: center; display: flex; flex-direction: column; line-height: 1.2; }
+.topbar-title span { color: var(--green); font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .12em; }
+.topbar-title strong { font-size: 15px; }
+.icon-button { width: 40px; height: 40px; display: grid; place-items: center; border: 0; background: transparent; position: relative; }
+.icon-button svg { width: 23px; fill: none; stroke: var(--ink); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.icon-button i { position: absolute; width: 7px; height: 7px; border-radius: 50%; background: var(--orange); right: 6px; top: 5px; border: 2px solid var(--bg); }
+main { padding-bottom: 104px; }
+.screen { display: none; padding: 18px 20px 30px; animation: fadeIn .24s ease; }
+.screen.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } }
+h1, h2, p { margin: 0; }
+h1 { font-size: 32px; letter-spacing: -.04em; }
+h2 { font-size: 21px; letter-spacing: -.03em; }
+.eyebrow { font-size: 10px; line-height: 1.3; font-weight: 800; letter-spacing: .14em; color: var(--muted); }
+.date-row, .year-title-row, .tasks-title-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+.date-row .eyebrow, .year-title-row .eyebrow, .tasks-title-row .eyebrow { margin-bottom: 3px; }
+.weather-chip { border: 0; background: rgba(255,255,255,.58); border-radius: 14px; padding: 10px 13px; font-weight: 700; box-shadow: inset 0 0 0 1px rgba(255,255,255,.8); }
+.rotation-card { border-radius: 24px; padding: 21px; background: linear-gradient(135deg, #258eb8 0%, #176e9c 100%); color: white; box-shadow: 0 16px 30px rgba(28,118,158,.24); overflow: hidden; position: relative; }
+.rotation-card:after { content: ""; width: 180px; height: 180px; border-radius: 50%; position: absolute; right: -75px; top: -80px; background: rgba(255,255,255,.06); }
+.rotation-card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; position: relative; z-index: 1; }
+.status-pill { display: inline-flex; align-items: center; gap: 7px; background: rgba(255,255,255,.13); border: 1px solid rgba(255,255,255,.15); border-radius: 99px; padding: 6px 10px; font-size: 11px; font-weight: 700; }
+.status-pill i { width: 7px; height: 7px; background: #e4bf6d; border-radius: 50%; }
+.rotation-card h2 { font-size: 22px; margin-top: 15px; }
+.rotation-card p { color: rgba(255,255,255,.7); font-size: 12px; margin-top: 4px; }
+.rotation-ring, .hours-ring { border-radius: 50%; display: grid; place-items: center; background: conic-gradient(#e5c47c calc(var(--progress) * 1%), rgba(255,255,255,.14) 0); flex: 0 0 auto; }
+.rotation-ring { width: 82px; height: 82px; }
+.rotation-ring:before, .hours-ring:before { content: ""; position: absolute; border-radius: 50%; background: var(--green); }
+.rotation-ring:before { width: 68px; height: 68px; background: #217fa9; }
+.rotation-ring div { z-index: 1; display: flex; flex-direction: column; text-align: center; }
+.rotation-ring strong { font-size: 17px; }.rotation-ring small { font-size: 9px; opacity: .66; }
+.progress-track { height: 4px; background: rgba(255,255,255,.15); border-radius: 10px; margin-top: 20px; overflow: hidden; }
+.progress-track span { display: block; height: 100%; background: #e6c173; border-radius: inherit; }
+.rotation-footer { margin-top: 8px; display: flex; justify-content: space-between; font-size: 10px; color: rgba(255,255,255,.55); }
+.rotation-footer strong { color: rgba(255,255,255,.8); font-weight: 600; }
+.coach-card { margin-top: 14px; padding: 16px; display: flex; gap: 13px; background: #e3f2f8; border: 1px solid #c5e1ec; border-radius: 20px; transition: .2s; }
+.coach-card.hidden { display: none; }
+.coach-icon { width: 34px; height: 34px; border-radius: 11px; display: grid; place-items: center; background: #f7fcff; color: #238eb7; flex: 0 0 auto; }
+.coach-copy { flex: 1; }
+.coach-heading { display: flex; align-items: center; justify-content: space-between; }
+.coach-heading strong { font-size: 13px; }.coach-heading button { border: 0; background: transparent; font-size: 20px; color: #9b875f; line-height: 1; }
+.coach-copy p { font-size: 12px; line-height: 1.5; color: #526f7f; margin-top: 5px; }
+.coach-actions { display: flex; align-items: center; gap: 15px; margin-top: 11px; }
+.primary-small, .text-small { border: 0; font-size: 11px; font-weight: 700; }
+.primary-small { color: white; background: var(--green); border-radius: 9px; padding: 7px 13px; }
+.text-small { background: transparent; color: #6e695d; }
+.section-heading { margin: 25px 0 12px; display: flex; align-items: flex-end; justify-content: space-between; }
+.section-heading .eyebrow { margin-bottom: 2px; }
+.section-heading.compact { margin-top: 24px; }
+.text-button { border: 0; background: transparent; color: var(--green); font-size: 12px; font-weight: 700; }
+.timeline { position: relative; }
+.timeline:before { content: ""; position: absolute; left: 56px; top: 24px; bottom: 30px; width: 1px; background: #cadce4; }
+.timeline-item { min-height: 76px; display: grid; grid-template-columns: 43px 15px 1fr; gap: 7px; align-items: start; }
+.timeline-item time { padding-top: 17px; font-size: 11px; color: var(--muted); font-weight: 700; }
+.timeline-dot { width: 7px; height: 7px; margin: 20px 0 0 4px; background: #91acb8; border: 2px solid var(--bg); border-radius: 50%; z-index: 1; box-sizing: content-box; }
+.timeline-item.night .timeline-dot { background: var(--night); box-shadow: 0 0 0 3px rgba(45,59,120,.13); }
+.timeline-item article { min-height: 62px; display: flex; align-items: center; gap: 11px; padding: 9px 11px; background: rgba(255,255,255,.64); border: 1px solid rgba(255,255,255,.9); border-radius: 16px; }
+.timeline-item.shift.night article { background: linear-gradient(100deg, #eef0fb 0%, #e2e7f7 100%); border-color: #cbd2ed; box-shadow: inset 4px 0 0 var(--night); }
+.timeline-item.shift.day article { background: linear-gradient(100deg, #fff8e8 0%, #fff0ce 100%); border-color: #f1daa5; box-shadow: inset 4px 0 0 var(--orange); }
+.timeline-item article > div:nth-child(2) { flex: 1; }
+.timeline-item article strong { display: block; font-size: 13px; }
+.timeline-item article p { font-size: 10px; color: var(--muted); margin-top: 3px; }
+.timeline-item.done article { opacity: .57; }
+.item-icon { width: 36px; height: 36px; border-radius: 11px; display: grid; place-items: center; font-size: 16px; flex: 0 0 auto; }
+.item-icon.warm { background: #fff0ce; }.item-icon.cyan { background: var(--cyan-light); color: var(--green); }.item-icon.night-icon { background: var(--night); color: white; }
+.check-button, .large-check { border: 1.5px solid #cbd1cc; background: transparent; color: transparent; border-radius: 50%; display: grid; place-items: center; font-weight: 800; }
+.check-button { width: 23px; height: 23px; font-size: 10px; }
+.check-button.checked, .large-check.checked { color: white; background: var(--green); border-color: var(--green); }
+.duration-badge { background: var(--night); color: white; border-radius: 9px; padding: 5px 7px; font-size: 9px; font-weight: 800; }
+.outline-button { border: 1px solid #cdd2cc; background: rgba(255,255,255,.35); border-radius: 12px; padding: 9px 12px; font-size: 11px; font-weight: 700; }
+.legend { display: flex; flex-wrap: wrap; gap: 13px; font-size: 10px; color: var(--muted); margin: -5px 0 17px; }
+.legend span { display: flex; align-items: center; gap: 5px; }
+.legend i { width: 9px; height: 9px; border-radius: 3px; display: inline-grid; place-items: center; font-style: normal; font-size: 8px; }
+.legend .work { background: var(--orange); color: #6c4a0b; font-size: 6px; }.legend .home { background: #dce8ed; }.legend .travel { background: #ed7864; }.legend .night-legend { background: var(--night); color: white; width: 11px; height: 11px; }
+.next-change-card, .forecast-card { background: var(--surface); border: 1px solid rgba(255,255,255,.8); box-shadow: var(--shadow); padding: 15px; border-radius: 18px; display: flex; align-items: center; gap: 13px; }
+.plane-icon, .forecast-icon { width: 41px; height: 41px; border-radius: 13px; display: grid; place-items: center; background: var(--orange-light); color: #b96a20; font-size: 20px; }
+.next-change-card div:last-child, .forecast-card div:last-child { display: flex; flex-direction: column; }
+.next-change-card small, .forecast-card small { color: var(--muted); font-size: 8px; font-weight: 800; letter-spacing: .1em; }
+.next-change-card strong, .forecast-card strong { font-size: 14px; margin-top: 3px; }
+.next-change-card p, .forecast-card p { font-size: 10px; color: var(--muted); margin-top: 2px; }
+.months-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 16px; }
+.month-card { background: rgba(255,255,255,.42); border: 1px solid rgba(255,255,255,.72); border-radius: 13px; padding: 8px; cursor: pointer; }
+.month-card.current { outline: 2px solid var(--green); background: var(--surface); }
+.month-card h3 { font-size: 10px; margin: 0 0 6px; text-transform: uppercase; }
+.mini-week, .mini-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 1px; }
+.mini-week span { font-size: 5px; text-align: center; color: #9aa39e; }
+.mini-days i { display: grid; place-items: center; aspect-ratio: 1; border-radius: 2px; font-size: 5.5px; font-style: normal; color: #66726d; }
+.mini-days i.empty { visibility: hidden; }.mini-days i.work-day { background: var(--orange); color: #5e4311; font-weight: 800; }.mini-days i.travel-day { background: #ed7864; color: white; }.mini-days i.night-day { background: var(--night); color: white; box-shadow: inset 0 0 0 1px #5968a0; }.mini-days i.night-day:after { content: "☾"; color: #dce2ff; position: absolute; transform: translate(3px,-3px); font-size: 4px; }
+.year-summary { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 14px; background: var(--surface); border-radius: 18px; padding: 16px 8px; }
+.year-summary div { text-align: center; border-right: 1px solid var(--line); }.year-summary div:last-child { border: 0; }
+.year-summary .day-summary strong { color: #be7d0c; }
+.year-summary .night-summary strong { color: var(--night); }
+.year-summary strong { display: block; font-size: 16px; }.year-summary span { display: block; font-size: 8px; color: var(--muted); margin-top: 2px; }
+.round-add { border: 0; width: 40px; height: 40px; border-radius: 50%; background: var(--green); color: white; font-size: 24px; box-shadow: 0 8px 18px rgba(35,142,183,.22); }
+.segmented, .period-switch { background: rgba(215,230,236,.78); border-radius: 13px; padding: 4px; display: grid; gap: 3px; }
+.segmented { grid-template-columns: repeat(3, 1fr); margin-bottom: 14px; }
+.segmented button, .period-switch button { border: 0; background: transparent; border-radius: 10px; padding: 9px; font-size: 11px; color: var(--muted); font-weight: 700; }
+.segmented button.active, .period-switch button.active { background: var(--surface-strong); color: var(--ink); box-shadow: 0 2px 8px rgba(31,50,43,.07); }
+.focus-card { border-radius: 19px; padding: 16px; background: linear-gradient(135deg, #258eb8, #176e9c); color: white; margin-bottom: 18px; }
+.focus-top { display: flex; justify-content: space-between; color: rgba(255,255,255,.62); font-size: 8px; font-weight: 800; letter-spacing: .08em; }
+.focus-card > strong { display: block; font-size: 14px; margin-top: 10px; }
+.focus-progress { margin-top: 13px; height: 4px; border-radius: 10px; background: rgba(255,255,255,.15); }.focus-progress span { display: block; width: 33%; height: 100%; background: #e5c47c; border-radius: inherit; }
+.task-row { display: flex; align-items: center; gap: 12px; background: rgba(255,255,255,.44); padding: 13px 10px; border-bottom: 1px solid var(--line); }
+.task-row:first-child { border-radius: 16px 16px 0 0; }.task-row:last-child { border: 0; border-radius: 0 0 16px 16px; }
+.task-row.completed > div { opacity: .45; text-decoration: line-through; }
+.large-check { width: 26px; height: 26px; flex: 0 0 auto; }
+.task-row > div { flex: 1; }.task-row strong { font-size: 13px; }.task-row p { font-size: 9px; color: var(--muted); margin-top: 5px; }
+.tag { display: inline-flex; padding: 3px 6px; border-radius: 6px; margin-right: 5px; font-size: 8px; font-weight: 700; }
+.tag.important { background: #f8e4d8; color: #a85a34; }.tag.shift-tag { background: var(--green-light); color: var(--green); }.tag.home-tag { background: #e2edf2; color: #607987; }
+.more-button { border: 0; background: transparent; color: #a5aaa7; letter-spacing: .05em; }
+.future-heading { display: flex; justify-content: space-between; margin: 22px 4px 8px; font-size: 9px; letter-spacing: .1em; font-weight: 800; color: var(--muted); }
+.simple-list-row { width: 100%; border: 0; border-bottom: 1px solid var(--line); background: transparent; display: flex; align-items: center; justify-content: space-between; padding: 13px 3px; font-size: 12px; text-align: left; }
+.simple-list-row small { color: var(--muted); }
+.stats-title { margin-bottom: 14px; }.stats-title .eyebrow { margin-bottom: 3px; }
+.period-switch { grid-template-columns: repeat(3, 1fr); margin-bottom: 14px; }
+.hours-card { padding: 20px; background: var(--surface); border-radius: 22px; display: flex; align-items: center; gap: 23px; box-shadow: var(--shadow); }
+.hours-ring { width: 142px; height: 142px; background: conic-gradient(var(--green) calc(var(--progress) * 1%), #dfeaf0 0); position: relative; }
+.hours-ring:before { width: 116px; height: 116px; background: var(--surface); }
+.hours-ring div { position: relative; display: flex; flex-direction: column; align-items: center; z-index: 1; }
+.hours-ring small { font-size: 8px; color: var(--muted); font-weight: 800; letter-spacing: .1em; }.hours-ring strong { font-size: 26px; line-height: 1.15; }.hours-ring span { color: var(--muted); font-size: 10px; }
+.hours-metrics { flex: 1; display: flex; flex-direction: column; gap: 13px; }
+.hours-metrics div { display: flex; flex-direction: column; border-bottom: 1px solid var(--line); padding-bottom: 10px; }.hours-metrics div:last-child { border: 0; padding: 0; }
+.hours-metrics span { color: var(--muted); font-size: 9px; display: flex; align-items: center; gap: 6px; }.hours-metrics strong { font-size: 13px; margin-top: 2px; }
+.hours-metrics i { width: 6px; height: 6px; border-radius: 50%; }.norm-dot { background: var(--green); }.plan-dot { background: var(--orange); }.remain-dot { background: #a9bdc6; }
+.forecast-card { margin-top: 14px; box-shadow: none; background: var(--green-light); border-color: #bcdde9; }
+.forecast-icon { background: rgba(255,255,255,.58); color: var(--green); }
+.chart-card { background: var(--surface); border-radius: 20px; padding: 18px 14px 13px; }
+.chart { height: 138px; display: flex; align-items: flex-end; justify-content: space-between; gap: 5px; border-bottom: 1px solid var(--line); padding: 0 3px; }
+.bar-group { height: 100%; flex: 1; display: flex; align-items: flex-end; justify-content: center; gap: 2px; position: relative; }
+.bar { width: 6px; border-radius: 5px 5px 0 0; background: #cbdde5; min-height: 6px; }.bar.actual { background: var(--green); }
+.bar-group label { position: absolute; bottom: -16px; font-size: 6px; color: var(--muted); }
+.chart-legend { margin-top: 25px; display: flex; justify-content: center; gap: 14px; font-size: 8px; color: var(--muted); }
+.chart-legend span { display: flex; align-items: center; gap: 5px; }.chart-legend i { width: 7px; height: 7px; border-radius: 2px; background: #cbdde5; }.chart-legend span:last-child i { background: var(--green); }
+.shift-breakdown { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+.shift-breakdown article { background: var(--surface); border-radius: 17px; padding: 13px; display: flex; align-items: center; gap: 10px; }
+.breakdown-icon { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 11px; }.day-icon { background: var(--orange); color: #68470e; }.moon-icon { background: var(--night); color: white; }
+.shift-breakdown small { font-size: 7px; color: var(--muted); font-weight: 800; letter-spacing: .08em; }.shift-breakdown strong { display: block; font-size: 12px; }.shift-breakdown p { font-size: 8px; color: var(--muted); margin-top: 2px; }
+.bottom-nav { position: fixed; z-index: 30; bottom: 0; width: min(100%, 760px); height: calc(73px + env(safe-area-inset-bottom)); padding: 8px 14px max(8px, env(safe-area-inset-bottom)); background: rgba(249,252,254,.94); backdrop-filter: blur(18px); border-top: 1px solid rgba(202,220,228,.9); display: grid; grid-template-columns: 1fr 1fr 70px 1fr 1fr; align-items: center; }
+.bottom-nav button { border: 0; background: transparent; display: flex; flex-direction: column; align-items: center; gap: 4px; color: #8b9590; font-size: 8px; font-weight: 700; }
+.bottom-nav button.active { color: var(--green); }
+.nav-icon { font-size: 20px; line-height: 1; font-weight: 500; }
+.bottom-nav .add-main { width: 56px; height: 56px; justify-self: center; border-radius: 50%; margin-top: -24px; background: var(--green); color: white; box-shadow: 0 8px 20px rgba(35,142,183,.28), 0 0 0 6px var(--surface); }
+.add-main span { font-size: 28px; line-height: 1; font-weight: 400; }
+.sheet-backdrop { position: fixed; inset: 0; background: rgba(19,45,59,.32); opacity: 0; visibility: hidden; z-index: 40; transition: .25s; backdrop-filter: blur(2px); }
+.sheet-backdrop.open { opacity: 1; visibility: visible; }
+.bottom-sheet { position: fixed; z-index: 41; width: min(100%, 760px); bottom: 0; transform: translateY(110%); transition: transform .3s cubic-bezier(.2,.8,.2,1); background: var(--surface-strong); border-radius: 26px 26px 0 0; padding: 9px 20px calc(24px + env(safe-area-inset-bottom)); box-shadow: 0 -15px 50px rgba(18,52,70,.16); }
+.bottom-sheet.open { transform: translateY(0); }
+.sheet-handle { width: 38px; height: 4px; background: #d4d6d1; border-radius: 10px; margin: 0 auto 17px; }
+.sheet-heading { display: flex; justify-content: space-between; align-items: flex-start; }.sheet-heading .eyebrow { margin-bottom: 2px; }
+.close-sheet { border: 0; background: #eeeee9; width: 32px; height: 32px; border-radius: 50%; font-size: 20px; line-height: 1; color: var(--muted); }
+.add-type-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin-top: 18px; }
+.add-type-grid button { border: 1px solid var(--line); background: #f7fbfd; border-radius: 17px; padding: 14px 7px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.add-type-grid strong { font-size: 11px; margin-top: 8px; }.add-type-grid small { font-size: 7px; color: var(--muted); margin-top: 3px; line-height: 1.25; }
+.type-icon { width: 35px; height: 35px; border-radius: 11px; display: grid; place-items: center; font-size: 16px; }.task-type { background: var(--green-light); color: var(--green); }.shift-type { background: var(--night-light); color: var(--night); }.note-type { background: var(--orange-light); color: #b96a20; }
+.voice-button { width: 100%; margin-top: 12px; border: 0; background: var(--green); color: white; border-radius: 17px; padding: 14px; display: flex; align-items: center; gap: 12px; text-align: left; }
+.voice-button > span { width: 33px; height: 33px; border-radius: 50%; background: rgba(255,255,255,.14); display: grid; place-items: center; font-size: 9px; }.voice-button strong { display: block; font-size: 12px; }.voice-button small { display: block; font-size: 8px; color: rgba(255,255,255,.64); margin-top: 2px; }
+.form-sheet form { margin-top: 16px; }
+.input-label { display: flex; flex-direction: column; gap: 6px; font-size: 9px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: .07em; margin-bottom: 12px; }
+.input-label input, .input-label select { width: 100%; border: 1px solid var(--line); background: #f5fafc; border-radius: 13px; padding: 12px; outline: none; color: var(--ink); text-transform: none; letter-spacing: 0; font-size: 12px; }
+.input-label input:focus, .input-label select:focus { border-color: var(--green); box-shadow: 0 0 0 3px var(--green-light); }
+.two-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.shift-fields { display: none; }.shift-fields.visible { display: block; }
+.save-button { width: 100%; border: 0; border-radius: 14px; padding: 13px; background: var(--green); color: white; font-weight: 800; }
+.toast { position: fixed; z-index: 60; bottom: 90px; left: 50%; transform: translate(-50%, 15px); opacity: 0; visibility: hidden; background: var(--ink); color: white; border-radius: 12px; padding: 11px 15px; font-size: 11px; box-shadow: var(--shadow); transition: .25s; max-width: calc(100% - 40px); white-space: nowrap; }
+.toast.show { opacity: 1; visibility: visible; transform: translate(-50%,0); }
+
+@media (min-width: 620px) {
+  .screen { padding-left: 36px; padding-right: 36px; }
+  .months-grid { grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .month-card { padding: 11px; }
+  .mini-days i { font-size: 7px; }
+  .bottom-sheet { left: 50%; transform: translate(-50%,110%); }
+  .bottom-sheet.open { transform: translate(-50%,0); }
+}
+
+@media (max-width: 360px) {
+  .screen { padding-left: 15px; padding-right: 15px; }
+  .hours-card { gap: 13px; padding: 16px; }
+  .hours-ring { width: 125px; height: 125px; }
+  .hours-ring:before { width: 101px; height: 101px; }
+  .months-grid { gap: 6px; }
+}
+
+</style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <button class="profile-button" aria-label="Профиль">АК</button>
+      <div class="topbar-title">
+        <span id="contextLabel">На вахте</span>
+        <strong id="pageTitle">Сегодня</strong>
+      </div>
+      <button class="icon-button" id="notificationButton" aria-label="Уведомления">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>
+        <i></i>
+      </button>
+    </header>
+
+    <main>
+      <section class="screen active" data-screen="today">
+        <div class="date-row">
+          <div>
+            <p class="eyebrow">ВОСКРЕСЕНЬЕ</p>
+            <h1>5 июля</h1>
+          </div>
+          <button class="weather-chip" aria-label="Погода">+18° <span>☁</span></button>
+        </div>
+
+        <article class="rotation-card">
+          <div class="rotation-card-top">
+            <div>
+              <span class="status-pill"><i></i> Вахта</span>
+              <h2>18-й день из 30</h2>
+              <p>До возвращения домой — 12 дней</p>
+            </div>
+            <div class="rotation-ring" style="--progress: 60">
+              <div><strong>60%</strong><small>цикла</small></div>
+            </div>
+          </div>
+          <div class="progress-track"><span style="width:60%"></span></div>
+          <div class="rotation-footer">
+            <span>17 июня</span>
+            <strong>Домой 17 июля</strong>
+          </div>
+        </article>
+
+        <article class="coach-card" id="coachCard">
+          <div class="coach-icon">✦</div>
+          <div class="coach-copy">
+            <div class="coach-heading">
+              <strong>Спокойный совет</strong>
+              <button id="dismissCoach" aria-label="Скрыть совет">×</button>
+            </div>
+            <p>До ночной смены есть свободное окно. Собрать документы займёт около 20 минут.</p>
+            <div class="coach-actions">
+              <button class="primary-small" data-coach-action="start">Начать</button>
+              <button class="text-small" data-coach-action="later">Позже</button>
+            </div>
+          </div>
+        </article>
+
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">РАСПИСАНИЕ</p>
+            <h2>Ваш день</h2>
+          </div>
+          <button class="text-button" data-nav-target="tasks">Все задачи</button>
+        </div>
+
+        <div class="timeline" id="todayTimeline">
+          <div class="timeline-item event done">
+            <time>08:30</time>
+            <span class="timeline-dot"></span>
+            <article>
+              <div class="item-icon warm">☕</div>
+              <div><strong>Завтрак</strong><p>Столовая · выполнено</p></div>
+              <button class="check-button checked" aria-label="Выполнено">✓</button>
+            </article>
+          </div>
+          <div class="timeline-item task">
+            <time>14:00</time>
+            <span class="timeline-dot"></span>
+            <article>
+              <div class="item-icon cyan">▤</div>
+              <div><strong>Собрать документы</strong><p>20 мин · важно</p></div>
+              <button class="check-button" data-task-check="documents" aria-label="Выполнить">✓</button>
+            </article>
+          </div>
+          <div class="timeline-item shift night">
+            <time>20:00</time>
+            <span class="timeline-dot"></span>
+            <article>
+              <div class="item-icon night-icon">☾</div>
+              <div><strong>Ночная смена</strong><p>20:00–08:00 · участок №3</p></div>
+              <span class="duration-badge">12 ч</span>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="year">
+        <div class="year-title-row">
+          <div>
+            <p class="eyebrow">ГРАФИК ВАХТЫ</p>
+            <h1>2026 год</h1>
+          </div>
+          <button class="outline-button" id="editRotation">Настроить</button>
+        </div>
+
+        <div class="legend">
+          <span><i class="work">☀</i> Дневная</span>
+          <span><i class="home"></i> Дома</span>
+          <span><i class="travel"></i> Дорога</span>
+          <span><i class="night-legend">☾</i> Ночь</span>
+        </div>
+
+        <article class="next-change-card">
+          <div class="plane-icon">↗</div>
+          <div><small>БЛИЖАЙШАЯ СМЕНА РЕЖИМА</small><strong>Домой через 12 дней</strong><p>17 июля · пятница</p></div>
+        </article>
+
+        <div class="months-grid" id="monthsGrid"></div>
+
+        <article class="year-summary">
+          <div><strong>182</strong><span>дня на вахте</span></div>
+          <div class="day-summary"><strong>158</strong><span>дневных смен</span></div>
+          <div class="night-summary"><strong>24</strong><span>ночные смены</span></div>
+        </article>
+      </section>
+
+      <section class="screen" data-screen="tasks">
+        <div class="tasks-title-row">
+          <div>
+            <p class="eyebrow">ПЛАНЫ И ДЕЛА</p>
+            <h1>Задачи</h1>
+          </div>
+          <button class="round-add" data-open-add="task" aria-label="Добавить задачу">+</button>
+        </div>
+
+        <div class="segmented" role="tablist">
+          <button class="active" data-task-tab="day">День</button>
+          <button data-task-tab="week">Неделя</button>
+          <button data-task-tab="month">Месяц</button>
+        </div>
+
+        <div class="focus-card">
+          <div class="focus-top">
+            <span>ГЛАВНОЕ НА СЕГОДНЯ</span>
+            <span>1 из 3</span>
+          </div>
+          <strong>Подготовить документы к медкомиссии</strong>
+          <div class="focus-progress"><span></span></div>
+        </div>
+
+        <div class="task-list" id="taskList">
+          <article class="task-row" data-context="shift">
+            <button class="large-check" data-list-check="0">✓</button>
+            <div><strong>Собрать документы</strong><p><span class="tag important">Важно</span> Сегодня · 20 мин</p></div>
+            <button class="more-button">•••</button>
+          </article>
+          <article class="task-row" data-context="shift">
+            <button class="large-check" data-list-check="1">✓</button>
+            <div><strong>Позвонить домой</strong><p><span class="tag shift-tag">Вахта</span> Сегодня · 19:00</p></div>
+            <button class="more-button">•••</button>
+          </article>
+          <article class="task-row" data-context="home">
+            <button class="large-check" data-list-check="2">✓</button>
+            <div><strong>Записаться к стоматологу</strong><p><span class="tag home-tag">Межвахта</span> До 20 июля</p></div>
+            <button class="more-button">•••</button>
+          </article>
+        </div>
+
+        <div class="future-heading"><span>ПОЗЖЕ</span><span>4 задачи</span></div>
+        <button class="simple-list-row"><span>Подготовить список покупок</span><small>17 июля ›</small></button>
+        <button class="simple-list-row"><span>Заменить фильтр автомобиля</span><small>19 июля ›</small></button>
+      </section>
+
+      <section class="screen" data-screen="stats">
+        <div class="stats-title">
+          <p class="eyebrow">РАБОЧЕЕ ВРЕМЯ</p>
+          <h1>Часы</h1>
+        </div>
+
+        <div class="period-switch">
+          <button>Месяц</button><button>Квартал</button><button class="active">Год</button>
+        </div>
+
+        <article class="hours-card">
+          <div class="hours-ring" style="--progress: 83">
+            <div><small>ФАКТ</small><strong id="actualHours">1 640</strong><span>часов</span></div>
+          </div>
+          <div class="hours-metrics">
+            <div><span><i class="norm-dot"></i>Норма</span><strong>1 972 ч</strong></div>
+            <div><span><i class="plan-dot"></i>План</span><strong>1 988 ч</strong></div>
+            <div><span><i class="remain-dot"></i>Осталось</span><strong>332 ч</strong></div>
+          </div>
+        </article>
+
+        <article class="forecast-card">
+          <div class="forecast-icon">↗</div>
+          <div><small>ПРОГНОЗ К КОНЦУ ГОДА</small><strong>+16 часов к норме</strong><p>Запланировано 1 988 из 1 972 часов</p></div>
+        </article>
+
+        <div class="section-heading compact">
+          <div><p class="eyebrow">ПО МЕСЯЦАМ</p><h2>План и факт</h2></div>
+          <button class="text-button" id="exportStats">Экспорт</button>
+        </div>
+        <article class="chart-card">
+          <div class="chart" id="hoursChart"></div>
+          <div class="chart-legend"><span><i></i> План</span><span><i></i> Факт</span></div>
+        </article>
+
+        <div class="shift-breakdown">
+          <article><div class="breakdown-icon day-icon">☀</div><div><small>ДНЕВНЫЕ</small><strong>112 смен</strong><p>1 120 часов</p></div></article>
+          <article><div class="breakdown-icon moon-icon">☾</div><div><small>НОЧНЫЕ</small><strong>52 смены</strong><p>520 часов</p></div></article>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Основная навигация">
+      <button class="active" data-nav="today"><span class="nav-icon">⌂</span><span>Сегодня</span></button>
+      <button data-nav="year"><span class="nav-icon">▦</span><span>Год</span></button>
+      <button class="add-main" id="addMain" aria-label="Добавить"><span>+</span></button>
+      <button data-nav="tasks"><span class="nav-icon">✓</span><span>Задачи</span></button>
+      <button data-nav="stats"><span class="nav-icon">▥</span><span>Часы</span></button>
+    </nav>
+  </div>
+
+  <div class="sheet-backdrop" id="sheetBackdrop"></div>
+  <section class="bottom-sheet" id="addSheet" aria-hidden="true">
+    <div class="sheet-handle"></div>
+    <div class="sheet-heading">
+      <div><p class="eyebrow">БЫСТРОЕ ДОБАВЛЕНИЕ</p><h2>Что добавить?</h2></div>
+      <button class="close-sheet" data-close-sheet>×</button>
+    </div>
+    <div class="add-type-grid">
+      <button data-add-type="task"><span class="type-icon task-type">✓</span><strong>Задачу</strong><small>Дело или напоминание</small></button>
+      <button data-add-type="shift"><span class="type-icon shift-type">☾</span><strong>Смену</strong><small>Дневную или ночную</small></button>
+      <button data-add-type="note"><span class="type-icon note-type">✎</span><strong>Заметку</strong><small>Текстом или голосом</small></button>
+    </div>
+    <button class="voice-button" id="voiceButton"><span>●</span><div><strong>Сказать голосом</strong><small>Например: «Ночная смена завтра с восьми»</small></div></button>
+  </section>
+
+  <section class="bottom-sheet form-sheet" id="formSheet" aria-hidden="true">
+    <div class="sheet-handle"></div>
+    <div class="sheet-heading">
+      <div><p class="eyebrow" id="formEyebrow">НОВАЯ ЗАДАЧА</p><h2 id="formTitle">Добавить задачу</h2></div>
+      <button class="close-sheet" data-close-form>×</button>
+    </div>
+    <form id="quickForm">
+      <input type="hidden" id="entryType" value="task">
+      <label class="input-label">Название
+        <input id="entryName" required placeholder="Что нужно сделать?">
+      </label>
+      <div class="shift-fields" id="shiftFields">
+        <label class="input-label">Тип смены
+          <select id="shiftType"><option value="day">☀ Дневная</option><option value="night">☾ Ночная</option><option value="mixed">◐ Смешанная</option></select>
+        </label>
+        <div class="two-fields">
+          <label class="input-label">Начало<input type="time" id="startTime" value="08:00"></label>
+          <label class="input-label">Окончание<input type="time" id="endTime" value="20:00"></label>
+        </div>
+      </div>
+      <div class="two-fields">
+        <label class="input-label">Дата<input type="date" id="entryDate" value="2026-07-05"></label>
+        <label class="input-label">Контекст
+          <select id="entryContext"><option>Вахта</option><option>Межвахта</option><option>Всегда</option></select>
+        </label>
+      </div>
+      <button class="save-button" type="submit">Сохранить</button>
+    </form>
+  </section>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script>
+const state = {
+  screen: localStorage.getItem("ritm-screen") || "today",
+  completed: JSON.parse(localStorage.getItem("ritm-completed") || "[]"),
+  entries: JSON.parse(localStorage.getItem("ritm-entries") || "[]")
+};
+
+const pageMeta = {
+  today: ["На вахте", "Сегодня"],
+  year: ["График 30 / 30", "Год"],
+  tasks: ["На вахте", "Задачи"],
+  stats: ["Учётный период: год", "Рабочие часы"]
+};
+
+const monthNames = ["Январь","Февраль","Март","Апрель","Май","Июнь","Июль","Август","Сентябрь","Октябрь","Ноябрь","Декабрь"];
+const weekNames = ["П","В","С","Ч","П","С","В"];
+const daysInMonth = [31,28,31,30,31,30,31,31,30,31,30,31];
+const monthStarts = [3,6,6,2,4,0,2,5,1,3,6,1];
+
+function workStatus(month, day) {
+  const dayOfYear = daysInMonth.slice(0, month).reduce((a,b) => a+b, 0) + day;
+  const phase = ((dayOfYear - 2) % 60 + 60) % 60;
+  if (phase === 0 || phase === 29) return "travel-day";
+  return phase > 0 && phase < 30 ? "work-day" : "home-day";
+}
+
+function renderMonths() {
+  const root = document.querySelector("#monthsGrid");
+  root.innerHTML = monthNames.map((name, month) => {
+    const blanks = Array.from({length: monthStarts[month]}, () => '<i class="empty">0</i>').join("");
+    const days = Array.from({length: daysInMonth[month]}, (_, index) => {
+      const day = index + 1;
+      const status = workStatus(month, day);
+      const night = status === "work-day" && (day + month) % 4 === 0 ? " night-day" : "";
+      return `<i class="${status}${night}">${day}</i>`;
+    }).join("");
+    return `<article class="month-card ${month === 6 ? "current" : ""}" data-month="${month}">
+      <h3>${name}</h3>
+      <div class="mini-week">${weekNames.map(d => `<span>${d}</span>`).join("")}</div>
+      <div class="mini-days">${blanks}${days}</div>
+    </article>`;
+  }).join("");
+
+  document.querySelectorAll(".month-card").forEach(card => card.addEventListener("click", () => {
+    showToast(`${monthNames[Number(card.dataset.month)]}: нажмите «Настроить», чтобы изменить график`);
+  }));
+}
+
+function renderChart() {
+  const plan = [160,168,176,168,176,168,184,176,168,176,168,168];
+  const actual = [158,172,170,165,181,171,184,176,168,0,0,0];
+  const max = 200;
+  document.querySelector("#hoursChart").innerHTML = monthNames.map((name, i) => `
+    <div class="bar-group">
+      <i class="bar" style="height:${plan[i] / max * 100}%"></i>
+      <i class="bar actual" style="height:${actual[i] / max * 100}%"></i>
+      <label>${name.slice(0,3)}</label>
+    </div>`).join("");
+}
+
+function navigate(screen) {
+  state.screen = screen;
+  localStorage.setItem("ritm-screen", screen);
+  document.querySelectorAll(".screen").forEach(el => el.classList.toggle("active", el.dataset.screen === screen));
+  document.querySelectorAll("[data-nav]").forEach(el => el.classList.toggle("active", el.dataset.nav === screen));
+  document.querySelector("#contextLabel").textContent = pageMeta[screen][0];
+  document.querySelector("#pageTitle").textContent = pageMeta[screen][1];
+  window.scrollTo({top: 0, behavior: "smooth"});
+}
+
+document.querySelectorAll("[data-nav]").forEach(button => button.addEventListener("click", () => navigate(button.dataset.nav)));
+document.querySelectorAll("[data-nav-target]").forEach(button => button.addEventListener("click", () => navigate(button.dataset.navTarget)));
+
+const backdrop = document.querySelector("#sheetBackdrop");
+const addSheet = document.querySelector("#addSheet");
+const formSheet = document.querySelector("#formSheet");
+
+function openSheet(sheet) {
+  backdrop.classList.add("open");
+  sheet.classList.add("open");
+  sheet.setAttribute("aria-hidden", "false");
+}
+
+function closeSheets() {
+  backdrop.classList.remove("open");
+  [addSheet, formSheet].forEach(sheet => {
+    sheet.classList.remove("open");
+    sheet.setAttribute("aria-hidden", "true");
+  });
+}
+
+function openForm(type) {
+  addSheet.classList.remove("open");
+  document.querySelector("#entryType").value = type;
+  const meta = {
+    task: ["НОВАЯ ЗАДАЧА", "Добавить задачу", "Что нужно сделать?"],
+    shift: ["НОВАЯ СМЕНА", "Добавить смену", "Например, ночная смена"],
+    note: ["НОВАЯ ЗАМЕТКА", "Добавить заметку", "О чём хотите не забыть?"]
+  }[type];
+  document.querySelector("#formEyebrow").textContent = meta[0];
+  document.querySelector("#formTitle").textContent = meta[1];
+  document.querySelector("#entryName").placeholder = meta[2];
+  document.querySelector("#shiftFields").classList.toggle("visible", type === "shift");
+  openSheet(formSheet);
+  setTimeout(() => document.querySelector("#entryName").focus(), 330);
+}
+
+document.querySelector("#addMain").addEventListener("click", () => openSheet(addSheet));
+document.querySelectorAll("[data-open-add]").forEach(button => button.addEventListener("click", () => { openSheet(addSheet); openForm(button.dataset.openAdd); }));
+document.querySelectorAll("[data-add-type]").forEach(button => button.addEventListener("click", () => openForm(button.dataset.addType)));
+document.querySelectorAll("[data-close-sheet], [data-close-form]").forEach(button => button.addEventListener("click", closeSheets));
+backdrop.addEventListener("click", closeSheets);
+
+document.querySelector("#quickForm").addEventListener("submit", event => {
+  event.preventDefault();
+  const entry = {
+    type: document.querySelector("#entryType").value,
+    name: document.querySelector("#entryName").value.trim(),
+    date: document.querySelector("#entryDate").value,
+    context: document.querySelector("#entryContext").value,
+    shiftType: document.querySelector("#shiftType").value,
+    start: document.querySelector("#startTime").value,
+    end: document.querySelector("#endTime").value
+  };
+  if (!entry.name) return;
+  state.entries.push(entry);
+  localStorage.setItem("ritm-entries", JSON.stringify(state.entries));
+  addCustomEntry(entry);
+  closeSheets();
+  event.target.reset();
+  document.querySelector("#entryDate").value = "2026-07-05";
+  showToast(entry.type === "shift" ? "Смена добавлена в график" : entry.type === "note" ? "Заметка сохранена" : "Задача добавлена");
+});
+
+function addCustomEntry(entry) {
+  if (entry.type !== "task") return;
+  const row = document.createElement("article");
+  row.className = "task-row";
+  row.innerHTML = `<button class="large-check">✓</button><div><strong>${escapeHtml(entry.name)}</strong><p><span class="tag shift-tag">${escapeHtml(entry.context)}</span> ${formatDate(entry.date)}</p></div><button class="more-button">•••</button>`;
+  row.querySelector(".large-check").addEventListener("click", event => {
+    event.currentTarget.classList.toggle("checked");
+    row.classList.toggle("completed");
+  });
+  document.querySelector("#taskList").appendChild(row);
+}
+
+function escapeHtml(value) {
+  return value.replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[char]));
+}
+
+function formatDate(value) {
+  if (!value) return "Без даты";
+  return new Intl.DateTimeFormat("ru-RU", {day:"numeric", month:"long"}).format(new Date(`${value}T12:00:00`));
+}
+
+state.entries.forEach(addCustomEntry);
+
+document.querySelectorAll("[data-list-check]").forEach(button => {
+  const id = `task-${button.dataset.listCheck}`;
+  const checked = state.completed.includes(id);
+  button.classList.toggle("checked", checked);
+  button.closest(".task-row").classList.toggle("completed", checked);
+  button.addEventListener("click", () => toggleComplete(id, button, button.closest(".task-row")));
+});
+
+function toggleComplete(id, button, row) {
+  const index = state.completed.indexOf(id);
+  if (index >= 0) state.completed.splice(index, 1); else state.completed.push(id);
+  localStorage.setItem("ritm-completed", JSON.stringify(state.completed));
+  button.classList.toggle("checked");
+  row?.classList.toggle("completed");
+  showToast(button.classList.contains("checked") ? "Готово — отлично" : "Задача возвращена");
+}
+
+document.querySelectorAll("[data-task-check]").forEach(button => button.addEventListener("click", () => {
+  button.classList.toggle("checked");
+  showToast(button.classList.contains("checked") ? "Задача выполнена" : "Задача снова активна");
+}));
+
+document.querySelector("#dismissCoach").addEventListener("click", () => document.querySelector("#coachCard").classList.add("hidden"));
+document.querySelectorAll("[data-coach-action]").forEach(button => button.addEventListener("click", () => {
+  if (button.dataset.coachAction === "start") showToast("Фокус на 20 минут запущен");
+  else showToast("Хорошо, напомню один раз в 16:00");
+  document.querySelector("#coachCard").classList.add("hidden");
+}));
+
+document.querySelectorAll("[data-task-tab]").forEach(button => button.addEventListener("click", () => {
+  document.querySelectorAll("[data-task-tab]").forEach(tab => tab.classList.remove("active"));
+  button.classList.add("active");
+  const messages = {day: "Задачи на сегодня", week: "Показан план недели", month: "Показаны цели месяца"};
+  showToast(messages[button.dataset.taskTab]);
+}));
+
+document.querySelectorAll(".period-switch button").forEach(button => button.addEventListener("click", () => {
+  document.querySelectorAll(".period-switch button").forEach(tab => tab.classList.remove("active"));
+  button.classList.add("active");
+  showToast(`Период: ${button.textContent.toLowerCase()}`);
+}));
+
+document.querySelector("#voiceButton").addEventListener("click", () => {
+  document.querySelector("#voiceButton strong").textContent = "Слушаю…";
+  document.querySelector("#voiceButton small").textContent = "«Ночная смена завтра с 20:00 до 08:00»";
+  setTimeout(() => {
+    closeSheets();
+    openForm("shift");
+    document.querySelector("#entryName").value = "Ночная смена";
+    document.querySelector("#shiftType").value = "night";
+    document.querySelector("#startTime").value = "20:00";
+    document.querySelector("#endTime").value = "08:00";
+    document.querySelector("#entryDate").value = "2026-07-06";
+    document.querySelector("#voiceButton strong").textContent = "Сказать голосом";
+    document.querySelector("#voiceButton small").textContent = "Например: «Ночная смена завтра с восьми»";
+  }, 1100);
+});
+
+document.querySelector("#notificationButton").addEventListener("click", () => showToast("Сегодня ещё одно спокойное напоминание"));
+document.querySelector("#editRotation").addEventListener("click", () => showToast("Редактор цикла 30 / 30 появится в следующей версии"));
+document.querySelector("#exportStats").addEventListener("click", () => showToast("Отчёт подготовлен для экспорта"));
+
+let toastTimer;
+function showToast(message) {
+  const toast = document.querySelector("#toast");
+  toast.textContent = message;
+  toast.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
+}
+
+renderMonths();
+renderChart();
+navigate(state.screen);
+
+</script>
+</body>
+</html>
