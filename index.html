@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#f5f1e8">
+    <meta name="theme-color" content="#edf6fa">
   <title>Ритм — планировщик вахты</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -200,6 +200,85 @@ h2 { font-size: 21px; letter-spacing: -.03em; }
 .toast { position: fixed; z-index: 60; bottom: 90px; left: 50%; transform: translate(-50%, 15px); opacity: 0; visibility: hidden; background: var(--ink); color: white; border-radius: 12px; padding: 11px 15px; font-size: 11px; box-shadow: var(--shadow); transition: .25s; max-width: calc(100% - 40px); white-space: nowrap; }
 .toast.show { opacity: 1; visibility: visible; transform: translate(-50%,0); }
 
+.planner-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 13px; padding: 11px 13px; background: rgba(255,255,255,.48); border: 1px solid rgba(255,255,255,.86); border-radius: 15px; }
+.planner-toolbar div { display: flex; flex-direction: column; }
+.planner-toolbar small { color: var(--muted); font-size: 8px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.planner-toolbar strong { font-size: 12px; margin-top: 2px; }
+.planner-toolbar button { border: 0; border-radius: 10px; padding: 8px 10px; background: var(--green-light); color: var(--green); font-size: 9px; font-weight: 800; }
+.task-date-heading { display: flex; align-items: center; justify-content: space-between; margin: 18px 3px 7px; color: var(--muted); font-size: 9px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.task-list .task-row:only-child { border-radius: 16px; }
+.task-time { display: inline-flex; align-items: center; gap: 3px; color: var(--ink); font-weight: 700; }
+.tag.priority-high { background: #ffe5dc; color: #aa5437; }
+.tag.priority-medium { background: var(--orange-light); color: #9b6b16; }
+.tag.priority-low { background: #e4edf1; color: #647b87; }
+.empty-state { padding: 30px 18px; text-align: center; background: rgba(255,255,255,.47); border: 1px dashed #bfd4de; border-radius: 18px; }
+.empty-state span { display: grid; place-items: center; width: 42px; height: 42px; margin: 0 auto 10px; background: var(--green-light); color: var(--green); border-radius: 14px; font-size: 20px; }
+.empty-state strong { display: block; font-size: 13px; }
+.empty-state p { margin-top: 5px; color: var(--muted); font-size: 10px; line-height: 1.45; }
+.empty-state button { margin-top: 12px; border: 0; background: var(--green); color: white; border-radius: 10px; padding: 8px 12px; font-size: 10px; font-weight: 800; }
+
+.tall-sheet { max-height: min(88vh, 790px); overflow-y: auto; overscroll-behavior: contain; }
+.full-sheet { height: min(92vh, 820px); overflow-y: auto; overscroll-behavior: contain; }
+.compact-sheet { max-height: 430px; }
+.task-fields, .note-fields { display: none; }
+.task-fields.visible, .note-fields.visible { display: block; }
+.field-caption { display: block; margin: 4px 0 7px; color: var(--muted); font-size: 8px; font-weight: 800; letter-spacing: .1em; }
+.choice-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-bottom: 12px; padding: 4px; background: #e6f0f4; border-radius: 12px; }
+.choice-switch button { border: 0; border-radius: 9px; padding: 9px 5px; background: transparent; color: var(--muted); font-size: 9px; font-weight: 800; }
+.choice-switch button.active { background: white; color: var(--green); box-shadow: 0 2px 7px rgba(40,89,111,.08); }
+.auto-schedule-note { display: none; align-items: flex-start; gap: 10px; margin: 0 0 12px; padding: 11px; border-radius: 13px; background: var(--green-light); color: #416777; }
+.auto-schedule-note.visible { display: flex; }
+.auto-schedule-note > span { display: grid; place-items: center; flex: 0 0 auto; width: 29px; height: 29px; border-radius: 9px; background: white; color: var(--green); }
+.auto-schedule-note p { font-size: 9px; line-height: 1.45; }
+.repeat-settings { display: none; padding: 11px; margin: 0 0 12px; border: 1px solid var(--line); border-radius: 14px; background: #f7fbfd; }
+.repeat-settings.visible { display: block; }
+.weekday-picker { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; margin-bottom: 12px; }
+.weekday-picker button { aspect-ratio: 1; border: 1px solid var(--line); border-radius: 9px; background: white; color: var(--muted); font-size: 9px; font-weight: 800; }
+.weekday-picker button.active { background: var(--green); border-color: var(--green); color: white; }
+.sheet-form { margin-top: 17px; }
+.preset-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin-bottom: 14px; }
+.preset-grid button { border: 1px solid var(--line); border-radius: 11px; padding: 10px 4px; background: #f7fbfd; color: var(--muted); font-size: 10px; font-weight: 800; }
+.preset-grid button.active { background: var(--green); border-color: var(--green); color: white; }
+.rotation-preview { min-height: 62px; display: flex; gap: 3px; align-items: stretch; margin: 4px 0 15px; padding: 10px; background: #f6fafc; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.rotation-preview i { flex: 1; min-width: 2px; border-radius: 3px; background: #dce8ed; }
+.rotation-preview i.day { background: var(--orange); }
+.rotation-preview i.night { background: var(--night); }
+.rotation-preview i.travel { background: #ed7864; }
+
+.menu-actions { display: flex; flex-direction: column; margin-top: 14px; }
+.menu-actions > button { width: 100%; display: flex; align-items: center; gap: 12px; border: 0; border-bottom: 1px solid var(--line); padding: 12px 3px; background: transparent; text-align: left; }
+.menu-actions > button:last-child { border: 0; }
+.menu-actions > button > span { display: grid; place-items: center; width: 36px; height: 36px; flex: 0 0 auto; border-radius: 11px; background: var(--green-light); color: var(--green); font-weight: 800; }
+.menu-actions strong, .menu-actions small { display: block; }
+.menu-actions strong { font-size: 12px; }
+.menu-actions small { margin-top: 2px; color: var(--muted); font-size: 8px; }
+.menu-actions .danger-action > span { background: #ffe7e2; color: #b9503b; }
+.menu-actions .danger-action strong { color: #a84534; }
+
+.week-summary { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 16px 0 12px; }
+.week-summary > div { padding: 11px; border-radius: 13px; background: #f3f8fa; text-align: center; }
+.week-summary strong { display: block; font-size: 17px; }
+.week-summary span { display: block; color: var(--muted); font-size: 8px; }
+.week-summary > button { grid-column: 1 / -1; border: 0; border-radius: 12px; padding: 11px; background: var(--green-light); color: var(--green); font-size: 10px; font-weight: 800; }
+.week-planner-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+.week-day-card { border: 1px solid var(--line); border-radius: 15px; background: #f8fbfc; overflow: hidden; }
+.week-day-head { display: flex; align-items: center; justify-content: space-between; padding: 10px 11px; background: #edf5f8; }
+.week-day-head.today { background: var(--green-light); }
+.week-day-head div { display: flex; align-items: baseline; gap: 7px; }
+.week-day-head strong { font-size: 11px; text-transform: uppercase; }
+.week-day-head span { color: var(--muted); font-size: 9px; }
+.week-day-head button { width: 26px; height: 26px; border: 0; border-radius: 8px; background: white; color: var(--green); font-size: 18px; line-height: 1; }
+.week-day-tasks { padding: 5px 10px; }
+.week-mini-task { display: grid; grid-template-columns: 42px 1fr auto; gap: 7px; align-items: center; padding: 7px 0; border-bottom: 1px solid var(--line); }
+.week-mini-task:last-child { border: 0; }
+.week-mini-task time { color: var(--green); font-size: 9px; font-weight: 800; }
+.week-mini-task strong { font-size: 10px; }
+.week-mini-task i { width: 7px; height: 7px; border-radius: 50%; }
+.week-mini-task i.high { background: #d8664b; }
+.week-mini-task i.medium { background: var(--orange); }
+.week-mini-task i.low { background: #9cb3bd; }
+.week-empty { padding: 10px 0; color: var(--muted); font-size: 9px; text-align: center; }
+
 @media (min-width: 620px) {
   .screen { padding-left: 36px; padding-right: 36px; }
   .months-grid { grid-template-columns: repeat(4, 1fr); gap: 12px; }
@@ -237,27 +316,27 @@ h2 { font-size: 21px; letter-spacing: -.03em; }
       <section class="screen active" data-screen="today">
         <div class="date-row">
           <div>
-            <p class="eyebrow">ВОСКРЕСЕНЬЕ</p>
-            <h1>5 июля</h1>
+            <p class="eyebrow" id="todayWeekday">ВОСКРЕСЕНЬЕ</p>
+            <h1 id="todayDate">5 июля</h1>
           </div>
           <button class="weather-chip" aria-label="Погода">+18° <span>☁</span></button>
         </div>
 
-        <article class="rotation-card">
+        <article class="rotation-card" id="rotationCard">
           <div class="rotation-card-top">
             <div>
-              <span class="status-pill"><i></i> Вахта</span>
-              <h2>18-й день из 30</h2>
-              <p>До возвращения домой — 12 дней</p>
+              <span class="status-pill"><i></i> <b id="rotationStatus">Вахта</b></span>
+              <h2 id="rotationDay">18-й день из 30</h2>
+              <p id="rotationHint">До возвращения домой — 12 дней</p>
             </div>
-            <div class="rotation-ring" style="--progress: 60">
-              <div><strong>60%</strong><small>цикла</small></div>
+            <div class="rotation-ring" id="rotationRing" style="--progress: 60">
+              <div><strong id="rotationPercent">60%</strong><small>цикла</small></div>
             </div>
           </div>
-          <div class="progress-track"><span style="width:60%"></span></div>
+          <div class="progress-track"><span id="rotationProgress" style="width:60%"></span></div>
           <div class="rotation-footer">
-            <span>17 июня</span>
-            <strong>Домой 17 июля</strong>
+            <span id="rotationStart">17 июня</span>
+            <strong id="rotationEnd">Домой 17 июля</strong>
           </div>
         </article>
 
@@ -284,35 +363,7 @@ h2 { font-size: 21px; letter-spacing: -.03em; }
           <button class="text-button" data-nav-target="tasks">Все задачи</button>
         </div>
 
-        <div class="timeline" id="todayTimeline">
-          <div class="timeline-item event done">
-            <time>08:30</time>
-            <span class="timeline-dot"></span>
-            <article>
-              <div class="item-icon warm">☕</div>
-              <div><strong>Завтрак</strong><p>Столовая · выполнено</p></div>
-              <button class="check-button checked" aria-label="Выполнено">✓</button>
-            </article>
-          </div>
-          <div class="timeline-item task">
-            <time>14:00</time>
-            <span class="timeline-dot"></span>
-            <article>
-              <div class="item-icon cyan">▤</div>
-              <div><strong>Собрать документы</strong><p>20 мин · важно</p></div>
-              <button class="check-button" data-task-check="documents" aria-label="Выполнить">✓</button>
-            </article>
-          </div>
-          <div class="timeline-item shift night">
-            <time>20:00</time>
-            <span class="timeline-dot"></span>
-            <article>
-              <div class="item-icon night-icon">☾</div>
-              <div><strong>Ночная смена</strong><p>20:00–08:00 · участок №3</p></div>
-              <span class="duration-badge">12 ч</span>
-            </article>
-          </div>
-        </div>
+        <div class="timeline" id="todayTimeline"></div>
       </section>
 
       <section class="screen" data-screen="year">
@@ -333,15 +384,15 @@ h2 { font-size: 21px; letter-spacing: -.03em; }
 
         <article class="next-change-card">
           <div class="plane-icon">↗</div>
-          <div><small>БЛИЖАЙШАЯ СМЕНА РЕЖИМА</small><strong>Домой через 12 дней</strong><p>17 июля · пятница</p></div>
+          <div><small>БЛИЖАЙШАЯ СМЕНА РЕЖИМА</small><strong id="nextRotationTitle">Домой через 12 дней</strong><p id="nextRotationDate">17 июля · пятница</p></div>
         </article>
 
         <div class="months-grid" id="monthsGrid"></div>
 
         <article class="year-summary">
-          <div><strong>182</strong><span>дня на вахте</span></div>
-          <div class="day-summary"><strong>158</strong><span>дневных смен</span></div>
-          <div class="night-summary"><strong>24</strong><span>ночные смены</span></div>
+          <div><strong id="yearWorkDays">182</strong><span>дня на вахте</span></div>
+          <div class="day-summary"><strong id="yearDayShifts">158</strong><span>дневных смен</span></div>
+          <div class="night-summary"><strong id="yearNightShifts">24</strong><span>ночные смены</span></div>
         </article>
       </section>
 
@@ -360,36 +411,21 @@ h2 { font-size: 21px; letter-spacing: -.03em; }
           <button data-task-tab="month">Месяц</button>
         </div>
 
-        <div class="focus-card">
+        <div class="planner-toolbar" id="plannerToolbar">
+          <div><small id="taskPeriodLabel">Сегодня</small><strong id="taskPeriodCount">0 задач</strong></div>
+          <button id="openWeekPlanner">Настроить неделю</button>
+        </div>
+
+        <div class="focus-card" id="focusCard">
           <div class="focus-top">
             <span>ГЛАВНОЕ НА СЕГОДНЯ</span>
-            <span>1 из 3</span>
+            <span id="focusCount">0 из 0</span>
           </div>
-          <strong>Подготовить документы к медкомиссии</strong>
-          <div class="focus-progress"><span></span></div>
+          <strong id="focusTaskName">Добавьте важную задачу</strong>
+          <div class="focus-progress"><span id="focusProgress"></span></div>
         </div>
 
-        <div class="task-list" id="taskList">
-          <article class="task-row" data-context="shift">
-            <button class="large-check" data-list-check="0">✓</button>
-            <div><strong>Собрать документы</strong><p><span class="tag important">Важно</span> Сегодня · 20 мин</p></div>
-            <button class="more-button">•••</button>
-          </article>
-          <article class="task-row" data-context="shift">
-            <button class="large-check" data-list-check="1">✓</button>
-            <div><strong>Позвонить домой</strong><p><span class="tag shift-tag">Вахта</span> Сегодня · 19:00</p></div>
-            <button class="more-button">•••</button>
-          </article>
-          <article class="task-row" data-context="home">
-            <button class="large-check" data-list-check="2">✓</button>
-            <div><strong>Записаться к стоматологу</strong><p><span class="tag home-tag">Межвахта</span> До 20 июля</p></div>
-            <button class="more-button">•••</button>
-          </article>
-        </div>
-
-        <div class="future-heading"><span>ПОЗЖЕ</span><span>4 задачи</span></div>
-        <button class="simple-list-row"><span>Подготовить список покупок</span><small>17 июля ›</small></button>
-        <button class="simple-list-row"><span>Заменить фильтр автомобиля</span><small>19 июля ›</small></button>
+        <div class="task-list" id="taskList"></div>
       </section>
 
       <section class="screen" data-screen="stats">
@@ -399,27 +435,27 @@ h2 { font-size: 21px; letter-spacing: -.03em; }
         </div>
 
         <div class="period-switch">
-          <button>Месяц</button><button>Квартал</button><button class="active">Год</button>
+          <button data-stats-period="month">Месяц</button><button data-stats-period="quarter">Квартал</button><button class="active" data-stats-period="year">Год</button>
         </div>
 
         <article class="hours-card">
-          <div class="hours-ring" style="--progress: 83">
+          <div class="hours-ring" id="hoursRing" style="--progress: 83">
             <div><small>ФАКТ</small><strong id="actualHours">1 640</strong><span>часов</span></div>
           </div>
           <div class="hours-metrics">
-            <div><span><i class="norm-dot"></i>Норма</span><strong>1 972 ч</strong></div>
-            <div><span><i class="plan-dot"></i>План</span><strong>1 988 ч</strong></div>
-            <div><span><i class="remain-dot"></i>Осталось</span><strong>332 ч</strong></div>
+            <div><span><i class="norm-dot"></i>Норма</span><strong id="normHours">1 972 ч</strong></div>
+            <div><span><i class="plan-dot"></i>План</span><strong id="planHours">1 988 ч</strong></div>
+            <div><span><i class="remain-dot"></i>Осталось</span><strong id="remainHours">332 ч</strong></div>
           </div>
         </article>
 
         <article class="forecast-card">
           <div class="forecast-icon">↗</div>
-          <div><small>ПРОГНОЗ К КОНЦУ ГОДА</small><strong>+16 часов к норме</strong><p>Запланировано 1 988 из 1 972 часов</p></div>
+          <div><small id="forecastLabel">ПРОГНОЗ К КОНЦУ ГОДА</small><strong id="forecastTitle">+16 часов к норме</strong><p id="forecastText">Запланировано 1 988 из 1 972 часов</p></div>
         </article>
 
         <div class="section-heading compact">
-          <div><p class="eyebrow">ПО МЕСЯЦАМ</p><h2>План и факт</h2></div>
+          <div><p class="eyebrow" id="chartPeriodLabel">ПО МЕСЯЦАМ</p><h2>План и факт</h2></div>
           <button class="text-button" id="exportStats">Экспорт</button>
         </div>
         <article class="chart-card">
@@ -428,8 +464,8 @@ h2 { font-size: 21px; letter-spacing: -.03em; }
         </article>
 
         <div class="shift-breakdown">
-          <article><div class="breakdown-icon day-icon">☀</div><div><small>ДНЕВНЫЕ</small><strong>112 смен</strong><p>1 120 часов</p></div></article>
-          <article><div class="breakdown-icon moon-icon">☾</div><div><small>НОЧНЫЕ</small><strong>52 смены</strong><p>520 часов</p></div></article>
+          <article><div class="breakdown-icon day-icon">☀</div><div><small>ДНЕВНЫЕ</small><strong id="dayShiftCount">112 смен</strong><p id="dayShiftHours">1 120 часов</p></div></article>
+          <article><div class="breakdown-icon moon-icon">☾</div><div><small>НОЧНЫЕ</small><strong id="nightShiftCount">52 смены</strong><p id="nightShiftHours">520 часов</p></div></article>
         </div>
       </section>
     </main>
@@ -458,115 +494,701 @@ h2 { font-size: 21px; letter-spacing: -.03em; }
     <button class="voice-button" id="voiceButton"><span>●</span><div><strong>Сказать голосом</strong><small>Например: «Ночная смена завтра с восьми»</small></div></button>
   </section>
 
-  <section class="bottom-sheet form-sheet" id="formSheet" aria-hidden="true">
+  <section class="bottom-sheet form-sheet tall-sheet" id="formSheet" aria-hidden="true">
     <div class="sheet-handle"></div>
     <div class="sheet-heading">
       <div><p class="eyebrow" id="formEyebrow">НОВАЯ ЗАДАЧА</p><h2 id="formTitle">Добавить задачу</h2></div>
-      <button class="close-sheet" data-close-form>×</button>
+      <button class="close-sheet" type="button" data-close-form>×</button>
     </div>
     <form id="quickForm">
       <input type="hidden" id="entryType" value="task">
+      <input type="hidden" id="editTaskId">
       <label class="input-label">Название
         <input id="entryName" required placeholder="Что нужно сделать?">
       </label>
+
+      <div class="task-fields" id="taskFields">
+        <div class="two-fields">
+          <label class="input-label">Важность
+            <select id="taskPriority">
+              <option value="high">Высокая</option>
+              <option value="medium" selected>Обычная</option>
+              <option value="low">Низкая</option>
+            </select>
+          </label>
+          <label class="input-label">Длительность
+            <select id="taskDuration">
+              <option value="15">15 минут</option>
+              <option value="30" selected>30 минут</option>
+              <option value="60">1 час</option>
+              <option value="90">1,5 часа</option>
+              <option value="120">2 часа</option>
+            </select>
+          </label>
+        </div>
+
+        <span class="field-caption">КАК ЗАПЛАНИРОВАТЬ</span>
+        <div class="choice-switch">
+          <button type="button" class="active" data-schedule-mode="manual">Выбрать самому</button>
+          <button type="button" data-schedule-mode="auto">Подобрать автоматически</button>
+        </div>
+
+        <div class="two-fields" id="manualScheduleFields">
+          <label class="input-label">Дата<input type="date" id="entryDate"></label>
+          <label class="input-label">Время<input type="time" id="entryTime" value="14:00"></label>
+        </div>
+
+        <div class="auto-schedule-note" id="autoScheduleNote">
+          <span>✦</span>
+          <p>Помощник найдёт свободное окно с учётом важности, длительности и режима «вахта / дома».</p>
+        </div>
+
+        <div class="two-fields">
+          <label class="input-label">Контекст
+            <select id="entryContext"><option>Вахта</option><option>Межвахта</option><option>Всегда</option></select>
+          </label>
+          <label class="input-label">Повторять
+            <select id="taskRepeat">
+              <option value="none">Не повторять</option>
+              <option value="daily">Каждый день</option>
+              <option value="weekdays">По дням недели</option>
+              <option value="weekly">Каждую неделю</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="repeat-settings" id="repeatSettings">
+          <span class="field-caption">ВЫБЕРИТЕ ДНИ</span>
+          <div class="weekday-picker">
+            <button type="button" data-weekday="1">Пн</button>
+            <button type="button" data-weekday="2">Вт</button>
+            <button type="button" data-weekday="3">Ср</button>
+            <button type="button" data-weekday="4">Чт</button>
+            <button type="button" data-weekday="5">Пт</button>
+            <button type="button" data-weekday="6">Сб</button>
+            <button type="button" data-weekday="0">Вс</button>
+          </div>
+          <label class="input-label">Добавить в период
+            <select id="repeatScope"><option value="week">Эта неделя</option><option value="month">До конца месяца</option></select>
+          </label>
+        </div>
+      </div>
+
       <div class="shift-fields" id="shiftFields">
         <label class="input-label">Тип смены
           <select id="shiftType"><option value="day">☀ Дневная</option><option value="night">☾ Ночная</option><option value="mixed">◐ Смешанная</option></select>
         </label>
+        <label class="input-label">Дата<input type="date" id="shiftDate"></label>
         <div class="two-fields">
           <label class="input-label">Начало<input type="time" id="startTime" value="08:00"></label>
           <label class="input-label">Окончание<input type="time" id="endTime" value="20:00"></label>
         </div>
       </div>
-      <div class="two-fields">
-        <label class="input-label">Дата<input type="date" id="entryDate" value="2026-07-05"></label>
-        <label class="input-label">Контекст
-          <select id="entryContext"><option>Вахта</option><option>Межвахта</option><option>Всегда</option></select>
-        </label>
+
+      <div class="note-fields" id="noteFields">
+        <div class="two-fields">
+          <label class="input-label">Дата<input type="date" id="noteDate"></label>
+          <label class="input-label">Контекст
+            <select id="noteContext"><option>Вахта</option><option>Межвахта</option><option>Всегда</option></select>
+          </label>
+        </div>
       </div>
       <button class="save-button" type="submit">Сохранить</button>
     </form>
   </section>
 
+  <section class="bottom-sheet tall-sheet" id="rotationSheet" aria-hidden="true">
+    <div class="sheet-handle"></div>
+    <div class="sheet-heading">
+      <div><p class="eyebrow">РАБОЧИЙ ЦИКЛ</p><h2>Настроить год</h2></div>
+      <button class="close-sheet" type="button" data-close-rotation>×</button>
+    </div>
+    <form id="rotationForm" class="sheet-form">
+      <span class="field-caption">ГОТОВЫЙ ШАБЛОН</span>
+      <div class="preset-grid">
+        <button type="button" data-rotation-preset="30,30">30 / 30</button>
+        <button type="button" data-rotation-preset="45,45">45 / 45</button>
+        <button type="button" data-rotation-preset="60,30">60 / 30</button>
+        <button type="button" data-rotation-preset="custom">Свой</button>
+      </div>
+      <div class="two-fields">
+        <label class="input-label">Дней на вахте<input type="number" min="1" max="180" id="rotationWorkDays" value="30"></label>
+        <label class="input-label">Дней дома<input type="number" min="1" max="180" id="rotationHomeDays" value="30"></label>
+      </div>
+      <label class="input-label">Первый день рабочей вахты<input type="date" id="rotationStartDate" value="2026-06-17"></label>
+      <label class="input-label">Смены внутри вахты
+        <select id="rotationShiftMode">
+          <option value="day">Только дневные</option>
+          <option value="night">Только ночные</option>
+          <option value="alternate" selected>7 дневных / 7 ночных</option>
+        </select>
+      </label>
+      <div class="rotation-preview" id="rotationPreview"></div>
+      <button class="save-button" type="submit">Применить график</button>
+    </form>
+  </section>
+
+  <section class="bottom-sheet menu-sheet" id="taskMenuSheet" aria-hidden="true">
+    <div class="sheet-handle"></div>
+    <div class="sheet-heading">
+      <div><p class="eyebrow">УПРАВЛЕНИЕ ЗАДАЧЕЙ</p><h2 id="taskMenuTitle">Задача</h2></div>
+      <button class="close-sheet" data-close-task-menu>×</button>
+    </div>
+    <div class="menu-actions">
+      <button data-task-action="edit"><span>✎</span><div><strong>Редактировать</strong><small>Изменить время и важность</small></div></button>
+      <button data-task-action="tomorrow"><span>→</span><div><strong>Перенести на завтра</strong><small>Время сохранится</small></div></button>
+      <button data-task-action="duplicate"><span>⧉</span><div><strong>Добавить ещё на день</strong><small>Создать копию в выбранной дате</small></div></button>
+      <button data-task-action="repeat-week"><span>↻</span><div><strong>Повторить на неделю</strong><small>В те же дни и время</small></div></button>
+      <button class="danger-action" data-task-action="delete"><span>×</span><div><strong>Удалить</strong><small>Убрать задачу из плана</small></div></button>
+    </div>
+  </section>
+
+  <section class="bottom-sheet full-sheet" id="weekPlannerSheet" aria-hidden="true">
+    <div class="sheet-handle"></div>
+    <div class="sheet-heading">
+      <div><p class="eyebrow">НЕДЕЛЬНЫЙ ПЛАН</p><h2 id="weekPlannerTitle">6–12 июля</h2></div>
+      <button class="close-sheet" data-close-week-planner>×</button>
+    </div>
+    <div class="week-summary">
+      <div><strong id="weekTaskCount">0</strong><span>задач</span></div>
+      <div><strong id="weekFreeCount">7</strong><span>свободных окон</span></div>
+      <button id="autoArrangeWeek">✦ Распределить автоматически</button>
+    </div>
+    <div class="week-planner-list" id="weekPlannerList"></div>
+    <button class="save-button" data-close-week-planner>Готово</button>
+  </section>
+
+  <section class="bottom-sheet compact-sheet" id="duplicateTaskSheet" aria-hidden="true">
+    <div class="sheet-handle"></div>
+    <div class="sheet-heading">
+      <div><p class="eyebrow">КОПИЯ ЗАДАЧИ</p><h2>Добавить ещё на день</h2></div>
+      <button class="close-sheet" type="button" data-close-duplicate>×</button>
+    </div>
+    <form id="duplicateTaskForm" class="sheet-form">
+      <label class="input-label">Новая дата<input type="date" id="duplicateTaskDate"></label>
+      <label class="input-label">Время<input type="time" id="duplicateTaskTime"></label>
+      <button class="save-button" type="submit">Добавить копию</button>
+    </form>
+  </section>
+
   <div class="toast" id="toast" role="status"></div>
   <script>
+const DAY_MS = 86_400_000;
+const now = new Date();
+const TODAY = dateKey(now);
+const CURRENT_YEAR = now.getFullYear();
+
+const defaultRotation = {
+  workDays: 30,
+  homeDays: 30,
+  startDate: `${CURRENT_YEAR}-06-17`,
+  shiftMode: "alternate"
+};
+
+const defaultTasks = [
+  {
+    id: "task-documents",
+    title: "Собрать документы",
+    date: TODAY,
+    time: "14:00",
+    duration: 30,
+    priority: "high",
+    context: "Вахта",
+    completed: false,
+    auto: false
+  },
+  {
+    id: "task-call-home",
+    title: "Позвонить домой",
+    date: TODAY,
+    time: "19:00",
+    duration: 15,
+    priority: "medium",
+    context: "Вахта",
+    completed: false,
+    auto: false
+  },
+  {
+    id: "task-medkit",
+    title: "Проверить аптечку",
+    date: dateKey(addDays(now, 1)),
+    time: "11:00",
+    duration: 30,
+    priority: "high",
+    context: "Вахта",
+    completed: false,
+    auto: false
+  },
+  {
+    id: "task-dentist",
+    title: "Записаться к стоматологу",
+    date: dateKey(addDays(now, 3)),
+    time: "10:30",
+    duration: 30,
+    priority: "medium",
+    context: "Межвахта",
+    completed: false,
+    auto: false
+  },
+  {
+    id: "task-shopping",
+    title: "Подготовить список покупок",
+    date: dateKey(addDays(now, 5)),
+    time: "17:00",
+    duration: 30,
+    priority: "low",
+    context: "Межвахта",
+    completed: false,
+    auto: false
+  }
+];
+
+const defaultShifts = [
+  {
+    id: "shift-default",
+    title: "Ночная смена",
+    date: TODAY,
+    type: "night",
+    start: "20:00",
+    end: "08:00"
+  }
+];
+
 const state = {
   screen: localStorage.getItem("ritm-screen") || "today",
-  completed: JSON.parse(localStorage.getItem("ritm-completed") || "[]"),
-  entries: JSON.parse(localStorage.getItem("ritm-entries") || "[]")
+  taskTab: localStorage.getItem("ritm-task-tab") || "day",
+  statsPeriod: localStorage.getItem("ritm-stats-period") || "year",
+  tasks: loadJson("ritm-tasks-v2", defaultTasks),
+  shifts: loadJson("ritm-shifts-v2", defaultShifts),
+  notes: loadJson("ritm-notes-v2", []),
+  rotation: loadJson("ritm-rotation-v2", defaultRotation),
+  scheduleMode: "manual",
+  activeTaskId: null,
+  presetTaskDate: null
 };
 
 const pageMeta = {
-  today: ["На вахте", "Сегодня"],
-  year: ["График 30 / 30", "Год"],
-  tasks: ["На вахте", "Задачи"],
-  stats: ["Учётный период: год", "Рабочие часы"]
+  today: ["Мой ритм", "Сегодня"],
+  year: ["Рабочий цикл", "Год"],
+  tasks: ["Планы и дела", "Задачи"],
+  stats: ["Учёт рабочего времени", "Часы"]
 };
 
-const monthNames = ["Январь","Февраль","Март","Апрель","Май","Июнь","Июль","Август","Сентябрь","Октябрь","Ноябрь","Декабрь"];
-const weekNames = ["П","В","С","Ч","П","С","В"];
-const daysInMonth = [31,28,31,30,31,30,31,31,30,31,30,31];
-const monthStarts = [3,6,6,2,4,0,2,5,1,3,6,1];
+const monthNames = [
+  "Январь", "Февраль", "Март", "Апрель", "Май", "Июнь",
+  "Июль", "Август", "Сентябрь", "Октябрь", "Ноябрь", "Декабрь"
+];
+const monthNamesGenitive = [
+  "января", "февраля", "марта", "апреля", "мая", "июня",
+  "июля", "августа", "сентября", "октября", "ноября", "декабря"
+];
+const weekdayNames = ["Вс", "Пн", "Вт", "Ср", "Чт", "Пт", "Сб"];
+const weekdayNamesFull = [
+  "ВОСКРЕСЕНЬЕ", "ПОНЕДЕЛЬНИК", "ВТОРНИК", "СРЕДА",
+  "ЧЕТВЕРГ", "ПЯТНИЦА", "СУББОТА"
+];
+const weekLetters = ["П", "В", "С", "Ч", "П", "С", "В"];
 
-function workStatus(month, day) {
-  const dayOfYear = daysInMonth.slice(0, month).reduce((a,b) => a+b, 0) + day;
-  const phase = ((dayOfYear - 2) % 60 + 60) % 60;
-  if (phase === 0 || phase === 29) return "travel-day";
-  return phase > 0 && phase < 30 ? "work-day" : "home-day";
+const monthlyHours = [
+  { norm: 120, plan: 156, actual: 154, day: 9, night: 4 },
+  { norm: 152, plan: 156, actual: 152, day: 8, night: 5 },
+  { norm: 168, plan: 168, actual: 166, day: 9, night: 5 },
+  { norm: 175, plan: 180, actual: 176, day: 10, night: 5 },
+  { norm: 151, plan: 156, actual: 154, day: 8, night: 5 },
+  { norm: 167, plan: 168, actual: 166, day: 9, night: 5 },
+  { norm: 184, plan: 180, actual: 72, day: 4, night: 2 },
+  { norm: 168, plan: 168, actual: 0, day: 9, night: 5 },
+  { norm: 176, plan: 168, actual: 0, day: 8, night: 6 },
+  { norm: 176, plan: 180, actual: 0, day: 10, night: 5 },
+  { norm: 159, plan: 156, actual: 0, day: 8, night: 5 },
+  { norm: 176, plan: 168, actual: 0, day: 9, night: 5 }
+];
+
+const allSheets = [
+  "addSheet", "formSheet", "rotationSheet", "taskMenuSheet",
+  "weekPlannerSheet", "duplicateTaskSheet"
+].map(id => document.querySelector(`#${id}`));
+const backdrop = document.querySelector("#sheetBackdrop");
+let toastTimer;
+
+function loadJson(key, fallback) {
+  try {
+    const value = JSON.parse(localStorage.getItem(key) || "null");
+    return value || structuredClone(fallback);
+  } catch {
+    return structuredClone(fallback);
+  }
+}
+
+function saveState() {
+  localStorage.setItem("ritm-tasks-v2", JSON.stringify(state.tasks));
+  localStorage.setItem("ritm-shifts-v2", JSON.stringify(state.shifts));
+  localStorage.setItem("ritm-notes-v2", JSON.stringify(state.notes));
+  localStorage.setItem("ritm-rotation-v2", JSON.stringify(state.rotation));
+  localStorage.setItem("ritm-task-tab", state.taskTab);
+  localStorage.setItem("ritm-stats-period", state.statsPeriod);
+}
+
+function dateKey(date) {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
+
+function parseDate(key) {
+  const [year, month, day] = key.split("-").map(Number);
+  return new Date(year, month - 1, day, 12);
+}
+
+function addDays(date, amount) {
+  const result = new Date(date);
+  result.setDate(result.getDate() + amount);
+  return result;
+}
+
+function daysBetween(from, to) {
+  const a = new Date(from.getFullYear(), from.getMonth(), from.getDate());
+  const b = new Date(to.getFullYear(), to.getMonth(), to.getDate());
+  return Math.round((b - a) / DAY_MS);
+}
+
+function startOfWeek(date) {
+  const day = date.getDay();
+  return addDays(date, -((day + 6) % 7));
+}
+
+function endOfMonth(date) {
+  return new Date(date.getFullYear(), date.getMonth() + 1, 0, 12);
+}
+
+function formatShortDate(key) {
+  const date = parseDate(key);
+  return `${date.getDate()} ${monthNamesGenitive[date.getMonth()]}`;
+}
+
+function formatFullDay(key) {
+  const date = parseDate(key);
+  return `${weekdayNames[date.getDay()]}, ${date.getDate()} ${monthNamesGenitive[date.getMonth()]}`;
+}
+
+function formatNumber(value) {
+  return new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 1 }).format(value);
+}
+
+function pluralTasks(value) {
+  const lastTwo = value % 100;
+  const last = value % 10;
+  if (lastTwo >= 11 && lastTwo <= 14) return "задач";
+  if (last === 1) return "задача";
+  if (last >= 2 && last <= 4) return "задачи";
+  return "задач";
+}
+
+function escapeHtml(value = "") {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;"
+  }[char]));
+}
+
+function uid(prefix = "item") {
+  return `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+}
+
+function getCycleInfo(date) {
+  const rotation = state.rotation;
+  const start = parseDate(rotation.startDate);
+  const cycleLength = rotation.workDays + rotation.homeDays;
+  const diff = daysBetween(start, date);
+  const phase = ((diff % cycleLength) + cycleLength) % cycleLength;
+  const working = phase < rotation.workDays;
+  const periodLength = working ? rotation.workDays : rotation.homeDays;
+  const periodDay = working ? phase + 1 : phase - rotation.workDays + 1;
+  const remaining = working ? rotation.workDays - phase : cycleLength - phase;
+  const nextDate = addDays(date, remaining);
+  return { phase, working, periodLength, periodDay, remaining, nextDate, cycleLength };
+}
+
+function getDayType(date) {
+  const info = getCycleInfo(date);
+  if (info.phase === 0 || info.phase === state.rotation.workDays) return "travel";
+  if (!info.working) return "home";
+  if (state.rotation.shiftMode === "night") return "night";
+  if (state.rotation.shiftMode === "day") return "day";
+  return Math.floor((info.phase - 1) / 7) % 2 === 1 ? "night" : "day";
+}
+
+function renderTodayHeader() {
+  const date = parseDate(TODAY);
+  document.querySelector("#todayWeekday").textContent = weekdayNamesFull[date.getDay()];
+  document.querySelector("#todayDate").textContent = `${date.getDate()} ${monthNamesGenitive[date.getMonth()]}`;
+}
+
+function renderRotationCard() {
+  const date = parseDate(TODAY);
+  const info = getCycleInfo(date);
+  const progress = Math.round(info.periodDay / info.periodLength * 100);
+  const status = info.working ? "Вахта" : "Межвахта";
+  const nextStatus = info.working ? "Домой" : "На вахту";
+  const periodStart = addDays(date, -(info.periodDay - 1));
+
+  document.querySelector("#rotationStatus").textContent = status;
+  document.querySelector("#rotationDay").textContent = `${info.periodDay}-й день из ${info.periodLength}`;
+  document.querySelector("#rotationHint").textContent = `${nextStatus} через ${info.remaining} дн.`;
+  document.querySelector("#rotationPercent").textContent = `${progress}%`;
+  document.querySelector("#rotationRing").style.setProperty("--progress", progress);
+  document.querySelector("#rotationProgress").style.width = `${progress}%`;
+  document.querySelector("#rotationStart").textContent = formatShortDate(dateKey(periodStart));
+  document.querySelector("#rotationEnd").textContent = `${nextStatus} ${formatShortDate(dateKey(info.nextDate))}`;
+  document.querySelector("#nextRotationTitle").textContent = `${nextStatus} через ${info.remaining} дн.`;
+  document.querySelector("#nextRotationDate").textContent =
+    `${formatShortDate(dateKey(info.nextDate))} · ${weekdayNames[info.nextDate.getDay()]}`;
+
+  const context = document.querySelector("#contextLabel");
+  if (state.screen === "today" || state.screen === "tasks") context.textContent = info.working ? "На вахте" : "Дома";
 }
 
 function renderMonths() {
   const root = document.querySelector("#monthsGrid");
+  let workDays = 0;
+  let dayShifts = 0;
+  let nightShifts = 0;
+
   root.innerHTML = monthNames.map((name, month) => {
-    const blanks = Array.from({length: monthStarts[month]}, () => '<i class="empty">0</i>').join("");
-    const days = Array.from({length: daysInMonth[month]}, (_, index) => {
+    const count = new Date(CURRENT_YEAR, month + 1, 0).getDate();
+    const offset = (new Date(CURRENT_YEAR, month, 1).getDay() + 6) % 7;
+    const blanks = Array.from({ length: offset }, () => '<i class="empty">0</i>').join("");
+    const days = Array.from({ length: count }, (_, index) => {
       const day = index + 1;
-      const status = workStatus(month, day);
-      const night = status === "work-day" && (day + month) % 4 === 0 ? " night-day" : "";
-      return `<i class="${status}${night}">${day}</i>`;
+      const date = new Date(CURRENT_YEAR, month, day, 12);
+      const type = getDayType(date);
+      if (type === "day" || type === "night") workDays += 1;
+      if (type === "day") dayShifts += 1;
+      if (type === "night") nightShifts += 1;
+      const classes = {
+        day: "work-day",
+        night: "work-day night-day",
+        travel: "travel-day",
+        home: "home-day"
+      }[type];
+      return `<i class="${classes}" data-calendar-date="${dateKey(date)}">${day}</i>`;
     }).join("");
-    return `<article class="month-card ${month === 6 ? "current" : ""}" data-month="${month}">
+    return `<article class="month-card ${month === now.getMonth() ? "current" : ""}" data-month="${month}">
       <h3>${name}</h3>
-      <div class="mini-week">${weekNames.map(d => `<span>${d}</span>`).join("")}</div>
+      <div class="mini-week">${weekLetters.map(letter => `<span>${letter}</span>`).join("")}</div>
       <div class="mini-days">${blanks}${days}</div>
     </article>`;
   }).join("");
 
-  document.querySelectorAll(".month-card").forEach(card => card.addEventListener("click", () => {
-    showToast(`${monthNames[Number(card.dataset.month)]}: нажмите «Настроить», чтобы изменить график`);
-  }));
+  document.querySelector("#yearWorkDays").textContent = workDays;
+  document.querySelector("#yearDayShifts").textContent = dayShifts;
+  document.querySelector("#yearNightShifts").textContent = nightShifts;
 }
 
-function renderChart() {
-  const plan = [160,168,176,168,176,168,184,176,168,176,168,168];
-  const actual = [158,172,170,165,181,171,184,176,168,0,0,0];
-  const max = 200;
-  document.querySelector("#hoursChart").innerHTML = monthNames.map((name, i) => `
-    <div class="bar-group">
-      <i class="bar" style="height:${plan[i] / max * 100}%"></i>
-      <i class="bar actual" style="height:${actual[i] / max * 100}%"></i>
-      <label>${name.slice(0,3)}</label>
-    </div>`).join("");
+function renderTodayTimeline() {
+  const root = document.querySelector("#todayTimeline");
+  const entries = [
+    {
+      kind: "event",
+      sortTime: "08:30",
+      html: `<div class="timeline-item event done">
+        <time>08:30</time><span class="timeline-dot"></span>
+        <article><div class="item-icon warm">☕</div>
+        <div><strong>Завтрак</strong><p>Столовая · выполнено</p></div>
+        <button class="check-button checked" aria-label="Выполнено">✓</button></article>
+      </div>`
+    }
+  ];
+
+  state.tasks.filter(task => task.date === TODAY).forEach(task => {
+    const priority = priorityMeta(task.priority);
+    entries.push({
+      kind: "task",
+      sortTime: task.time || "12:00",
+      html: `<div class="timeline-item task ${task.completed ? "done" : ""}">
+        <time>${escapeHtml(task.time || "Гибко")}</time><span class="timeline-dot"></span>
+        <article><div class="item-icon cyan">▤</div>
+        <div><strong>${escapeHtml(task.title)}</strong><p>${task.duration} мин · ${priority.label.toLowerCase()}</p></div>
+        <button class="check-button ${task.completed ? "checked" : ""}" data-today-check="${task.id}" aria-label="Выполнить">✓</button>
+        <button class="more-button" data-task-menu="${task.id}" aria-label="Управление задачей">•••</button>
+        </article>
+      </div>`
+    });
+  });
+
+  state.shifts.filter(shift => shift.date === TODAY).forEach(shift => {
+    const icon = shift.type === "night" ? "☾" : shift.type === "day" ? "☀" : "◐";
+    const title = shift.title || (shift.type === "night" ? "Ночная смена" : "Дневная смена");
+    entries.push({
+      kind: "shift",
+      sortTime: shift.start,
+      html: `<div class="timeline-item shift ${shift.type}">
+        <time>${escapeHtml(shift.start)}</time><span class="timeline-dot"></span>
+        <article><div class="item-icon ${shift.type === "night" ? "night-icon" : "warm"}">${icon}</div>
+        <div><strong>${escapeHtml(title)}</strong><p>${escapeHtml(shift.start)}–${escapeHtml(shift.end)} · рабочая смена</p></div>
+        <span class="duration-badge">12 ч</span></article>
+      </div>`
+    });
+  });
+
+  entries.sort((a, b) => a.sortTime.localeCompare(b.sortTime));
+  root.innerHTML = entries.map(entry => entry.html).join("");
+}
+
+function priorityMeta(priority) {
+  return {
+    high: { label: "Важно", className: "priority-high", rank: 0 },
+    medium: { label: "Обычно", className: "priority-medium", rank: 1 },
+    low: { label: "Можно позже", className: "priority-low", rank: 2 }
+  }[priority] || { label: "Обычно", className: "priority-medium", rank: 1 };
+}
+
+function getTaskRange(tab = state.taskTab) {
+  const today = parseDate(TODAY);
+  if (tab === "day") return { from: today, to: today };
+  if (tab === "week") {
+    const from = startOfWeek(today);
+    return { from, to: addDays(from, 6) };
+  }
+  return {
+    from: new Date(today.getFullYear(), today.getMonth(), 1, 12),
+    to: endOfMonth(today)
+  };
+}
+
+function filteredTasks(tab = state.taskTab) {
+  const { from, to } = getTaskRange(tab);
+  return state.tasks
+    .filter(task => {
+      const date = parseDate(task.date);
+      return date >= from && date <= to;
+    })
+    .sort((a, b) => {
+      const dateCompare = a.date.localeCompare(b.date);
+      if (dateCompare) return dateCompare;
+      const timeCompare = (a.time || "99:99").localeCompare(b.time || "99:99");
+      if (timeCompare) return timeCompare;
+      return priorityMeta(a.priority).rank - priorityMeta(b.priority).rank;
+    });
+}
+
+function renderTaskView() {
+  const root = document.querySelector("#taskList");
+  const tasks = filteredTasks();
+  const range = getTaskRange();
+  const toolbar = document.querySelector("#plannerToolbar");
+  const labelMap = {
+    day: "Сегодня",
+    week: `${formatShortDate(dateKey(range.from))} — ${formatShortDate(dateKey(range.to))}`,
+    month: monthNames[range.from.getMonth()]
+  };
+
+  document.querySelector("#taskPeriodLabel").textContent = labelMap[state.taskTab];
+  document.querySelector("#taskPeriodCount").textContent = `${tasks.length} ${pluralTasks(tasks.length)}`;
+  toolbar.classList.toggle("week-active", state.taskTab === "week");
+  document.querySelectorAll("[data-task-tab]").forEach(button => {
+    button.classList.toggle("active", button.dataset.taskTab === state.taskTab);
+  });
+
+  if (!tasks.length) {
+    root.innerHTML = `<div class="empty-state"><span>＋</span><strong>План пока свободен</strong>
+      <p>Добавьте задачу с точным временем или разрешите помощнику найти свободное окно.</p>
+      <button data-empty-add>Добавить задачу</button></div>`;
+    renderFocusCard([]);
+    return;
+  }
+
+  let lastDate = "";
+  root.innerHTML = tasks.map(task => {
+    const priority = priorityMeta(task.priority);
+    const heading = state.taskTab === "day" || lastDate === task.date
+      ? ""
+      : `<div class="task-date-heading"><span>${formatFullDay(task.date)}</span><span>${tasks.filter(item => item.date === task.date).length}</span></div>`;
+    lastDate = task.date;
+    return `${heading}<article class="task-row ${task.completed ? "completed" : ""}" data-task-id="${task.id}">
+      <button class="large-check ${task.completed ? "checked" : ""}" data-list-check="${task.id}" aria-label="Выполнить">✓</button>
+      <div><strong>${escapeHtml(task.title)}</strong><p>
+        <span class="tag ${priority.className}">${priority.label}</span>
+        <span class="task-time">${task.time || "Время подберёт помощник"}</span> · ${task.duration} мин
+        ${task.auto ? " · ✦ авто" : ""}
+      </p></div>
+      <button class="more-button" data-task-menu="${task.id}" aria-label="Управление задачей">•••</button>
+    </article>`;
+  }).join("");
+  renderFocusCard(tasks);
+}
+
+function renderFocusCard(tasks) {
+  const todayTasks = state.tasks.filter(task => task.date === TODAY);
+  const completed = todayTasks.filter(task => task.completed).length;
+  const focus = todayTasks
+    .filter(task => !task.completed)
+    .sort((a, b) => priorityMeta(a.priority).rank - priorityMeta(b.priority).rank)[0];
+  const percent = todayTasks.length ? Math.round(completed / todayTasks.length * 100) : 0;
+  document.querySelector("#focusCount").textContent = `${completed} из ${todayTasks.length}`;
+  document.querySelector("#focusTaskName").textContent = focus?.title || "На сегодня всё выполнено";
+  document.querySelector("#focusProgress").style.width = `${percent}%`;
+  document.querySelector("#focusCard").classList.toggle("all-done", Boolean(todayTasks.length && !focus));
+}
+
+function renderWeekPlanner() {
+  const root = document.querySelector("#weekPlannerList");
+  const from = startOfWeek(parseDate(TODAY));
+  const to = addDays(from, 6);
+  const weekTasks = state.tasks.filter(task => {
+    const date = parseDate(task.date);
+    return date >= from && date <= to;
+  });
+  document.querySelector("#weekPlannerTitle").textContent =
+    `${formatShortDate(dateKey(from))} — ${formatShortDate(dateKey(to))}`;
+  document.querySelector("#weekTaskCount").textContent = weekTasks.length;
+  document.querySelector("#weekFreeCount").textContent =
+    Math.max(0, 14 - weekTasks.filter(task => task.time).length);
+
+  root.innerHTML = Array.from({ length: 7 }, (_, index) => {
+    const date = addDays(from, index);
+    const key = dateKey(date);
+    const tasks = weekTasks
+      .filter(task => task.date === key)
+      .sort((a, b) => (a.time || "99:99").localeCompare(b.time || "99:99"));
+    return `<article class="week-day-card">
+      <div class="week-day-head ${key === TODAY ? "today" : ""}">
+        <div><strong>${weekdayNames[date.getDay()]}</strong><span>${formatShortDate(key)}</span></div>
+        <button data-week-add="${key}" aria-label="Добавить задачу">+</button>
+      </div>
+      <div class="week-day-tasks">
+        ${tasks.length ? tasks.map(task => `<div class="week-mini-task">
+          <time>${task.time || "авто"}</time><strong>${escapeHtml(task.title)}</strong><i class="${task.priority}"></i>
+        </div>`).join("") : '<div class="week-empty">Свободный день</div>'}
+      </div>
+    </article>`;
+  }).join("");
 }
 
 function navigate(screen) {
   state.screen = screen;
   localStorage.setItem("ritm-screen", screen);
-  document.querySelectorAll(".screen").forEach(el => el.classList.toggle("active", el.dataset.screen === screen));
-  document.querySelectorAll("[data-nav]").forEach(el => el.classList.toggle("active", el.dataset.nav === screen));
+  document.querySelectorAll(".screen").forEach(element => {
+    element.classList.toggle("active", element.dataset.screen === screen);
+  });
+  document.querySelectorAll("[data-nav]").forEach(element => {
+    element.classList.toggle("active", element.dataset.nav === screen);
+  });
   document.querySelector("#contextLabel").textContent = pageMeta[screen][0];
   document.querySelector("#pageTitle").textContent = pageMeta[screen][1];
-  window.scrollTo({top: 0, behavior: "smooth"});
+  renderRotationCard();
+  if (screen === "tasks") renderTaskView();
+  if (screen === "stats") renderStats();
+  window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-document.querySelectorAll("[data-nav]").forEach(button => button.addEventListener("click", () => navigate(button.dataset.nav)));
-document.querySelectorAll("[data-nav-target]").forEach(button => button.addEventListener("click", () => navigate(button.dataset.navTarget)));
-
-const backdrop = document.querySelector("#sheetBackdrop");
-const addSheet = document.querySelector("#addSheet");
-const formSheet = document.querySelector("#formSheet");
-
 function openSheet(sheet) {
+  allSheets.forEach(item => {
+    if (item !== sheet) {
+      item.classList.remove("open");
+      item.setAttribute("aria-hidden", "true");
+    }
+  });
   backdrop.classList.add("open");
   sheet.classList.add("open");
   sheet.setAttribute("aria-hidden", "false");
@@ -574,15 +1196,39 @@ function openSheet(sheet) {
 
 function closeSheets() {
   backdrop.classList.remove("open");
-  [addSheet, formSheet].forEach(sheet => {
+  allSheets.forEach(sheet => {
     sheet.classList.remove("open");
     sheet.setAttribute("aria-hidden", "true");
   });
 }
 
-function openForm(type) {
-  addSheet.classList.remove("open");
+function setScheduleMode(mode) {
+  state.scheduleMode = mode;
+  document.querySelectorAll("[data-schedule-mode]").forEach(button => {
+    button.classList.toggle("active", button.dataset.scheduleMode === mode);
+  });
+  document.querySelector("#manualScheduleFields").style.display = mode === "manual" ? "grid" : "none";
+  document.querySelector("#autoScheduleNote").classList.toggle("visible", mode === "auto");
+}
+
+function openForm(type, options = {}) {
+  const form = document.querySelector("#quickForm");
+  form.reset();
   document.querySelector("#entryType").value = type;
+  document.querySelector("#editTaskId").value = "";
+  document.querySelector("#entryDate").value = options.date || TODAY;
+  document.querySelector("#shiftDate").value = options.date || TODAY;
+  document.querySelector("#noteDate").value = options.date || TODAY;
+  document.querySelector("#entryTime").value = "14:00";
+  document.querySelector("#startTime").value = "08:00";
+  document.querySelector("#endTime").value = "20:00";
+  document.querySelector("#taskPriority").value = "medium";
+  document.querySelector("#taskDuration").value = "30";
+  document.querySelector("#taskRepeat").value = "none";
+  document.querySelectorAll("[data-weekday]").forEach(button => button.classList.remove("active"));
+  document.querySelector("#repeatSettings").classList.remove("visible");
+  setScheduleMode(options.mode || "manual");
+
   const meta = {
     task: ["НОВАЯ ЗАДАЧА", "Добавить задачу", "Что нужно сделать?"],
     shift: ["НОВАЯ СМЕНА", "Добавить смену", "Например, ночная смена"],
@@ -591,134 +1237,558 @@ function openForm(type) {
   document.querySelector("#formEyebrow").textContent = meta[0];
   document.querySelector("#formTitle").textContent = meta[1];
   document.querySelector("#entryName").placeholder = meta[2];
+  document.querySelector("#taskFields").classList.toggle("visible", type === "task");
   document.querySelector("#shiftFields").classList.toggle("visible", type === "shift");
-  openSheet(formSheet);
-  setTimeout(() => document.querySelector("#entryName").focus(), 330);
+  document.querySelector("#noteFields").classList.toggle("visible", type === "note");
+
+  if (options.task) {
+    const task = options.task;
+    document.querySelector("#formEyebrow").textContent = "РЕДАКТИРОВАНИЕ";
+    document.querySelector("#formTitle").textContent = "Изменить задачу";
+    document.querySelector("#editTaskId").value = task.id;
+    document.querySelector("#entryName").value = task.title;
+    document.querySelector("#entryDate").value = task.date;
+    document.querySelector("#entryTime").value = task.time || "14:00";
+    document.querySelector("#taskPriority").value = task.priority;
+    document.querySelector("#taskDuration").value = String(task.duration);
+    document.querySelector("#entryContext").value = task.context;
+    setScheduleMode(task.auto ? "auto" : "manual");
+  }
+
+  openSheet(document.querySelector("#formSheet"));
+  setTimeout(() => document.querySelector("#entryName").focus(), 300);
 }
 
-document.querySelector("#addMain").addEventListener("click", () => openSheet(addSheet));
-document.querySelectorAll("[data-open-add]").forEach(button => button.addEventListener("click", () => { openSheet(addSheet); openForm(button.dataset.openAdd); }));
-document.querySelectorAll("[data-add-type]").forEach(button => button.addEventListener("click", () => openForm(button.dataset.addType)));
-document.querySelectorAll("[data-close-sheet], [data-close-form]").forEach(button => button.addEventListener("click", closeSheets));
-backdrop.addEventListener("click", closeSheets);
+function getAutoSlot(task, preferredDate = TODAY, rangeEnd = null) {
+  const times = task.priority === "high"
+    ? ["09:30", "11:00", "14:00", "16:00"]
+    : task.priority === "low"
+      ? ["16:00", "18:00", "19:30", "11:00"]
+      : ["11:00", "14:00", "16:30", "18:00"];
+  const start = parseDate(preferredDate);
+  const maximum = rangeEnd ? parseDate(rangeEnd) : addDays(start, 14);
 
-document.querySelector("#quickForm").addEventListener("submit", event => {
-  event.preventDefault();
-  const entry = {
-    type: document.querySelector("#entryType").value,
-    name: document.querySelector("#entryName").value.trim(),
-    date: document.querySelector("#entryDate").value,
-    context: document.querySelector("#entryContext").value,
-    shiftType: document.querySelector("#shiftType").value,
+  const candidates = [];
+  for (let date = new Date(start); date <= maximum; date = addDays(date, 1)) {
+    const key = dateKey(date);
+    const type = getDayType(date);
+    const preferred =
+      task.context === "Всегда" ||
+      (task.context === "Вахта" && ["day", "night", "travel"].includes(type)) ||
+      (task.context === "Межвахта" && type === "home");
+    candidates.push({ key, preferred });
+  }
+
+  candidates.sort((a, b) => Number(b.preferred) - Number(a.preferred) || a.key.localeCompare(b.key));
+  for (const candidate of candidates) {
+    for (const time of times) {
+      const occupied = state.tasks.some(existing =>
+        existing.date === candidate.key && existing.time === time && !existing.completed
+      );
+      if (!occupied) return { date: candidate.key, time };
+    }
+  }
+  return { date: preferredDate, time: "18:00" };
+}
+
+function buildRepeatDates(baseDate, repeat, scope, weekdays) {
+  const start = parseDate(baseDate);
+  if (repeat === "none") return [baseDate];
+  if (repeat === "weekly") {
+    const end = endOfMonth(start);
+    const dates = [];
+    for (let date = new Date(start); date <= end; date = addDays(date, 7)) dates.push(dateKey(date));
+    return dates;
+  }
+
+  const scopeEnd = scope === "month"
+    ? endOfMonth(start)
+    : addDays(startOfWeek(start), 6);
+  const dates = [];
+  for (let date = new Date(start); date <= scopeEnd; date = addDays(date, 1)) {
+    if (repeat === "daily" || weekdays.includes(date.getDay())) dates.push(dateKey(date));
+  }
+  return dates.length ? dates : [baseDate];
+}
+
+function submitTaskForm() {
+  const title = document.querySelector("#entryName").value.trim();
+  if (!title) return;
+  const editId = document.querySelector("#editTaskId").value;
+  const priority = document.querySelector("#taskPriority").value;
+  const duration = Number(document.querySelector("#taskDuration").value);
+  const context = document.querySelector("#entryContext").value;
+  const repeat = document.querySelector("#taskRepeat").value;
+  const scope = document.querySelector("#repeatScope").value;
+  const weekdays = Array.from(document.querySelectorAll("[data-weekday].active"))
+    .map(button => Number(button.dataset.weekday));
+  let baseDate = document.querySelector("#entryDate").value || TODAY;
+  let baseTime = document.querySelector("#entryTime").value || "14:00";
+
+  if (state.scheduleMode === "auto") {
+    const auto = getAutoSlot({ priority, duration, context }, baseDate);
+    baseDate = auto.date;
+    baseTime = auto.time;
+  }
+
+  if (editId) {
+    const task = state.tasks.find(item => item.id === editId);
+    if (task) {
+      Object.assign(task, {
+        title, priority, duration, context,
+        date: baseDate, time: baseTime, auto: state.scheduleMode === "auto"
+      });
+      showToast("Задача обновлена");
+    }
+  } else {
+    const dates = buildRepeatDates(baseDate, repeat, scope, weekdays);
+    dates.forEach((date, index) => {
+      let time = baseTime;
+      let plannedDate = date;
+      if (state.scheduleMode === "auto") {
+        const auto = getAutoSlot({ priority, duration, context }, date, date);
+        plannedDate = auto.date;
+        time = auto.time;
+      }
+      state.tasks.push({
+        id: uid("task"),
+        title,
+        date: plannedDate,
+        time,
+        duration,
+        priority,
+        context,
+        completed: false,
+        auto: state.scheduleMode === "auto",
+        series: dates.length > 1 ? `${Date.now()}-${index}` : null
+      });
+    });
+    showToast(dates.length > 1 ? `Добавлено задач: ${dates.length}` :
+      state.scheduleMode === "auto"
+        ? `Запланировано: ${formatShortDate(baseDate)}, ${baseTime}`
+        : "Задача добавлена");
+  }
+  saveState();
+  renderAll();
+  closeSheets();
+}
+
+function submitShiftForm() {
+  const title = document.querySelector("#entryName").value.trim();
+  const type = document.querySelector("#shiftType").value;
+  state.shifts.push({
+    id: uid("shift"),
+    title: title || (type === "night" ? "Ночная смена" : "Дневная смена"),
+    date: document.querySelector("#shiftDate").value || TODAY,
+    type,
     start: document.querySelector("#startTime").value,
     end: document.querySelector("#endTime").value
-  };
-  if (!entry.name) return;
-  state.entries.push(entry);
-  localStorage.setItem("ritm-entries", JSON.stringify(state.entries));
-  addCustomEntry(entry);
-  closeSheets();
-  event.target.reset();
-  document.querySelector("#entryDate").value = "2026-07-05";
-  showToast(entry.type === "shift" ? "Смена добавлена в график" : entry.type === "note" ? "Заметка сохранена" : "Задача добавлена");
-});
-
-function addCustomEntry(entry) {
-  if (entry.type !== "task") return;
-  const row = document.createElement("article");
-  row.className = "task-row";
-  row.innerHTML = `<button class="large-check">✓</button><div><strong>${escapeHtml(entry.name)}</strong><p><span class="tag shift-tag">${escapeHtml(entry.context)}</span> ${formatDate(entry.date)}</p></div><button class="more-button">•••</button>`;
-  row.querySelector(".large-check").addEventListener("click", event => {
-    event.currentTarget.classList.toggle("checked");
-    row.classList.toggle("completed");
   });
-  document.querySelector("#taskList").appendChild(row);
+  saveState();
+  renderAll();
+  closeSheets();
+  showToast("Смена добавлена в график");
 }
 
-function escapeHtml(value) {
-  return value.replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[char]));
+function submitNoteForm() {
+  const title = document.querySelector("#entryName").value.trim();
+  if (!title) return;
+  state.notes.push({
+    id: uid("note"),
+    title,
+    date: document.querySelector("#noteDate").value || TODAY,
+    context: document.querySelector("#noteContext").value
+  });
+  saveState();
+  closeSheets();
+  showToast("Заметка сохранена");
 }
 
-function formatDate(value) {
-  if (!value) return "Без даты";
-  return new Intl.DateTimeFormat("ru-RU", {day:"numeric", month:"long"}).format(new Date(`${value}T12:00:00`));
+function toggleTask(id) {
+  const task = state.tasks.find(item => item.id === id);
+  if (!task) return;
+  task.completed = !task.completed;
+  saveState();
+  renderAll();
+  showToast(task.completed ? "Готово — отлично" : "Задача снова активна");
 }
 
-state.entries.forEach(addCustomEntry);
-
-document.querySelectorAll("[data-list-check]").forEach(button => {
-  const id = `task-${button.dataset.listCheck}`;
-  const checked = state.completed.includes(id);
-  button.classList.toggle("checked", checked);
-  button.closest(".task-row").classList.toggle("completed", checked);
-  button.addEventListener("click", () => toggleComplete(id, button, button.closest(".task-row")));
-});
-
-function toggleComplete(id, button, row) {
-  const index = state.completed.indexOf(id);
-  if (index >= 0) state.completed.splice(index, 1); else state.completed.push(id);
-  localStorage.setItem("ritm-completed", JSON.stringify(state.completed));
-  button.classList.toggle("checked");
-  row?.classList.toggle("completed");
-  showToast(button.classList.contains("checked") ? "Готово — отлично" : "Задача возвращена");
+function openTaskMenu(id) {
+  const task = state.tasks.find(item => item.id === id);
+  if (!task) return;
+  state.activeTaskId = id;
+  document.querySelector("#taskMenuTitle").textContent = task.title;
+  openSheet(document.querySelector("#taskMenuSheet"));
 }
 
-document.querySelectorAll("[data-task-check]").forEach(button => button.addEventListener("click", () => {
-  button.classList.toggle("checked");
-  showToast(button.classList.contains("checked") ? "Задача выполнена" : "Задача снова активна");
-}));
+function handleTaskAction(action) {
+  const task = state.tasks.find(item => item.id === state.activeTaskId);
+  if (!task) return;
+  if (action === "edit") {
+    openForm("task", { task });
+    return;
+  }
+  if (action === "tomorrow") {
+    task.date = dateKey(addDays(parseDate(task.date), 1));
+    showToast(`Перенесено на ${formatShortDate(task.date)}`);
+  }
+  if (action === "duplicate") {
+    document.querySelector("#duplicateTaskDate").value = dateKey(addDays(parseDate(task.date), 1));
+    document.querySelector("#duplicateTaskTime").value = task.time || "14:00";
+    openSheet(document.querySelector("#duplicateTaskSheet"));
+    return;
+  }
+  if (action === "repeat-week") {
+    for (let offset = 1; offset <= 6; offset += 1) {
+      state.tasks.push({
+        ...task,
+        id: uid("task"),
+        date: dateKey(addDays(parseDate(task.date), offset)),
+        completed: false
+      });
+    }
+    showToast("Задача добавлена на 7 дней");
+  }
+  if (action === "delete") {
+    state.tasks = state.tasks.filter(item => item.id !== task.id);
+    showToast("Задача удалена");
+  }
+  saveState();
+  renderAll();
+  closeSheets();
+}
 
-document.querySelector("#dismissCoach").addEventListener("click", () => document.querySelector("#coachCard").classList.add("hidden"));
-document.querySelectorAll("[data-coach-action]").forEach(button => button.addEventListener("click", () => {
-  if (button.dataset.coachAction === "start") showToast("Фокус на 20 минут запущен");
-  else showToast("Хорошо, напомню один раз в 16:00");
-  document.querySelector("#coachCard").classList.add("hidden");
-}));
+function openRotationSettings() {
+  document.querySelector("#rotationWorkDays").value = state.rotation.workDays;
+  document.querySelector("#rotationHomeDays").value = state.rotation.homeDays;
+  document.querySelector("#rotationStartDate").value = state.rotation.startDate;
+  document.querySelector("#rotationShiftMode").value = state.rotation.shiftMode;
+  updateRotationPreview();
+  openSheet(document.querySelector("#rotationSheet"));
+}
 
-document.querySelectorAll("[data-task-tab]").forEach(button => button.addEventListener("click", () => {
-  document.querySelectorAll("[data-task-tab]").forEach(tab => tab.classList.remove("active"));
-  button.classList.add("active");
-  const messages = {day: "Задачи на сегодня", week: "Показан план недели", month: "Показаны цели месяца"};
-  showToast(messages[button.dataset.taskTab]);
-}));
+function updateRotationPreview() {
+  const work = Math.max(1, Number(document.querySelector("#rotationWorkDays").value) || 1);
+  const home = Math.max(1, Number(document.querySelector("#rotationHomeDays").value) || 1);
+  const mode = document.querySelector("#rotationShiftMode").value;
+  const maxItems = 60;
+  const scale = Math.max(1, Math.ceil((work + home) / maxItems));
+  let html = "";
+  for (let index = 0; index < work; index += scale) {
+    const type = mode === "night" ? "night" :
+      mode === "day" ? "day" : Math.floor(index / 7) % 2 ? "night" : "day";
+    html += `<i class="${index === 0 ? "travel" : type}"></i>`;
+  }
+  for (let index = 0; index < home; index += scale) html += '<i></i>';
+  document.querySelector("#rotationPreview").innerHTML = html;
+  document.querySelectorAll("[data-rotation-preset]").forEach(button => {
+    const value = `${work},${home}`;
+    button.classList.toggle("active", button.dataset.rotationPreset === value);
+  });
+}
 
-document.querySelectorAll(".period-switch button").forEach(button => button.addEventListener("click", () => {
-  document.querySelectorAll(".period-switch button").forEach(tab => tab.classList.remove("active"));
-  button.classList.add("active");
-  showToast(`Период: ${button.textContent.toLowerCase()}`);
-}));
+function submitRotation() {
+  state.rotation = {
+    workDays: Math.max(1, Number(document.querySelector("#rotationWorkDays").value)),
+    homeDays: Math.max(1, Number(document.querySelector("#rotationHomeDays").value)),
+    startDate: document.querySelector("#rotationStartDate").value || TODAY,
+    shiftMode: document.querySelector("#rotationShiftMode").value
+  };
+  saveState();
+  renderAll();
+  closeSheets();
+  showToast("Годовой график перестроен");
+}
 
-document.querySelector("#voiceButton").addEventListener("click", () => {
-  document.querySelector("#voiceButton strong").textContent = "Слушаю…";
-  document.querySelector("#voiceButton small").textContent = "«Ночная смена завтра с 20:00 до 08:00»";
-  setTimeout(() => {
-    closeSheets();
-    openForm("shift");
-    document.querySelector("#entryName").value = "Ночная смена";
-    document.querySelector("#shiftType").value = "night";
-    document.querySelector("#startTime").value = "20:00";
-    document.querySelector("#endTime").value = "08:00";
-    document.querySelector("#entryDate").value = "2026-07-06";
-    document.querySelector("#voiceButton strong").textContent = "Сказать голосом";
-    document.querySelector("#voiceButton small").textContent = "Например: «Ночная смена завтра с восьми»";
-  }, 1100);
-});
+function sumHours(items) {
+  return items.reduce((result, item) => ({
+    norm: result.norm + item.norm,
+    plan: result.plan + item.plan,
+    actual: result.actual + item.actual,
+    day: result.day + item.day,
+    night: result.night + item.night
+  }), { norm: 0, plan: 0, actual: 0, day: 0, night: 0 });
+}
 
-document.querySelector("#notificationButton").addEventListener("click", () => showToast("Сегодня ещё одно спокойное напоминание"));
-document.querySelector("#editRotation").addEventListener("click", () => showToast("Редактор цикла 30 / 30 появится в следующей версии"));
-document.querySelector("#exportStats").addEventListener("click", () => showToast("Отчёт подготовлен для экспорта"));
+function getStatsData(period) {
+  const month = now.getMonth();
+  if (period === "month") {
+    const data = monthlyHours[month];
+    const weeks = [
+      Math.round(data.plan * .23), Math.round(data.plan * .25),
+      Math.round(data.plan * .27), data.plan - Math.round(data.plan * .75)
+    ];
+    const actualWeeks = [
+      Math.round(data.actual * .46), Math.round(data.actual * .42),
+      data.actual - Math.round(data.actual * .88), 0
+    ];
+    return {
+      ...data,
+      label: monthNames[month].toUpperCase(),
+      forecastLabel: `ПРОГНОЗ НА ${monthNames[month].toUpperCase()}`,
+      labels: ["1 нед", "2 нед", "3 нед", "4 нед"],
+      planSeries: weeks,
+      actualSeries: actualWeeks
+    };
+  }
+  if (period === "quarter") {
+    const start = Math.floor(month / 3) * 3;
+    const items = monthlyHours.slice(start, start + 3);
+    return {
+      ...sumHours(items),
+      label: `${Math.floor(month / 3) + 1} КВАРТАЛ`,
+      forecastLabel: "ПРОГНОЗ НА КВАРТАЛ",
+      labels: monthNames.slice(start, start + 3).map(item => item.slice(0, 3)),
+      planSeries: items.map(item => item.plan),
+      actualSeries: items.map(item => item.actual)
+    };
+  }
+  return {
+    ...sumHours(monthlyHours),
+    label: "ПО МЕСЯЦАМ",
+    forecastLabel: `ПРОГНОЗ НА ${CURRENT_YEAR} ГОД`,
+    labels: monthNames.map(item => item.slice(0, 3)),
+    planSeries: monthlyHours.map(item => item.plan),
+    actualSeries: monthlyHours.map(item => item.actual)
+  };
+}
 
-let toastTimer;
+function renderStats() {
+  const data = getStatsData(state.statsPeriod);
+  const remaining = Math.max(0, data.norm - data.actual);
+  const delta = data.plan - data.norm;
+  const progress = Math.min(100, Math.round(data.actual / data.norm * 100));
+  document.querySelectorAll("[data-stats-period]").forEach(button => {
+    button.classList.toggle("active", button.dataset.statsPeriod === state.statsPeriod);
+  });
+  document.querySelector("#actualHours").textContent = formatNumber(data.actual);
+  document.querySelector("#normHours").textContent = `${formatNumber(data.norm)} ч`;
+  document.querySelector("#planHours").textContent = `${formatNumber(data.plan)} ч`;
+  document.querySelector("#remainHours").textContent = `${formatNumber(remaining)} ч`;
+  document.querySelector("#hoursRing").style.setProperty("--progress", progress);
+  document.querySelector("#forecastLabel").textContent = data.forecastLabel;
+  document.querySelector("#forecastTitle").textContent =
+    delta >= 0 ? `+${formatNumber(delta)} часов к норме` : `${formatNumber(Math.abs(delta))} часов до нормы`;
+  document.querySelector("#forecastText").textContent =
+    `Запланировано ${formatNumber(data.plan)} из ${formatNumber(data.norm)} часов`;
+  document.querySelector("#chartPeriodLabel").textContent = data.label;
+  document.querySelector("#dayShiftCount").textContent = `${data.day} смен`;
+  document.querySelector("#dayShiftHours").textContent = `${formatNumber(data.day * 12)} часов`;
+  document.querySelector("#nightShiftCount").textContent = `${data.night} смен`;
+  document.querySelector("#nightShiftHours").textContent = `${formatNumber(data.night * 12)} часов`;
+  renderChart(data);
+}
+
+function renderChart(data) {
+  const max = Math.max(...data.planSeries, ...data.actualSeries, 1);
+  document.querySelector("#hoursChart").innerHTML = data.labels.map((label, index) => `
+    <div class="bar-group">
+      <i class="bar" style="height:${data.planSeries[index] / max * 100}%"></i>
+      <i class="bar actual" style="height:${data.actualSeries[index] / max * 100}%"></i>
+      <label>${label}</label>
+    </div>`).join("");
+}
+
+function autoArrangeWeek() {
+  const from = startOfWeek(parseDate(TODAY));
+  const to = addDays(from, 6);
+  const candidates = state.tasks
+    .filter(task => {
+      const date = parseDate(task.date);
+      return date >= from && date <= to && !task.completed;
+    })
+    .sort((a, b) => priorityMeta(a.priority).rank - priorityMeta(b.priority).rank);
+
+  candidates.forEach(task => {
+    const slot = getAutoSlot(task, dateKey(from), dateKey(to));
+    task.date = slot.date;
+    task.time = slot.time;
+    task.auto = true;
+  });
+  saveState();
+  renderAll();
+  renderWeekPlanner();
+  showToast(`Распределено задач: ${candidates.length}`);
+}
+
+function renderAll() {
+  renderTodayHeader();
+  renderRotationCard();
+  renderMonths();
+  renderTodayTimeline();
+  renderTaskView();
+  renderStats();
+}
+
 function showToast(message) {
   const toast = document.querySelector("#toast");
   toast.textContent = message;
   toast.classList.add("show");
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
+  toastTimer = setTimeout(() => toast.classList.remove("show"), 2400);
 }
 
-renderMonths();
-renderChart();
+document.querySelectorAll("[data-nav]").forEach(button => {
+  button.addEventListener("click", () => navigate(button.dataset.nav));
+});
+document.querySelectorAll("[data-nav-target]").forEach(button => {
+  button.addEventListener("click", () => navigate(button.dataset.navTarget));
+});
+
+document.querySelector("#addMain").addEventListener("click", () => {
+  openSheet(document.querySelector("#addSheet"));
+});
+document.querySelectorAll("[data-open-add]").forEach(button => {
+  button.addEventListener("click", () => openForm(button.dataset.openAdd));
+});
+document.querySelectorAll("[data-add-type]").forEach(button => {
+  button.addEventListener("click", () => openForm(button.dataset.addType));
+});
+
+document.querySelectorAll("[data-close-sheet], [data-close-form], [data-close-rotation], [data-close-task-menu], [data-close-week-planner], [data-close-duplicate]")
+  .forEach(button => button.addEventListener("click", closeSheets));
+backdrop.addEventListener("click", closeSheets);
+
+document.querySelectorAll("[data-schedule-mode]").forEach(button => {
+  button.addEventListener("click", () => setScheduleMode(button.dataset.scheduleMode));
+});
+document.querySelector("#taskRepeat").addEventListener("change", event => {
+  document.querySelector("#repeatSettings").classList.toggle("visible", event.target.value === "weekdays");
+});
+document.querySelectorAll("[data-weekday]").forEach(button => {
+  button.addEventListener("click", () => button.classList.toggle("active"));
+});
+
+document.querySelector("#quickForm").addEventListener("submit", event => {
+  event.preventDefault();
+  const type = document.querySelector("#entryType").value;
+  if (type === "task") submitTaskForm();
+  if (type === "shift") submitShiftForm();
+  if (type === "note") submitNoteForm();
+});
+
+document.querySelector("#taskList").addEventListener("click", event => {
+  const check = event.target.closest("[data-list-check]");
+  const menu = event.target.closest("[data-task-menu]");
+  const emptyAdd = event.target.closest("[data-empty-add]");
+  if (check) toggleTask(check.dataset.listCheck);
+  if (menu) openTaskMenu(menu.dataset.taskMenu);
+  if (emptyAdd) openForm("task");
+});
+
+document.querySelector("#todayTimeline").addEventListener("click", event => {
+  const check = event.target.closest("[data-today-check]");
+  const menu = event.target.closest("[data-task-menu]");
+  if (check) toggleTask(check.dataset.todayCheck);
+  if (menu) openTaskMenu(menu.dataset.taskMenu);
+});
+
+document.querySelectorAll("[data-task-action]").forEach(button => {
+  button.addEventListener("click", () => handleTaskAction(button.dataset.taskAction));
+});
+
+document.querySelector("#duplicateTaskForm").addEventListener("submit", event => {
+  event.preventDefault();
+  const task = state.tasks.find(item => item.id === state.activeTaskId);
+  if (!task) return;
+  state.tasks.push({
+    ...task,
+    id: uid("task"),
+    date: document.querySelector("#duplicateTaskDate").value,
+    time: document.querySelector("#duplicateTaskTime").value,
+    completed: false
+  });
+  saveState();
+  renderAll();
+  closeSheets();
+  showToast("Копия задачи добавлена");
+});
+
+document.querySelectorAll("[data-task-tab]").forEach(button => {
+  button.addEventListener("click", () => {
+    state.taskTab = button.dataset.taskTab;
+    saveState();
+    renderTaskView();
+    if (state.taskTab === "week") {
+      renderWeekPlanner();
+      openSheet(document.querySelector("#weekPlannerSheet"));
+    }
+  });
+});
+
+document.querySelector("#openWeekPlanner").addEventListener("click", () => {
+  renderWeekPlanner();
+  openSheet(document.querySelector("#weekPlannerSheet"));
+});
+document.querySelector("#weekPlannerList").addEventListener("click", event => {
+  const add = event.target.closest("[data-week-add]");
+  if (add) openForm("task", { date: add.dataset.weekAdd });
+});
+document.querySelector("#autoArrangeWeek").addEventListener("click", autoArrangeWeek);
+
+document.querySelector("#editRotation").addEventListener("click", openRotationSettings);
+document.querySelectorAll("[data-rotation-preset]").forEach(button => {
+  button.addEventListener("click", () => {
+    if (button.dataset.rotationPreset !== "custom") {
+      const [work, home] = button.dataset.rotationPreset.split(",");
+      document.querySelector("#rotationWorkDays").value = work;
+      document.querySelector("#rotationHomeDays").value = home;
+    }
+    updateRotationPreview();
+  });
+});
+["rotationWorkDays", "rotationHomeDays", "rotationShiftMode"].forEach(id => {
+  document.querySelector(`#${id}`).addEventListener("input", updateRotationPreview);
+});
+document.querySelector("#rotationForm").addEventListener("submit", event => {
+  event.preventDefault();
+  submitRotation();
+});
+
+document.querySelectorAll("[data-stats-period]").forEach(button => {
+  button.addEventListener("click", () => {
+    state.statsPeriod = button.dataset.statsPeriod;
+    saveState();
+    renderStats();
+  });
+});
+
+document.querySelector("#dismissCoach").addEventListener("click", () => {
+  document.querySelector("#coachCard").classList.add("hidden");
+});
+document.querySelectorAll("[data-coach-action]").forEach(button => {
+  button.addEventListener("click", () => {
+    showToast(button.dataset.coachAction === "start"
+      ? "Фокус на 20 минут запущен"
+      : "Хорошо, напомню один раз позже");
+    document.querySelector("#coachCard").classList.add("hidden");
+  });
+});
+
+document.querySelector("#voiceButton").addEventListener("click", () => {
+  const strong = document.querySelector("#voiceButton strong");
+  const small = document.querySelector("#voiceButton small");
+  strong.textContent = "Слушаю…";
+  small.textContent = "«Ночная смена завтра с 20:00 до 08:00»";
+  setTimeout(() => {
+    openForm("shift", { date: dateKey(addDays(parseDate(TODAY), 1)) });
+    document.querySelector("#entryName").value = "Ночная смена";
+    document.querySelector("#shiftType").value = "night";
+    document.querySelector("#startTime").value = "20:00";
+    document.querySelector("#endTime").value = "08:00";
+    strong.textContent = "Сказать голосом";
+    small.textContent = "Например: «Ночная смена завтра с восьми»";
+  }, 900);
+});
+
+document.querySelector("#notificationButton").addEventListener("click", () => {
+  showToast("Сегодня запланировано одно спокойное напоминание");
+});
+document.querySelector("#exportStats").addEventListener("click", () => {
+  showToast("Отчёт подготовлен для экспорта");
+});
+
+renderAll();
 navigate(state.screen);
 
 </script>
