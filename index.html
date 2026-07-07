@@ -29,12 +29,13 @@
 
 * { box-sizing: border-box; }
 html, body { margin: 0; min-height: 100%; background: #d9e8ee; color: var(--ink); font-family: "Manrope", sans-serif; }
+body.sheet-open { overflow: hidden; }
 button, input, select { font: inherit; }
 button { color: inherit; }
 body { display: flex; justify-content: center; }
 .app-shell { width: min(100%, 760px); min-height: 100vh; background: var(--bg); position: relative; box-shadow: 0 0 60px rgba(25, 73, 96, .14); }
 .topbar { height: 78px; padding: max(17px, env(safe-area-inset-top)) 20px 10px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(16px); }
-.profile-button { width: 40px; height: 40px; border-radius: 50%; border: 0; background: var(--green); color: white; font-weight: 700; }
+.profile-button { width: 40px; height: 40px; border-radius: 50%; border: 0; background: var(--green); color: white; font-weight: 700; box-shadow: 0 8px 16px rgba(35,142,183,.18); }
 .topbar-title { text-align: center; display: flex; flex-direction: column; line-height: 1.2; }
 .topbar-title span { color: var(--green); font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .12em; }
 .topbar-title strong { font-size: 15px; }
@@ -52,7 +53,7 @@ h2 { font-size: 21px; letter-spacing: -.03em; }
 .date-row, .year-title-row, .tasks-title-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
 .date-row .eyebrow, .year-title-row .eyebrow, .tasks-title-row .eyebrow { margin-bottom: 3px; }
 .weather-chip { border: 0; background: rgba(255,255,255,.58); border-radius: 14px; padding: 10px 13px; font-weight: 700; box-shadow: inset 0 0 0 1px rgba(255,255,255,.8); }
-.rotation-card { border-radius: 24px; padding: 21px; background: linear-gradient(135deg, #258eb8 0%, #176e9c 100%); color: white; box-shadow: 0 16px 30px rgba(28,118,158,.24); overflow: hidden; position: relative; }
+.rotation-card { border-radius: 24px; padding: 21px; background: linear-gradient(135deg, #258eb8 0%, #176e9c 100%); color: white; box-shadow: 0 16px 30px rgba(28,118,158,.24); overflow: hidden; position: relative; cursor: pointer; }
 .rotation-card:after { content: ""; width: 180px; height: 180px; border-radius: 50%; position: absolute; right: -75px; top: -80px; background: rgba(255,255,255,.06); }
 .rotation-card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; position: relative; z-index: 1; }
 .status-pill { display: inline-flex; align-items: center; gap: 7px; background: rgba(255,255,255,.13); border: 1px solid rgba(255,255,255,.15); border-radius: 99px; padding: 6px 10px; font-size: 11px; font-weight: 700; }
@@ -107,7 +108,7 @@ h2 { font-size: 21px; letter-spacing: -.03em; }
 .legend { display: flex; flex-wrap: wrap; gap: 13px; font-size: 10px; color: var(--muted); margin: -5px 0 17px; }
 .legend span { display: flex; align-items: center; gap: 5px; }
 .legend i { width: 9px; height: 9px; border-radius: 3px; display: inline-grid; place-items: center; font-style: normal; font-size: 8px; }
-.legend .work { background: var(--orange); color: #6c4a0b; font-size: 6px; }.legend .home { background: #dce8ed; }.legend .travel { background: #ed7864; }.legend .night-legend { background: var(--night); color: white; width: 11px; height: 11px; }
+.legend .work { background: var(--orange); color: #6c4a0b; font-size: 6px; }.legend .home { background: #dce8ed; }.legend .travel { background: #ed7864; }.legend .night-legend { background: var(--night); color: white; width: 11px; height: 11px; }.legend .arrival-legend { background: #75c7dd; }.legend .off-legend { background: #d7e5ec; border: 1px dashed #94aab5; }
 .next-change-card, .forecast-card { background: var(--surface); border: 1px solid rgba(255,255,255,.8); box-shadow: var(--shadow); padding: 15px; border-radius: 18px; display: flex; align-items: center; gap: 13px; }
 .plane-icon, .forecast-icon { width: 41px; height: 41px; border-radius: 13px; display: grid; place-items: center; background: var(--orange-light); color: #b96a20; font-size: 20px; }
 .next-change-card div:last-child, .forecast-card div:last-child { display: flex; flex-direction: column; }
@@ -120,8 +121,8 @@ h2 { font-size: 21px; letter-spacing: -.03em; }
 .month-card h3 { font-size: 10px; margin: 0 0 6px; text-transform: uppercase; }
 .mini-week, .mini-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 1px; }
 .mini-week span { font-size: 5px; text-align: center; color: #9aa39e; }
-.mini-days i { display: grid; place-items: center; aspect-ratio: 1; border-radius: 2px; font-size: 5.5px; font-style: normal; color: #66726d; }
-.mini-days i.empty { visibility: hidden; }.mini-days i.work-day { background: var(--orange); color: #5e4311; font-weight: 800; }.mini-days i.travel-day { background: #ed7864; color: white; }.mini-days i.night-day { background: var(--night); color: white; box-shadow: inset 0 0 0 1px #5968a0; }.mini-days i.night-day:after { content: "☾"; color: #dce2ff; position: absolute; transform: translate(3px,-3px); font-size: 4px; }
+.mini-days i { display: grid; place-items: center; aspect-ratio: 1; border-radius: 2px; font-size: 5.5px; font-style: normal; color: #66726d; position: relative; overflow: hidden; }
+.mini-days i.empty { visibility: hidden; }.mini-days i.work-day { background: var(--orange); color: #5e4311; font-weight: 800; }.mini-days i.travel-day { background: #ed7864; color: white; }.mini-days i.arrival-day { background: #75c7dd; color: #0d526c; font-weight: 800; }.mini-days i.departure-day { background: #ed7864; color: white; font-weight: 800; }.mini-days i.off-day { background: #e8f1f5; color: #607987; border: 1px dashed #b8cbd4; }.mini-days i.mixed-day { background: linear-gradient(135deg, var(--orange) 0 50%, var(--night) 50% 100%); color: white; font-weight: 800; }.mini-days i.night-day { background: var(--night); color: white; box-shadow: inset 0 0 0 1px #5968a0; }.mini-days i.night-day:after { content: "☾"; color: #dce2ff; position: absolute; transform: translate(3px,-3px); font-size: 4px; }.mini-days i.has-comment:before { content: ""; position: absolute; right: 0; bottom: 0; width: 0; height: 0; border-left: 5px solid transparent; border-bottom: 5px solid #d54f7b; z-index: 2; }
 .year-summary { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 14px; background: var(--surface); border-radius: 18px; padding: 16px 8px; }
 .year-summary div { text-align: center; border-right: 1px solid var(--line); }.year-summary div:last-child { border: 0; }
 .year-summary .day-summary strong { color: #be7d0c; }
@@ -199,6 +200,60 @@ h2 { font-size: 21px; letter-spacing: -.03em; }
 .save-button { width: 100%; border: 0; border-radius: 14px; padding: 13px; background: var(--green); color: white; font-weight: 800; }
 .toast { position: fixed; z-index: 60; bottom: 90px; left: 50%; transform: translate(-50%, 15px); opacity: 0; visibility: hidden; background: var(--ink); color: white; border-radius: 12px; padding: 11px 15px; font-size: 11px; box-shadow: var(--shadow); transition: .25s; max-width: calc(100% - 40px); white-space: nowrap; }
 .toast.show { opacity: 1; visibility: visible; transform: translate(-50%,0); }
+
+.bottom-sheet.open { touch-action: pan-y; -webkit-overflow-scrolling: touch; }
+.sheet-backdrop.open { touch-action: none; }
+.form-sheet form { display: flex; flex-direction: column; }
+.form-sheet.shift-entry #shiftFields { order: 1; }
+.form-sheet.shift-entry #entryNameLabel { order: 2; }
+.form-sheet.shift-entry .save-button { order: 9; }
+.form-sheet.shift-entry #entryName { min-height: 46px; }
+
+.manual-schedule { margin-top: 15px; }
+.month-editor-toolbar { display: grid; grid-template-columns: 42px 1fr 42px; align-items: center; gap: 10px; margin-bottom: 14px; }
+.month-editor-toolbar button { width: 42px; height: 42px; border: 0; border-radius: 14px; background: var(--green-light); color: var(--green); font-size: 24px; font-weight: 800; }
+.month-editor-toolbar div { text-align: center; display: flex; flex-direction: column; }
+.month-editor-toolbar strong { font-size: 17px; }
+.month-editor-toolbar small { margin-top: 2px; color: var(--muted); font-size: 9px; }
+.schedule-palette { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin-bottom: 12px; }
+.schedule-palette button { border: 1px solid var(--line); background: #f5fafc; border-radius: 12px; padding: 9px 5px; font-size: 9px; font-weight: 800; color: var(--muted); }
+.schedule-palette button.active { color: white; background: var(--green); border-color: var(--green); box-shadow: 0 7px 14px rgba(35,142,183,.18); }
+.editor-help { margin: -3px 0 12px; color: var(--muted); font-size: 10px; line-height: 1.45; }
+.month-editor-week, .month-editor-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
+.month-editor-week { margin: 10px 0 6px; }
+.month-editor-week span { text-align: center; color: var(--muted); font-size: 9px; font-weight: 800; }
+.schedule-day { position: relative; min-height: 52px; border: 1px solid var(--line); background: #f7fbfd; border-radius: 14px; padding: 7px 5px 5px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; color: var(--ink); }
+.schedule-day.empty { visibility: hidden; }
+.schedule-day strong { font-size: 13px; line-height: 1; }
+.schedule-day small { font-size: 8px; color: var(--muted); font-weight: 800; }
+.schedule-day.arrival { background: #d9f1f7; border-color: #9ed6e7; }
+.schedule-day.day { background: #fff2d6; border-color: #efd18d; }
+.schedule-day.night { background: #313f7d; border-color: #313f7d; color: white; }
+.schedule-day.night small { color: rgba(255,255,255,.75); }
+.schedule-day.mixed { background: linear-gradient(135deg, #fff2d6 0 50%, #313f7d 50% 100%); border-color: #b8bfdc; color: #162b3c; }
+.schedule-day.off { background: #e8f1f5; border-style: dashed; }
+.schedule-day.departure { background: #ffe0d9; border-color: #ef9b8c; }
+.schedule-day.has-comment:after { content: ""; position: absolute; right: 0; bottom: 0; width: 0; height: 0; border-left: 12px solid transparent; border-bottom: 12px solid #d54f7b; }
+.schedule-day.today { outline: 2px solid var(--green); outline-offset: 2px; }
+.ghost-button { width: 100%; margin: 14px 0 10px; border: 1px dashed #9ec7d7; background: #eef8fb; color: var(--green); border-radius: 14px; padding: 12px; font-size: 11px; font-weight: 800; }
+
+.timeline.reordering { user-select: none; }
+.timeline-item.task article { touch-action: none; }
+.timeline-item.dragging { opacity: .72; transform: scale(.985); }
+.timeline-item.dragging article { box-shadow: 0 16px 30px rgba(29,74,96,.22); border-color: #9ccfe1; }
+.timeline-item.drop-before { border-top: 2px solid var(--green); }
+
+.day-info-card, .profile-card { margin-top: 15px; background: #f7fbfd; border: 1px solid var(--line); border-radius: 18px; padding: 15px; }
+.day-info-card { display: flex; flex-direction: column; gap: 6px; }
+.day-info-card span { align-self: flex-start; border-radius: 99px; padding: 5px 9px; background: var(--green-light); color: var(--green); font-size: 9px; font-weight: 800; }
+.day-info-card strong { font-size: 16px; }
+.day-info-card p { color: var(--muted); font-size: 11px; }
+.day-comment { margin-top: 8px; padding: 11px; border-radius: 13px; background: #fff0f5; color: #7c3850; font-size: 12px; line-height: 1.45; }
+.day-comment:empty { display: none; }
+.profile-card { display: flex; align-items: center; gap: 13px; }
+.profile-avatar { width: 52px; height: 52px; border-radius: 18px; display: grid; place-items: center; background: var(--green); color: white; font-weight: 800; box-shadow: 0 8px 18px rgba(35,142,183,.2); }
+.profile-card strong { display: block; font-size: 14px; }
+.profile-card p { margin-top: 5px; color: var(--muted); font-size: 11px; line-height: 1.45; }
 
 .planner-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 13px; padding: 11px 13px; background: rgba(255,255,255,.48); border: 1px solid rgba(255,255,255,.86); border-radius: 15px; }
 .planner-toolbar div { display: flex; flex-direction: column; }
@@ -301,7 +356,7 @@ h2 { font-size: 21px; letter-spacing: -.03em; }
 <body>
   <div class="app-shell">
     <header class="topbar">
-      <button class="profile-button" aria-label="Профиль">АК</button>
+      <button class="profile-button" id="profileButton" aria-label="Профиль">АК</button>
       <div class="topbar-title">
         <span id="contextLabel">На вахте</span>
         <strong id="pageTitle">Сегодня</strong>
@@ -322,7 +377,7 @@ h2 { font-size: 21px; letter-spacing: -.03em; }
           <button class="weather-chip" aria-label="Погода">+18° <span>☁</span></button>
         </div>
 
-        <article class="rotation-card" id="rotationCard">
+        <article class="rotation-card" id="rotationCard" role="button" tabindex="0" aria-label="Открыть график месяца">
           <div class="rotation-card-top">
             <div>
               <span class="status-pill"><i></i> <b id="rotationStatus">Вахта</b></span>
@@ -376,10 +431,11 @@ h2 { font-size: 21px; letter-spacing: -.03em; }
         </div>
 
         <div class="legend">
+          <span><i class="arrival-legend"></i> Прилёт</span>
           <span><i class="work">☀</i> Дневная</span>
-          <span><i class="home"></i> Дома</span>
-          <span><i class="travel"></i> Дорога</span>
           <span><i class="night-legend">☾</i> Ночь</span>
+          <span><i class="off-legend"></i> Выходной</span>
+          <span><i class="travel"></i> Отлёт</span>
         </div>
 
         <article class="next-change-card">
@@ -503,7 +559,7 @@ h2 { font-size: 21px; letter-spacing: -.03em; }
     <form id="quickForm">
       <input type="hidden" id="entryType" value="task">
       <input type="hidden" id="editTaskId">
-      <label class="input-label">Название
+      <label class="input-label" id="entryNameLabel"><span id="entryNameCaption">Название</span>
         <input id="entryName" required placeholder="Что нужно сделать?">
       </label>
 
@@ -516,14 +572,8 @@ h2 { font-size: 21px; letter-spacing: -.03em; }
               <option value="low">Низкая</option>
             </select>
           </label>
-          <label class="input-label">Длительность
-            <select id="taskDuration">
-              <option value="15">15 минут</option>
-              <option value="30" selected>30 минут</option>
-              <option value="60">1 час</option>
-              <option value="90">1,5 часа</option>
-              <option value="120">2 часа</option>
-            </select>
+          <label class="input-label">Длительность, мин
+            <input type="number" inputmode="numeric" min="5" max="720" step="5" id="taskDuration" value="30" placeholder="Например, 45">
           </label>
         </div>
 
@@ -579,6 +629,9 @@ h2 { font-size: 21px; letter-spacing: -.03em; }
           <select id="shiftType"><option value="day">☀ Дневная</option><option value="night">☾ Ночная</option><option value="mixed">◐ Смешанная</option></select>
         </label>
         <label class="input-label">Дата<input type="date" id="shiftDate"></label>
+        <label class="input-label">Рабочих часов
+          <input type="number" inputmode="decimal" min="0" max="24" step="0.5" id="shiftHours" value="12" placeholder="Например, 11 или 7">
+        </label>
         <div class="two-fields">
           <label class="input-label">Начало<input type="time" id="startTime" value="08:00"></label>
           <label class="input-label">Окончание<input type="time" id="endTime" value="20:00"></label>
@@ -597,35 +650,40 @@ h2 { font-size: 21px; letter-spacing: -.03em; }
     </form>
   </section>
 
-  <section class="bottom-sheet tall-sheet" id="rotationSheet" aria-hidden="true">
+  <section class="bottom-sheet full-sheet" id="rotationSheet" aria-hidden="true">
     <div class="sheet-handle"></div>
     <div class="sheet-heading">
-      <div><p class="eyebrow">РАБОЧИЙ ЦИКЛ</p><h2>Настроить год</h2></div>
+      <div><p class="eyebrow">РУЧНОЙ ГРАФИК</p><h2>Разметить месяц</h2></div>
       <button class="close-sheet" type="button" data-close-rotation>×</button>
     </div>
-    <form id="rotationForm" class="sheet-form">
-      <span class="field-caption">ГОТОВЫЙ ШАБЛОН</span>
-      <div class="preset-grid">
-        <button type="button" data-rotation-preset="30,30">30 / 30</button>
-        <button type="button" data-rotation-preset="45,45">45 / 45</button>
-        <button type="button" data-rotation-preset="60,30">60 / 30</button>
-        <button type="button" data-rotation-preset="custom">Свой</button>
+    <div class="manual-schedule">
+      <div class="month-editor-toolbar">
+        <button type="button" id="schedulePrevMonth" aria-label="Предыдущий месяц">‹</button>
+        <div><strong id="scheduleEditorTitle">Июль 2026</strong><small>Коснитесь дат, чтобы отметить график</small></div>
+        <button type="button" id="scheduleNextMonth" aria-label="Следующий месяц">›</button>
       </div>
-      <div class="two-fields">
-        <label class="input-label">Дней на вахте<input type="number" min="1" max="180" id="rotationWorkDays" value="30"></label>
-        <label class="input-label">Дней дома<input type="number" min="1" max="180" id="rotationHomeDays" value="30"></label>
+
+      <span class="field-caption">ЧТО ОТМЕЧАЕМ</span>
+      <div class="schedule-palette">
+        <button type="button" data-schedule-brush="arrival">Прилёт</button>
+        <button type="button" class="active" data-schedule-brush="day">День</button>
+        <button type="button" data-schedule-brush="night">Ночь</button>
+        <button type="button" data-schedule-brush="mixed">Смеш.</button>
+        <button type="button" data-schedule-brush="off">Выходной</button>
+        <button type="button" data-schedule-brush="departure">Отлёт</button>
+        <button type="button" data-schedule-brush="clear">Очистить</button>
       </div>
-      <label class="input-label">Первый день рабочей вахты<input type="date" id="rotationStartDate" value="2026-06-17"></label>
-      <label class="input-label">Смены внутри вахты
-        <select id="rotationShiftMode">
-          <option value="day">Только дневные</option>
-          <option value="night">Только ночные</option>
-          <option value="alternate" selected>7 дневных / 7 ночных</option>
-        </select>
+
+      <label class="input-label">Часов в смене
+        <input type="number" inputmode="decimal" min="0" max="24" step="0.5" id="defaultShiftHours" value="12" placeholder="Например, 11 или 7">
       </label>
-      <div class="rotation-preview" id="rotationPreview"></div>
-      <button class="save-button" type="submit">Применить график</button>
-    </form>
+      <p class="editor-help">Чтобы изменить часы в уже отмеченной смене: выберите тип смены, впишите новые часы и коснитесь нужной даты.</p>
+
+      <div class="month-editor-week" id="monthEditorWeek"></div>
+      <div class="month-editor-grid" id="monthEditorGrid"></div>
+      <button class="ghost-button" type="button" id="fillMonthFromCycle">Заполнить месяц стартовым шаблоном 30/30</button>
+      <button class="save-button" type="button" data-close-rotation>Готово</button>
+    </div>
   </section>
 
   <section class="bottom-sheet menu-sheet" id="taskMenuSheet" aria-hidden="true">
@@ -669,6 +727,35 @@ h2 { font-size: 21px; letter-spacing: -.03em; }
       <label class="input-label">Время<input type="time" id="duplicateTaskTime"></label>
       <button class="save-button" type="submit">Добавить копию</button>
     </form>
+  </section>
+
+  <section class="bottom-sheet compact-sheet" id="dayInfoSheet" aria-hidden="true">
+    <div class="sheet-handle"></div>
+    <div class="sheet-heading">
+      <div><p class="eyebrow">ДЕНЬ ГРАФИКА</p><h2 id="dayInfoTitle">Дата</h2></div>
+      <button class="close-sheet" type="button" data-close-day-info>×</button>
+    </div>
+    <article class="day-info-card">
+      <span id="dayInfoBadge">Смена</span>
+      <strong id="dayInfoType">Тип дня</strong>
+      <p id="dayInfoHours">0 часов</p>
+      <div id="dayInfoComment" class="day-comment"></div>
+    </article>
+  </section>
+
+  <section class="bottom-sheet compact-sheet" id="profileSheet" aria-hidden="true">
+    <div class="sheet-handle"></div>
+    <div class="sheet-heading">
+      <div><p class="eyebrow">ПРОФИЛЬ</p><h2>АК — ваш профиль</h2></div>
+      <button class="close-sheet" type="button" data-close-profile>×</button>
+    </div>
+    <article class="profile-card">
+      <div class="profile-avatar">АК</div>
+      <div>
+        <strong>Профиль пока в демо-режиме</strong>
+        <p>Позже здесь можно будет менять имя, город, часовой пояс, нормы часов и параметры уведомлений.</p>
+      </div>
+    </article>
   </section>
 
   <div class="toast" id="toast" role="status"></div>
@@ -750,9 +837,15 @@ const defaultShifts = [
     date: TODAY,
     type: "night",
     start: "20:00",
-    end: "08:00"
+    end: "08:00",
+    hours: 12,
+    comment: ""
   }
 ];
+
+const defaultScheduleSettings = {
+  defaultShiftHours: 12
+};
 
 const state = {
   screen: localStorage.getItem("ritm-screen") || "today",
@@ -762,9 +855,14 @@ const state = {
   shifts: loadJson("ritm-shifts-v2", defaultShifts),
   notes: loadJson("ritm-notes-v2", []),
   rotation: loadJson("ritm-rotation-v2", defaultRotation),
+  schedule: loadJson("ritm-schedule-v1", buildInitialSchedule()),
+  scheduleSettings: loadJson("ritm-schedule-settings-v1", defaultScheduleSettings),
   scheduleMode: "manual",
   activeTaskId: null,
-  presetTaskDate: null
+  presetTaskDate: null,
+  manualMonth: now.getMonth(),
+  scheduleBrush: "day",
+  suppressTimelineClick: false
 };
 
 const pageMeta = {
@@ -806,7 +904,7 @@ const monthlyHours = [
 
 const allSheets = [
   "addSheet", "formSheet", "rotationSheet", "taskMenuSheet",
-  "weekPlannerSheet", "duplicateTaskSheet"
+  "weekPlannerSheet", "duplicateTaskSheet", "dayInfoSheet", "profileSheet"
 ].map(id => document.querySelector(`#${id}`));
 const backdrop = document.querySelector("#sheetBackdrop");
 let toastTimer;
@@ -825,6 +923,8 @@ function saveState() {
   localStorage.setItem("ritm-shifts-v2", JSON.stringify(state.shifts));
   localStorage.setItem("ritm-notes-v2", JSON.stringify(state.notes));
   localStorage.setItem("ritm-rotation-v2", JSON.stringify(state.rotation));
+  localStorage.setItem("ritm-schedule-v1", JSON.stringify(state.schedule));
+  localStorage.setItem("ritm-schedule-settings-v1", JSON.stringify(state.scheduleSettings));
   localStorage.setItem("ritm-task-tab", state.taskTab);
   localStorage.setItem("ritm-stats-period", state.statsPeriod);
 }
@@ -895,6 +995,97 @@ function uid(prefix = "item") {
   return `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
 }
 
+function cycleDayTypeFor(date, rotation = defaultRotation) {
+  const start = parseDate(rotation.startDate);
+  const cycleLength = rotation.workDays + rotation.homeDays;
+  const diff = daysBetween(start, date);
+  const phase = ((diff % cycleLength) + cycleLength) % cycleLength;
+  if (phase === 0) return "arrival";
+  if (phase === rotation.workDays) return "departure";
+  if (phase > rotation.workDays) return "home";
+  if (rotation.shiftMode === "night") return "night";
+  if (rotation.shiftMode === "day") return "day";
+  return Math.floor((phase - 1) / 7) % 2 === 1 ? "night" : "day";
+}
+
+function buildInitialSchedule() {
+  const result = {};
+  for (let month = 0; month < 12; month += 1) {
+    const count = new Date(CURRENT_YEAR, month + 1, 0).getDate();
+    for (let day = 1; day <= count; day += 1) {
+      const date = new Date(CURRENT_YEAR, month, day, 12);
+      const type = cycleDayTypeFor(date, defaultRotation);
+      if (type !== "home") {
+        const key = dateKey(date);
+        result[key] = {
+          type,
+          hours: ["day", "night", "mixed"].includes(type) ? defaultScheduleSettings.defaultShiftHours : 0,
+          comment: ""
+        };
+      }
+    }
+  }
+  return result;
+}
+
+function normalizeScheduleEntry(entry = {}) {
+  const type = entry.type || "home";
+  const hours = Number(entry.hours);
+  return {
+    type,
+    hours: Number.isFinite(hours) ? hours : (["day", "night", "mixed"].includes(type) ? state.scheduleSettings.defaultShiftHours : 0),
+    comment: entry.comment || ""
+  };
+}
+
+function getRawDayType(date) {
+  const key = dateKey(date);
+  const entry = state.schedule?.[key];
+  if (entry) return normalizeScheduleEntry(entry).type;
+  if (date.getFullYear() === CURRENT_YEAR) return "home";
+  return cycleDayTypeFor(date, state.rotation);
+}
+
+function getScheduleDay(date) {
+  const key = dateKey(date);
+  const entry = state.schedule?.[key];
+  if (entry) return normalizeScheduleEntry(entry);
+  if (date.getFullYear() === CURRENT_YEAR) return { type: "home", hours: 0, comment: "" };
+  const type = cycleDayTypeFor(date, state.rotation);
+  return {
+    type,
+    hours: ["day", "night", "mixed"].includes(type) ? state.scheduleSettings.defaultShiftHours : 0,
+    comment: ""
+  };
+}
+
+function displayType(type) {
+  if (type === "arrival" || type === "departure") return "travel";
+  if (["day", "night", "mixed", "off"].includes(type)) return type;
+  return "home";
+}
+
+function isShiftType(type) {
+  return ["day", "night", "mixed"].includes(type);
+}
+
+function isOnHitchType(type) {
+  return ["arrival", "day", "night", "mixed", "off", "departure", "travel"].includes(type);
+}
+
+function scheduleMeta(type) {
+  return {
+    arrival: { label: "Прилёт на вахту", short: "Прилёт", icon: "↗", className: "arrival" },
+    day: { label: "Дневная смена", short: "День", icon: "☀", className: "day" },
+    night: { label: "Ночная смена", short: "Ночь", icon: "☾", className: "night" },
+    mixed: { label: "Смешанная смена", short: "Смеш.", icon: "◐", className: "mixed" },
+    off: { label: "Выходной на вахте", short: "Выход", icon: "•", className: "off" },
+    departure: { label: "Отлёт домой", short: "Отлёт", icon: "↙", className: "departure" },
+    home: { label: "Дома", short: "Дом", icon: "⌂", className: "home" },
+    travel: { label: "Дорога", short: "Дорога", icon: "↔", className: "travel" }
+  }[type] || { label: "Дома", short: "Дом", icon: "⌂", className: "home" };
+}
+
 function getCycleInfo(date) {
   const rotation = state.rotation;
   const start = parseDate(rotation.startDate);
@@ -910,12 +1101,7 @@ function getCycleInfo(date) {
 }
 
 function getDayType(date) {
-  const info = getCycleInfo(date);
-  if (info.phase === 0 || info.phase === state.rotation.workDays) return "travel";
-  if (!info.working) return "home";
-  if (state.rotation.shiftMode === "night") return "night";
-  if (state.rotation.shiftMode === "day") return "day";
-  return Math.floor((info.phase - 1) / 7) % 2 === 1 ? "night" : "day";
+  return displayType(getRawDayType(date));
 }
 
 function renderTodayHeader() {
@@ -924,21 +1110,62 @@ function renderTodayHeader() {
   document.querySelector("#todayDate").textContent = `${date.getDate()} ${monthNamesGenitive[date.getMonth()]}`;
 }
 
+function getSchedulePeriodInfo(date) {
+  const type = getRawDayType(date);
+  const working = isOnHitchType(type);
+  let start = new Date(date);
+  let end = new Date(date);
+
+  for (let cursor = addDays(date, -1); daysBetween(cursor, date) <= 370; cursor = addDays(cursor, -1)) {
+    if (isOnHitchType(getRawDayType(cursor)) !== working) break;
+    start = cursor;
+  }
+  for (let cursor = addDays(date, 1); daysBetween(date, cursor) <= 370; cursor = addDays(cursor, 1)) {
+    if (isOnHitchType(getRawDayType(cursor)) !== working) break;
+    end = cursor;
+  }
+
+  let nextDate = end;
+  if (working) {
+    for (let cursor = new Date(date); daysBetween(date, cursor) <= 370; cursor = addDays(cursor, 1)) {
+      const cursorType = getRawDayType(cursor);
+      if (cursorType === "departure" || (!isOnHitchType(cursorType) && cursor > date)) {
+        nextDate = cursor;
+        break;
+      }
+    }
+  } else {
+    for (let cursor = addDays(date, 1); daysBetween(date, cursor) <= 370; cursor = addDays(cursor, 1)) {
+      if (isOnHitchType(getRawDayType(cursor))) {
+        nextDate = cursor;
+        break;
+      }
+    }
+  }
+
+  const periodLength = Math.max(1, daysBetween(start, end) + 1);
+  const periodDay = Math.max(1, daysBetween(start, date) + 1);
+  const remaining = Math.max(0, daysBetween(date, nextDate));
+  return { type, working, start, end, nextDate, periodLength, periodDay, remaining };
+}
+
 function renderRotationCard() {
   const date = parseDate(TODAY);
-  const info = getCycleInfo(date);
+  const info = getSchedulePeriodInfo(date);
   const progress = Math.round(info.periodDay / info.periodLength * 100);
   const status = info.working ? "Вахта" : "Межвахта";
   const nextStatus = info.working ? "Домой" : "На вахту";
-  const periodStart = addDays(date, -(info.periodDay - 1));
+  const todayMeta = scheduleMeta(info.type);
 
   document.querySelector("#rotationStatus").textContent = status;
-  document.querySelector("#rotationDay").textContent = `${info.periodDay}-й день из ${info.periodLength}`;
-  document.querySelector("#rotationHint").textContent = `${nextStatus} через ${info.remaining} дн.`;
+  document.querySelector("#rotationDay").textContent = info.working
+    ? `${info.periodDay}-й день · ${todayMeta.short.toLowerCase()}`
+    : `${info.periodDay}-й день дома`;
+  document.querySelector("#rotationHint").textContent = `${nextStatus} через ${info.remaining} дн. · нажмите, чтобы открыть месяц`;
   document.querySelector("#rotationPercent").textContent = `${progress}%`;
   document.querySelector("#rotationRing").style.setProperty("--progress", progress);
   document.querySelector("#rotationProgress").style.width = `${progress}%`;
-  document.querySelector("#rotationStart").textContent = formatShortDate(dateKey(periodStart));
+  document.querySelector("#rotationStart").textContent = formatShortDate(dateKey(info.start));
   document.querySelector("#rotationEnd").textContent = `${nextStatus} ${formatShortDate(dateKey(info.nextDate))}`;
   document.querySelector("#nextRotationTitle").textContent = `${nextStatus} через ${info.remaining} дн.`;
   document.querySelector("#nextRotationDate").textContent =
@@ -961,17 +1188,24 @@ function renderMonths() {
     const days = Array.from({ length: count }, (_, index) => {
       const day = index + 1;
       const date = new Date(CURRENT_YEAR, month, day, 12);
-      const type = getDayType(date);
-      if (type === "day" || type === "night") workDays += 1;
-      if (type === "day") dayShifts += 1;
-      if (type === "night") nightShifts += 1;
+      const key = dateKey(date);
+      const schedule = getScheduleDay(date);
+      const type = schedule.type;
+      if (isOnHitchType(schedule.type)) workDays += 1;
+      if (schedule.type === "day" || schedule.type === "mixed") dayShifts += 1;
+      if (schedule.type === "night" || schedule.type === "mixed") nightShifts += 1;
+      const hasComment = Boolean(schedule.comment);
       const classes = {
         day: "work-day",
         night: "work-day night-day",
+        mixed: "mixed-day",
         travel: "travel-day",
+        arrival: "arrival-day",
+        departure: "departure-day",
+        off: "off-day",
         home: "home-day"
-      }[type];
-      return `<i class="${classes}" data-calendar-date="${dateKey(date)}">${day}</i>`;
+      }[type] || "home-day";
+      return `<i class="${classes} ${hasComment ? "has-comment" : ""}" data-calendar-date="${key}">${day}</i>`;
     }).join("");
     return `<article class="month-card ${month === now.getMonth() ? "current" : ""}" data-month="${month}">
       <h3>${name}</h3>
@@ -1005,7 +1239,7 @@ function renderTodayTimeline() {
     entries.push({
       kind: "task",
       sortTime: task.time || "12:00",
-      html: `<div class="timeline-item task ${task.completed ? "done" : ""}">
+      html: `<div class="timeline-item task ${task.completed ? "done" : ""}" data-today-task-id="${task.id}">
         <time>${escapeHtml(task.time || "Гибко")}</time><span class="timeline-dot"></span>
         <article><div class="item-icon cyan">▤</div>
         <div><strong>${escapeHtml(task.title)}</strong><p>${task.duration} мин · ${priority.label.toLowerCase()}</p></div>
@@ -1016,20 +1250,24 @@ function renderTodayTimeline() {
     });
   });
 
-  state.shifts.filter(shift => shift.date === TODAY).forEach(shift => {
-    const icon = shift.type === "night" ? "☾" : shift.type === "day" ? "☀" : "◐";
-    const title = shift.title || (shift.type === "night" ? "Ночная смена" : "Дневная смена");
+  const todaySchedule = getScheduleDay(parseDate(TODAY));
+  if (todaySchedule.type !== "home") {
+    const meta = scheduleMeta(todaySchedule.type);
+    const start = todaySchedule.type === "night" ? "20:00" : todaySchedule.type === "departure" ? "09:00" : "08:00";
+    const detail = isShiftType(todaySchedule.type)
+      ? `${formatNumber(todaySchedule.hours)} ч · ${todaySchedule.comment ? escapeHtml(todaySchedule.comment) : "рабочая смена"}`
+      : todaySchedule.comment ? escapeHtml(todaySchedule.comment) : meta.label;
     entries.push({
       kind: "shift",
-      sortTime: shift.start,
-      html: `<div class="timeline-item shift ${shift.type}">
-        <time>${escapeHtml(shift.start)}</time><span class="timeline-dot"></span>
-        <article><div class="item-icon ${shift.type === "night" ? "night-icon" : "warm"}">${icon}</div>
-        <div><strong>${escapeHtml(title)}</strong><p>${escapeHtml(shift.start)}–${escapeHtml(shift.end)} · рабочая смена</p></div>
-        <span class="duration-badge">12 ч</span></article>
+      sortTime: start,
+      html: `<div class="timeline-item shift ${displayType(todaySchedule.type)}">
+        <time>${start}</time><span class="timeline-dot"></span>
+        <article><div class="item-icon ${todaySchedule.type === "night" ? "night-icon" : "warm"}">${meta.icon}</div>
+        <div><strong>${escapeHtml(meta.label)}</strong><p>${detail}</p></div>
+        ${isShiftType(todaySchedule.type) ? `<span class="duration-badge">${formatNumber(todaySchedule.hours)} ч</span>` : ""}</article>
       </div>`
     });
-  });
+  }
 
   entries.sort((a, b) => a.sortTime.localeCompare(b.sortTime));
   root.innerHTML = entries.map(entry => entry.html).join("");
@@ -1190,12 +1428,14 @@ function openSheet(sheet) {
     }
   });
   backdrop.classList.add("open");
+  document.body.classList.add("sheet-open");
   sheet.classList.add("open");
   sheet.setAttribute("aria-hidden", "false");
 }
 
 function closeSheets() {
   backdrop.classList.remove("open");
+  document.body.classList.remove("sheet-open");
   allSheets.forEach(sheet => {
     sheet.classList.remove("open");
     sheet.setAttribute("aria-hidden", "true");
@@ -1214,6 +1454,7 @@ function setScheduleMode(mode) {
 function openForm(type, options = {}) {
   const form = document.querySelector("#quickForm");
   form.reset();
+  document.querySelector("#formSheet").classList.toggle("shift-entry", type === "shift");
   document.querySelector("#entryType").value = type;
   document.querySelector("#editTaskId").value = "";
   document.querySelector("#entryDate").value = options.date || TODAY;
@@ -1222,6 +1463,7 @@ function openForm(type, options = {}) {
   document.querySelector("#entryTime").value = "14:00";
   document.querySelector("#startTime").value = "08:00";
   document.querySelector("#endTime").value = "20:00";
+  document.querySelector("#shiftHours").value = state.scheduleSettings.defaultShiftHours;
   document.querySelector("#taskPriority").value = "medium";
   document.querySelector("#taskDuration").value = "30";
   document.querySelector("#taskRepeat").value = "none";
@@ -1231,12 +1473,14 @@ function openForm(type, options = {}) {
 
   const meta = {
     task: ["НОВАЯ ЗАДАЧА", "Добавить задачу", "Что нужно сделать?"],
-    shift: ["НОВАЯ СМЕНА", "Добавить смену", "Например, ночная смена"],
+    shift: ["НОВАЯ СМЕНА", "Добавить смену", "Например, подработка или замена"],
     note: ["НОВАЯ ЗАМЕТКА", "Добавить заметку", "О чём хотите не забыть?"]
   }[type];
   document.querySelector("#formEyebrow").textContent = meta[0];
   document.querySelector("#formTitle").textContent = meta[1];
+  document.querySelector("#entryNameCaption").textContent = type === "shift" ? "Комментарий (необязательно)" : "Название";
   document.querySelector("#entryName").placeholder = meta[2];
+  document.querySelector("#entryName").required = type !== "shift";
   document.querySelector("#taskFields").classList.toggle("visible", type === "task");
   document.querySelector("#shiftFields").classList.toggle("visible", type === "shift");
   document.querySelector("#noteFields").classList.toggle("visible", type === "note");
@@ -1256,7 +1500,10 @@ function openForm(type, options = {}) {
   }
 
   openSheet(document.querySelector("#formSheet"));
-  setTimeout(() => document.querySelector("#entryName").focus(), 300);
+  setTimeout(() => {
+    const target = type === "shift" ? document.querySelector("#shiftType") : document.querySelector("#entryName");
+    target?.focus();
+  }, 300);
 }
 
 function getAutoSlot(task, preferredDate = TODAY, rangeEnd = null) {
@@ -1271,11 +1518,11 @@ function getAutoSlot(task, preferredDate = TODAY, rangeEnd = null) {
   const candidates = [];
   for (let date = new Date(start); date <= maximum; date = addDays(date, 1)) {
     const key = dateKey(date);
-    const type = getDayType(date);
+    const type = getRawDayType(date);
     const preferred =
       task.context === "Всегда" ||
-      (task.context === "Вахта" && ["day", "night", "travel"].includes(type)) ||
-      (task.context === "Межвахта" && type === "home");
+      (task.context === "Вахта" && isOnHitchType(type)) ||
+      (task.context === "Межвахта" && !isOnHitchType(type));
     candidates.push({ key, preferred });
   }
 
@@ -1316,7 +1563,7 @@ function submitTaskForm() {
   if (!title) return;
   const editId = document.querySelector("#editTaskId").value;
   const priority = document.querySelector("#taskPriority").value;
-  const duration = Number(document.querySelector("#taskDuration").value);
+  const duration = Math.max(5, Number(document.querySelector("#taskDuration").value) || 30);
   const context = document.querySelector("#entryContext").value;
   const repeat = document.querySelector("#taskRepeat").value;
   const scope = document.querySelector("#repeatScope").value;
@@ -1374,16 +1621,23 @@ function submitTaskForm() {
 }
 
 function submitShiftForm() {
-  const title = document.querySelector("#entryName").value.trim();
+  const comment = document.querySelector("#entryName").value.trim();
   const type = document.querySelector("#shiftType").value;
+  const date = document.querySelector("#shiftDate").value || TODAY;
+  const hours = Math.max(0, Number(document.querySelector("#shiftHours").value) || state.scheduleSettings.defaultShiftHours);
+  const meta = scheduleMeta(type);
   state.shifts.push({
     id: uid("shift"),
-    title: title || (type === "night" ? "Ночная смена" : "Дневная смена"),
-    date: document.querySelector("#shiftDate").value || TODAY,
+    title: meta.label,
+    comment,
+    date,
     type,
     start: document.querySelector("#startTime").value,
-    end: document.querySelector("#endTime").value
+    end: document.querySelector("#endTime").value,
+    hours
   });
+  state.schedule[date] = { type, hours, comment };
+  state.scheduleSettings.defaultShiftHours = hours || state.scheduleSettings.defaultShiftHours;
   saveState();
   renderAll();
   closeSheets();
@@ -1459,45 +1713,90 @@ function handleTaskAction(action) {
 }
 
 function openRotationSettings() {
-  document.querySelector("#rotationWorkDays").value = state.rotation.workDays;
-  document.querySelector("#rotationHomeDays").value = state.rotation.homeDays;
-  document.querySelector("#rotationStartDate").value = state.rotation.startDate;
-  document.querySelector("#rotationShiftMode").value = state.rotation.shiftMode;
-  updateRotationPreview();
+  state.manualMonth = now.getMonth();
+  renderMonthEditor();
   openSheet(document.querySelector("#rotationSheet"));
 }
 
-function updateRotationPreview() {
-  const work = Math.max(1, Number(document.querySelector("#rotationWorkDays").value) || 1);
-  const home = Math.max(1, Number(document.querySelector("#rotationHomeDays").value) || 1);
-  const mode = document.querySelector("#rotationShiftMode").value;
-  const maxItems = 60;
-  const scale = Math.max(1, Math.ceil((work + home) / maxItems));
-  let html = "";
-  for (let index = 0; index < work; index += scale) {
-    const type = mode === "night" ? "night" :
-      mode === "day" ? "day" : Math.floor(index / 7) % 2 ? "night" : "day";
-    html += `<i class="${index === 0 ? "travel" : type}"></i>`;
-  }
-  for (let index = 0; index < home; index += scale) html += '<i></i>';
-  document.querySelector("#rotationPreview").innerHTML = html;
-  document.querySelectorAll("[data-rotation-preset]").forEach(button => {
-    const value = `${work},${home}`;
-    button.classList.toggle("active", button.dataset.rotationPreset === value);
-  });
+function openMonthEditor(month = now.getMonth()) {
+  state.manualMonth = month;
+  renderMonthEditor();
+  openSheet(document.querySelector("#rotationSheet"));
 }
 
-function submitRotation() {
-  state.rotation = {
-    workDays: Math.max(1, Number(document.querySelector("#rotationWorkDays").value)),
-    homeDays: Math.max(1, Number(document.querySelector("#rotationHomeDays").value)),
-    startDate: document.querySelector("#rotationStartDate").value || TODAY,
-    shiftMode: document.querySelector("#rotationShiftMode").value
-  };
+function renderMonthEditor() {
+  const month = state.manualMonth;
+  const title = `${monthNames[month]} ${CURRENT_YEAR}`;
+  document.querySelector("#scheduleEditorTitle").textContent = title;
+  document.querySelector("#defaultShiftHours").value = state.scheduleSettings.defaultShiftHours;
+  document.querySelector("#monthEditorWeek").innerHTML = weekLetters.map(letter => `<span>${letter}</span>`).join("");
+  document.querySelectorAll("[data-schedule-brush]").forEach(button => {
+    button.classList.toggle("active", button.dataset.scheduleBrush === state.scheduleBrush);
+  });
+
+  const count = new Date(CURRENT_YEAR, month + 1, 0).getDate();
+  const offset = (new Date(CURRENT_YEAR, month, 1).getDay() + 6) % 7;
+  const blanks = Array.from({ length: offset }, () => '<button type="button" class="schedule-day empty"></button>');
+  const days = Array.from({ length: count }, (_, index) => {
+    const day = index + 1;
+    const date = new Date(CURRENT_YEAR, month, day, 12);
+    const key = dateKey(date);
+    const schedule = getScheduleDay(date);
+    const type = schedule.type;
+    const meta = scheduleMeta(type);
+    const isToday = key === TODAY;
+    const hours = isShiftType(type) ? `${formatNumber(schedule.hours)} ч` : meta.short;
+    return `<button type="button" class="schedule-day ${meta.className} ${schedule.comment ? "has-comment" : ""} ${isToday ? "today" : ""}" data-schedule-date="${key}">
+      <strong>${day}</strong><small>${hours}</small>
+    </button>`;
+  });
+  document.querySelector("#monthEditorGrid").innerHTML = [...blanks, ...days].join("");
+}
+
+function applyScheduleBrush(key) {
+  const brush = state.scheduleBrush;
+  const current = normalizeScheduleEntry(state.schedule[key] || {});
+  if (brush === "clear") {
+    delete state.schedule[key];
+  } else {
+    const hoursInput = Number(document.querySelector("#defaultShiftHours").value);
+    const hours = isShiftType(brush)
+      ? Math.max(0, Number.isFinite(hoursInput) ? hoursInput : state.scheduleSettings.defaultShiftHours)
+      : 0;
+    state.schedule[key] = {
+      type: brush,
+      hours,
+      comment: current.comment || ""
+    };
+    if (isShiftType(brush) && hours > 0) state.scheduleSettings.defaultShiftHours = hours;
+  }
   saveState();
   renderAll();
-  closeSheets();
-  showToast("Годовой график перестроен");
+  renderMonthEditor();
+}
+
+function fillMonthFromCycle() {
+  const month = state.manualMonth;
+  const count = new Date(CURRENT_YEAR, month + 1, 0).getDate();
+  for (let day = 1; day <= count; day += 1) {
+    const date = new Date(CURRENT_YEAR, month, day, 12);
+    const key = dateKey(date);
+    const type = cycleDayTypeFor(date, state.rotation);
+    if (type === "home") {
+      delete state.schedule[key];
+    } else {
+      const previous = normalizeScheduleEntry(state.schedule[key] || {});
+      state.schedule[key] = {
+        type,
+        hours: isShiftType(type) ? state.scheduleSettings.defaultShiftHours : 0,
+        comment: previous.comment || ""
+      };
+    }
+  }
+  saveState();
+  renderAll();
+  renderMonthEditor();
+  showToast("Месяц заполнен стартовым шаблоном");
 }
 
 function sumHours(items) {
@@ -1506,34 +1805,77 @@ function sumHours(items) {
     plan: result.plan + item.plan,
     actual: result.actual + item.actual,
     day: result.day + item.day,
-    night: result.night + item.night
-  }), { norm: 0, plan: 0, actual: 0, day: 0, night: 0 });
+    night: result.night + item.night,
+    dayHours: result.dayHours + (item.dayHours || 0),
+    nightHours: result.nightHours + (item.nightHours || 0)
+  }), { norm: 0, plan: 0, actual: 0, day: 0, night: 0, dayHours: 0, nightHours: 0 });
+}
+
+function getHoursForRange(from, to, norm = 0) {
+  const today = parseDate(TODAY);
+  const result = { norm, plan: 0, actual: 0, day: 0, night: 0, dayHours: 0, nightHours: 0 };
+  for (let date = new Date(from); date <= to; date = addDays(date, 1)) {
+    const schedule = getScheduleDay(date);
+    if (!isShiftType(schedule.type)) continue;
+    const hours = Number(schedule.hours) || state.scheduleSettings.defaultShiftHours;
+    result.plan += hours;
+    if (date <= today) result.actual += hours;
+    if (schedule.type === "day") {
+      result.day += 1;
+      result.dayHours += hours;
+    } else if (schedule.type === "night") {
+      result.night += 1;
+      result.nightHours += hours;
+    } else {
+      result.day += 0.5;
+      result.night += 0.5;
+      result.dayHours += hours / 2;
+      result.nightHours += hours / 2;
+    }
+  }
+  return result;
+}
+
+function getMonthHourStats(month) {
+  const from = new Date(CURRENT_YEAR, month, 1, 12);
+  const to = new Date(CURRENT_YEAR, month + 1, 0, 12);
+  return getHoursForRange(from, to, monthlyHours[month]?.norm || 0);
 }
 
 function getStatsData(period) {
   const month = now.getMonth();
   if (period === "month") {
-    const data = monthlyHours[month];
-    const weeks = [
-      Math.round(data.plan * .23), Math.round(data.plan * .25),
-      Math.round(data.plan * .27), data.plan - Math.round(data.plan * .75)
-    ];
-    const actualWeeks = [
-      Math.round(data.actual * .46), Math.round(data.actual * .42),
-      data.actual - Math.round(data.actual * .88), 0
-    ];
+    const data = getMonthHourStats(month);
+    const weeks = [];
+    const actualWeeks = [];
+    const labels = [];
+    const monthStart = new Date(CURRENT_YEAR, month, 1, 12);
+    const monthEnd = new Date(CURRENT_YEAR, month + 1, 0, 12);
+    let cursor = startOfWeek(monthStart);
+    let weekIndex = 1;
+    while (cursor <= monthEnd) {
+      const from = cursor < monthStart ? monthStart : cursor;
+      const toCandidate = addDays(cursor, 6);
+      const to = toCandidate > monthEnd ? monthEnd : toCandidate;
+      const stats = getHoursForRange(from, to);
+      weeks.push(stats.plan);
+      actualWeeks.push(stats.actual);
+      labels.push(`${weekIndex} нед`);
+      cursor = addDays(cursor, 7);
+      weekIndex += 1;
+    }
     return {
       ...data,
       label: monthNames[month].toUpperCase(),
       forecastLabel: `ПРОГНОЗ НА ${monthNames[month].toUpperCase()}`,
-      labels: ["1 нед", "2 нед", "3 нед", "4 нед"],
+      labels,
       planSeries: weeks,
       actualSeries: actualWeeks
     };
   }
   if (period === "quarter") {
     const start = Math.floor(month / 3) * 3;
-    const items = monthlyHours.slice(start, start + 3);
+    const items = [start, start + 1, start + 2].map(getMonthHourStats);
     return {
       ...sumHours(items),
       label: `${Math.floor(month / 3) + 1} КВАРТАЛ`,
@@ -1543,13 +1885,14 @@ function getStatsData(period) {
       actualSeries: items.map(item => item.actual)
     };
   }
+  const months = Array.from({ length: 12 }, (_, index) => getMonthHourStats(index));
   return {
-    ...sumHours(monthlyHours),
+    ...sumHours(months),
     label: "ПО МЕСЯЦАМ",
     forecastLabel: `ПРОГНОЗ НА ${CURRENT_YEAR} ГОД`,
     labels: monthNames.map(item => item.slice(0, 3)),
-    planSeries: monthlyHours.map(item => item.plan),
-    actualSeries: monthlyHours.map(item => item.actual)
+    planSeries: months.map(item => item.plan),
+    actualSeries: months.map(item => item.actual)
   };
 }
 
@@ -1572,10 +1915,10 @@ function renderStats() {
   document.querySelector("#forecastText").textContent =
     `Запланировано ${formatNumber(data.plan)} из ${formatNumber(data.norm)} часов`;
   document.querySelector("#chartPeriodLabel").textContent = data.label;
-  document.querySelector("#dayShiftCount").textContent = `${data.day} смен`;
-  document.querySelector("#dayShiftHours").textContent = `${formatNumber(data.day * 12)} часов`;
-  document.querySelector("#nightShiftCount").textContent = `${data.night} смен`;
-  document.querySelector("#nightShiftHours").textContent = `${formatNumber(data.night * 12)} часов`;
+  document.querySelector("#dayShiftCount").textContent = `${formatNumber(data.day)} смен`;
+  document.querySelector("#dayShiftHours").textContent = `${formatNumber(data.dayHours || 0)} часов`;
+  document.querySelector("#nightShiftCount").textContent = `${formatNumber(data.night)} смен`;
+  document.querySelector("#nightShiftHours").textContent = `${formatNumber(data.nightHours || 0)} часов`;
   renderChart(data);
 }
 
@@ -1611,6 +1954,115 @@ function autoArrangeWeek() {
   showToast(`Распределено задач: ${candidates.length}`);
 }
 
+function openDayInfo(key) {
+  const date = parseDate(key);
+  const schedule = getScheduleDay(date);
+  const meta = scheduleMeta(schedule.type);
+  const comment = schedule.comment || "";
+  document.querySelector("#dayInfoTitle").textContent = formatFullDay(key);
+  document.querySelector("#dayInfoBadge").textContent = meta.short;
+  document.querySelector("#dayInfoType").textContent = meta.label;
+  document.querySelector("#dayInfoHours").textContent = isShiftType(schedule.type)
+    ? `${formatNumber(schedule.hours)} рабочих часов`
+    : "Без рабочих часов";
+  document.querySelector("#dayInfoComment").textContent = comment ? `Комментарий: ${comment}` : "";
+  openSheet(document.querySelector("#dayInfoSheet"));
+}
+
+function openProfile() {
+  openSheet(document.querySelector("#profileSheet"));
+}
+
+let todayDrag = null;
+
+function todayTaskOrder() {
+  return state.tasks
+    .filter(task => task.date === TODAY)
+    .sort((a, b) => (a.time || "99:99").localeCompare(b.time || "99:99"))
+    .map(task => task.id);
+}
+
+function buildTimeSlotsForToday() {
+  const tasks = state.tasks
+    .filter(task => task.date === TODAY)
+    .sort((a, b) => (a.time || "99:99").localeCompare(b.time || "99:99"));
+  const slots = tasks.map((task, index) => task.time || addMinutes("09:00", index * 45));
+  return slots.sort((a, b) => a.localeCompare(b));
+}
+
+function addMinutes(time, minutes) {
+  const [hours, mins] = time.split(":").map(Number);
+  const total = hours * 60 + mins + minutes;
+  return `${String(Math.floor(total / 60) % 24).padStart(2, "0")}:${String(total % 60).padStart(2, "0")}`;
+}
+
+function beginTodayTaskDrag(event) {
+  const item = event.target.closest("[data-today-task-id]");
+  if (!item || event.target.closest("button")) return;
+  todayDrag = {
+    id: item.dataset.todayTaskId,
+    item,
+    startY: event.clientY,
+    pointerId: event.pointerId,
+    active: false,
+    timer: setTimeout(() => {
+      todayDrag.active = true;
+      todayDrag.item.classList.add("dragging");
+      document.querySelector("#todayTimeline").classList.add("reordering");
+      todayDrag.item.setPointerCapture?.(todayDrag.pointerId);
+    }, event.pointerType === "mouse" ? 0 : 260)
+  };
+}
+
+function moveTodayTaskDrag(event) {
+  if (!todayDrag) return;
+  if (!todayDrag.active && Math.abs(event.clientY - todayDrag.startY) > 10) {
+    clearTimeout(todayDrag.timer);
+    todayDrag = null;
+    return;
+  }
+  if (!todayDrag.active) return;
+  event.preventDefault();
+  const root = document.querySelector("#todayTimeline");
+  const candidates = Array.from(root.querySelectorAll("[data-today-task-id]"))
+    .filter(item => item !== todayDrag.item);
+  const target = candidates.find(item => {
+    const rect = item.getBoundingClientRect();
+    return event.clientY < rect.top + rect.height / 2;
+  });
+  root.querySelectorAll(".drop-before").forEach(item => item.classList.remove("drop-before"));
+  if (target) {
+    target.classList.add("drop-before");
+    root.insertBefore(todayDrag.item, target);
+  } else {
+    root.appendChild(todayDrag.item);
+  }
+}
+
+function finishTodayTaskDrag() {
+  if (!todayDrag) return;
+  clearTimeout(todayDrag.timer);
+  const wasActive = todayDrag.active;
+  const root = document.querySelector("#todayTimeline");
+  root.classList.remove("reordering");
+  root.querySelectorAll(".drop-before").forEach(item => item.classList.remove("drop-before"));
+  todayDrag.item.classList.remove("dragging");
+  if (wasActive) {
+    const ids = Array.from(root.querySelectorAll("[data-today-task-id]")).map(item => item.dataset.todayTaskId);
+    const slots = buildTimeSlotsForToday();
+    ids.forEach((id, index) => {
+      const task = state.tasks.find(item => item.id === id);
+      if (task) task.time = slots[index] || addMinutes(slots[slots.length - 1] || "09:00", 45);
+    });
+    saveState();
+    renderAll();
+    showToast("Порядок задач и время обновлены");
+    state.suppressTimelineClick = true;
+    setTimeout(() => { state.suppressTimelineClick = false; }, 80);
+  }
+  todayDrag = null;
+}
+
 function renderAll() {
   renderTodayHeader();
   renderRotationCard();
@@ -1638,6 +2090,7 @@ document.querySelectorAll("[data-nav-target]").forEach(button => {
 document.querySelector("#addMain").addEventListener("click", () => {
   openSheet(document.querySelector("#addSheet"));
 });
+document.querySelector("#profileButton").addEventListener("click", openProfile);
 document.querySelectorAll("[data-open-add]").forEach(button => {
   button.addEventListener("click", () => openForm(button.dataset.openAdd));
 });
@@ -1645,7 +2098,7 @@ document.querySelectorAll("[data-add-type]").forEach(button => {
   button.addEventListener("click", () => openForm(button.dataset.addType));
 });
 
-document.querySelectorAll("[data-close-sheet], [data-close-form], [data-close-rotation], [data-close-task-menu], [data-close-week-planner], [data-close-duplicate]")
+document.querySelectorAll("[data-close-sheet], [data-close-form], [data-close-rotation], [data-close-task-menu], [data-close-week-planner], [data-close-duplicate], [data-close-day-info], [data-close-profile]")
   .forEach(button => button.addEventListener("click", closeSheets));
 backdrop.addEventListener("click", closeSheets);
 
@@ -1677,11 +2130,19 @@ document.querySelector("#taskList").addEventListener("click", event => {
 });
 
 document.querySelector("#todayTimeline").addEventListener("click", event => {
+  if (state.suppressTimelineClick) {
+    event.preventDefault();
+    return;
+  }
   const check = event.target.closest("[data-today-check]");
   const menu = event.target.closest("[data-task-menu]");
   if (check) toggleTask(check.dataset.todayCheck);
   if (menu) openTaskMenu(menu.dataset.taskMenu);
 });
+document.querySelector("#todayTimeline").addEventListener("pointerdown", beginTodayTaskDrag);
+document.querySelector("#todayTimeline").addEventListener("pointermove", moveTodayTaskDrag);
+document.querySelector("#todayTimeline").addEventListener("pointerup", finishTodayTaskDrag);
+document.querySelector("#todayTimeline").addEventListener("pointercancel", finishTodayTaskDrag);
 
 document.querySelectorAll("[data-task-action]").forEach(button => {
   button.addEventListener("click", () => handleTaskAction(button.dataset.taskAction));
@@ -1727,22 +2188,46 @@ document.querySelector("#weekPlannerList").addEventListener("click", event => {
 document.querySelector("#autoArrangeWeek").addEventListener("click", autoArrangeWeek);
 
 document.querySelector("#editRotation").addEventListener("click", openRotationSettings);
-document.querySelectorAll("[data-rotation-preset]").forEach(button => {
+document.querySelector("#rotationCard").addEventListener("click", () => openMonthEditor(now.getMonth()));
+document.querySelector("#rotationCard").addEventListener("keydown", event => {
+  if (event.key === "Enter" || event.key === " ") openMonthEditor(now.getMonth());
+});
+document.querySelector("#schedulePrevMonth").addEventListener("click", () => {
+  state.manualMonth = (state.manualMonth + 11) % 12;
+  renderMonthEditor();
+});
+document.querySelector("#scheduleNextMonth").addEventListener("click", () => {
+  state.manualMonth = (state.manualMonth + 1) % 12;
+  renderMonthEditor();
+});
+document.querySelectorAll("[data-schedule-brush]").forEach(button => {
   button.addEventListener("click", () => {
-    if (button.dataset.rotationPreset !== "custom") {
-      const [work, home] = button.dataset.rotationPreset.split(",");
-      document.querySelector("#rotationWorkDays").value = work;
-      document.querySelector("#rotationHomeDays").value = home;
-    }
-    updateRotationPreview();
+    state.scheduleBrush = button.dataset.scheduleBrush;
+    renderMonthEditor();
   });
 });
-["rotationWorkDays", "rotationHomeDays", "rotationShiftMode"].forEach(id => {
-  document.querySelector(`#${id}`).addEventListener("input", updateRotationPreview);
+document.querySelector("#defaultShiftHours").addEventListener("input", event => {
+  const value = Number(event.target.value);
+  if (Number.isFinite(value) && value >= 0) state.scheduleSettings.defaultShiftHours = value;
+  saveState();
 });
-document.querySelector("#rotationForm").addEventListener("submit", event => {
-  event.preventDefault();
-  submitRotation();
+document.querySelector("#monthEditorGrid").addEventListener("click", event => {
+  const day = event.target.closest("[data-schedule-date]");
+  if (day) applyScheduleBrush(day.dataset.scheduleDate);
+});
+document.querySelector("#fillMonthFromCycle").addEventListener("click", fillMonthFromCycle);
+
+document.querySelector("#monthsGrid").addEventListener("click", event => {
+  const day = event.target.closest("[data-calendar-date]");
+  if (day) {
+    const schedule = getScheduleDay(parseDate(day.dataset.calendarDate));
+    if (schedule.comment) {
+      openDayInfo(day.dataset.calendarDate);
+      return;
+    }
+  }
+  const month = event.target.closest("[data-month]");
+  if (month) openMonthEditor(Number(month.dataset.month));
 });
 
 document.querySelectorAll("[data-stats-period]").forEach(button => {
@@ -1772,10 +2257,11 @@ document.querySelector("#voiceButton").addEventListener("click", () => {
   small.textContent = "«Ночная смена завтра с 20:00 до 08:00»";
   setTimeout(() => {
     openForm("shift", { date: dateKey(addDays(parseDate(TODAY), 1)) });
-    document.querySelector("#entryName").value = "Ночная смена";
+    document.querySelector("#entryName").value = "";
     document.querySelector("#shiftType").value = "night";
     document.querySelector("#startTime").value = "20:00";
     document.querySelector("#endTime").value = "08:00";
+    document.querySelector("#shiftHours").value = "12";
     strong.textContent = "Сказать голосом";
     small.textContent = "Например: «Ночная смена завтра с восьми»";
   }, 900);
