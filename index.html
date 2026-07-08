@@ -108,7 +108,7 @@ h2 { font-size: 21px; letter-spacing: -.03em; }
 .legend { display: flex; flex-wrap: wrap; gap: 13px; font-size: 10px; color: var(--muted); margin: -5px 0 17px; }
 .legend span { display: flex; align-items: center; gap: 5px; }
 .legend i { width: 9px; height: 9px; border-radius: 3px; display: inline-grid; place-items: center; font-style: normal; font-size: 8px; }
-.legend .work { background: var(--orange); color: #6c4a0b; font-size: 6px; }.legend .home { background: #dce8ed; }.legend .travel { background: #ed7864; }.legend .night-legend { background: var(--night); color: white; width: 11px; height: 11px; }.legend .arrival-legend { background: #75c7dd; }.legend .off-legend { background: #d7e5ec; border: 1px dashed #94aab5; }
+.legend .work { background: var(--orange); color: #6c4a0b; font-size: 6px; }.legend .home { background: #dce8ed; }.legend .travel { background: #ed7864; }.legend .night-legend { background: var(--night); color: white; width: 11px; height: 11px; }.legend .arrival-legend { background: #75c7dd; }.legend .off-legend { background: #d7e5ec; border: 1px dashed #94aab5; }.legend .vacation-legend { background: #b7e3c1; }.legend .study-legend { background: #d9c7ff; }
 .next-change-card, .forecast-card { background: var(--surface); border: 1px solid rgba(255,255,255,.8); box-shadow: var(--shadow); padding: 15px; border-radius: 18px; display: flex; align-items: center; gap: 13px; }
 .plane-icon, .forecast-icon { width: 41px; height: 41px; border-radius: 13px; display: grid; place-items: center; background: var(--orange-light); color: #b96a20; font-size: 20px; }
 .next-change-card div:last-child, .forecast-card div:last-child { display: flex; flex-direction: column; }
@@ -122,7 +122,7 @@ h2 { font-size: 21px; letter-spacing: -.03em; }
 .mini-week, .mini-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 1px; }
 .mini-week span { font-size: 5px; text-align: center; color: #9aa39e; }
 .mini-days i { display: grid; place-items: center; aspect-ratio: 1; border-radius: 2px; font-size: 5.5px; font-style: normal; color: #66726d; position: relative; overflow: hidden; }
-.mini-days i.empty { visibility: hidden; }.mini-days i.work-day { background: var(--orange); color: #5e4311; font-weight: 800; }.mini-days i.travel-day { background: #ed7864; color: white; }.mini-days i.arrival-day { background: #75c7dd; color: #0d526c; font-weight: 800; }.mini-days i.departure-day { background: #ed7864; color: white; font-weight: 800; }.mini-days i.off-day { background: #e8f1f5; color: #607987; border: 1px dashed #b8cbd4; }.mini-days i.mixed-day { background: linear-gradient(135deg, var(--orange) 0 50%, var(--night) 50% 100%); color: white; font-weight: 800; }.mini-days i.night-day { background: var(--night); color: white; box-shadow: inset 0 0 0 1px #5968a0; }.mini-days i.night-day:after { content: "☾"; color: #dce2ff; position: absolute; transform: translate(3px,-3px); font-size: 4px; }.mini-days i.has-comment:before { content: ""; position: absolute; right: 0; bottom: 0; width: 0; height: 0; border-left: 5px solid transparent; border-bottom: 5px solid #d54f7b; z-index: 2; }
+.mini-days i.empty { visibility: hidden; }.mini-days i.work-day { background: var(--orange); color: #5e4311; font-weight: 800; }.mini-days i.travel-day { background: #ed7864; color: white; }.mini-days i.arrival-day { background: #75c7dd; color: #0d526c; font-weight: 800; }.mini-days i.departure-day { background: #ed7864; color: white; font-weight: 800; }.mini-days i.off-day { background: #e8f1f5; color: #607987; border: 1px dashed #b8cbd4; }.mini-days i.vacation-day { background: #b7e3c1; color: #23643a; font-weight: 800; }.mini-days i.study-day { background: #d9c7ff; color: #4b348d; font-weight: 800; }.mini-days i.mixed-day { background: linear-gradient(135deg, var(--orange) 0 50%, var(--night) 50% 100%); color: white; font-weight: 800; }.mini-days i.night-day { background: var(--night); color: white; box-shadow: inset 0 0 0 1px #5968a0; }.mini-days i.night-day:after { content: "☾"; color: #dce2ff; position: absolute; transform: translate(3px,-3px); font-size: 4px; }.mini-days i.has-comment:before { content: ""; position: absolute; right: 0; bottom: 0; width: 0; height: 0; border-left: 5px solid transparent; border-bottom: 5px solid #d54f7b; z-index: 2; }
 .year-summary { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 14px; background: var(--surface); border-radius: 18px; padding: 16px 8px; }
 .year-summary div { text-align: center; border-right: 1px solid var(--line); }.year-summary div:last-child { border: 0; }
 .year-summary .day-summary strong { color: #be7d0c; }
@@ -210,6 +210,7 @@ h2 { font-size: 21px; letter-spacing: -.03em; }
 .form-sheet.shift-entry #entryName { min-height: 46px; }
 
 .manual-schedule { margin-top: 15px; }
+.sheet-edit-button { flex: 0 0 auto; margin-left: auto; margin-right: 8px; background: var(--green-light); border-color: #b9ddeb; color: var(--green); }
 .month-editor-toolbar { display: grid; grid-template-columns: 42px 1fr 42px; align-items: center; gap: 10px; margin-bottom: 14px; }
 .month-editor-toolbar button { width: 42px; height: 42px; border: 0; border-radius: 14px; background: var(--green-light); color: var(--green); font-size: 24px; font-weight: 800; }
 .month-editor-toolbar div { text-align: center; display: flex; flex-direction: column; }
@@ -219,6 +220,9 @@ h2 { font-size: 21px; letter-spacing: -.03em; }
 .schedule-palette button { border: 1px solid var(--line); background: #f5fafc; border-radius: 12px; padding: 9px 5px; font-size: 9px; font-weight: 800; color: var(--muted); }
 .schedule-palette button.active { color: white; background: var(--green); border-color: var(--green); box-shadow: 0 7px 14px rgba(35,142,183,.18); }
 .editor-help { margin: -3px 0 12px; color: var(--muted); font-size: 10px; line-height: 1.45; }
+.month-view-hint { margin: 0 0 12px; padding: 11px; background: #eef8fb; border: 1px solid #c8e4ee; border-radius: 13px; color: #426f80; }
+.month-edit-controls { display: none; }
+.editing-month .month-edit-controls { display: block; }
 .month-editor-week, .month-editor-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
 .month-editor-week { margin: 10px 0 6px; }
 .month-editor-week span { text-align: center; color: var(--muted); font-size: 9px; font-weight: 800; }
@@ -233,11 +237,15 @@ h2 { font-size: 21px; letter-spacing: -.03em; }
 .schedule-day.mixed { background: linear-gradient(135deg, #fff2d6 0 50%, #313f7d 50% 100%); border-color: #b8bfdc; color: #162b3c; }
 .schedule-day.off { background: #e8f1f5; border-style: dashed; }
 .schedule-day.departure { background: #ffe0d9; border-color: #ef9b8c; }
+.schedule-day.vacation { background: #def3e3; border-color: #9fd6ad; color: #225d37; }
+.schedule-day.study { background: #eee6ff; border-color: #c9b4ff; color: #4b348d; }
 .schedule-day.has-comment:after { content: ""; position: absolute; right: 0; bottom: 0; width: 0; height: 0; border-left: 12px solid transparent; border-bottom: 12px solid #d54f7b; }
 .schedule-day.today { outline: 2px solid var(--green); outline-offset: 2px; }
 .ghost-button { width: 100%; margin: 14px 0 10px; border: 1px dashed #9ec7d7; background: #eef8fb; color: var(--green); border-radius: 14px; padding: 12px; font-size: 11px; font-weight: 800; }
 
 .timeline.reordering { user-select: none; }
+.timeline-item.task, .timeline-item.task * { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.timeline-item.task { touch-action: none; }
 .timeline-item.task article { touch-action: none; }
 .timeline-item.dragging { opacity: .72; transform: scale(.985); }
 .timeline-item.dragging article { box-shadow: 0 16px 30px rgba(29,74,96,.22); border-color: #9ccfe1; }
@@ -325,6 +333,9 @@ h2 { font-size: 21px; letter-spacing: -.03em; }
 .week-day-head button { width: 26px; height: 26px; border: 0; border-radius: 8px; background: white; color: var(--green); font-size: 18px; line-height: 1; }
 .week-day-tasks { padding: 5px 10px; }
 .week-mini-task { display: grid; grid-template-columns: 42px 1fr auto; gap: 7px; align-items: center; padding: 7px 0; border-bottom: 1px solid var(--line); }
+.week-mini-task, .week-mini-task * { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.week-mini-task { touch-action: manipulation; cursor: pointer; }
+.week-mini-task.removing { background: #fff1f1; margin: 0 -7px; padding-left: 7px; padding-right: 7px; border-radius: 10px; }
 .week-mini-task:last-child { border: 0; }
 .week-mini-task time { color: var(--green); font-size: 9px; font-weight: 800; }
 .week-mini-task strong { font-size: 10px; }
@@ -435,6 +446,8 @@ h2 { font-size: 21px; letter-spacing: -.03em; }
           <span><i class="work">☀</i> Дневная</span>
           <span><i class="night-legend">☾</i> Ночь</span>
           <span><i class="off-legend"></i> Выходной</span>
+          <span><i class="vacation-legend"></i> Отпуск</span>
+          <span><i class="study-legend"></i> Учебный</span>
           <span><i class="travel"></i> Отлёт</span>
         </div>
 
@@ -654,6 +667,7 @@ h2 { font-size: 21px; letter-spacing: -.03em; }
     <div class="sheet-handle"></div>
     <div class="sheet-heading">
       <div><p class="eyebrow">РУЧНОЙ ГРАФИК</p><h2>Разметить месяц</h2></div>
+      <button class="outline-button sheet-edit-button" type="button" id="toggleMonthEdit">Редактировать</button>
       <button class="close-sheet" type="button" data-close-rotation>×</button>
     </div>
     <div class="manual-schedule">
@@ -663,21 +677,27 @@ h2 { font-size: 21px; letter-spacing: -.03em; }
         <button type="button" id="scheduleNextMonth" aria-label="Следующий месяц">›</button>
       </div>
 
-      <span class="field-caption">ЧТО ОТМЕЧАЕМ</span>
-      <div class="schedule-palette">
-        <button type="button" data-schedule-brush="arrival">Прилёт</button>
-        <button type="button" class="active" data-schedule-brush="day">День</button>
-        <button type="button" data-schedule-brush="night">Ночь</button>
-        <button type="button" data-schedule-brush="mixed">Смеш.</button>
-        <button type="button" data-schedule-brush="off">Выходной</button>
-        <button type="button" data-schedule-brush="departure">Отлёт</button>
-        <button type="button" data-schedule-brush="clear">Очистить</button>
-      </div>
+      <p class="editor-help month-view-hint" id="monthViewHint">Сейчас открыт просмотр месяца. Нажмите на любой день, чтобы увидеть тип дня, часы и комментарий.</p>
 
-      <label class="input-label">Часов в смене
-        <input type="number" inputmode="decimal" min="0" max="24" step="0.5" id="defaultShiftHours" value="12" placeholder="Например, 11 или 7">
-      </label>
-      <p class="editor-help">Чтобы изменить часы в уже отмеченной смене: выберите тип смены, впишите новые часы и коснитесь нужной даты.</p>
+      <div class="month-edit-controls" id="monthEditControls">
+        <span class="field-caption">ЧТО ОТМЕЧАЕМ</span>
+        <div class="schedule-palette">
+          <button type="button" data-schedule-brush="arrival">Прилёт</button>
+          <button type="button" class="active" data-schedule-brush="day">День</button>
+          <button type="button" data-schedule-brush="night">Ночь</button>
+          <button type="button" data-schedule-brush="mixed">Смеш.</button>
+          <button type="button" data-schedule-brush="off">Выходной</button>
+          <button type="button" data-schedule-brush="departure">Отлёт</button>
+          <button type="button" data-schedule-brush="vacation">Отпуск</button>
+          <button type="button" data-schedule-brush="study">Учебный</button>
+          <button type="button" data-schedule-brush="clear">Очистить</button>
+        </div>
+
+        <label class="input-label">Часов в смене
+          <input type="number" inputmode="decimal" min="0" max="24" step="0.5" id="defaultShiftHours" value="12" placeholder="Например, 11 или 7">
+        </label>
+        <p class="editor-help">Чтобы изменить часы в уже отмеченной смене: выберите тип смены, впишите новые часы и коснитесь нужной даты. Отпуск/учебный отпуск уменьшит норму только если заменяет рабочую смену.</p>
+      </div>
 
       <div class="month-editor-week" id="monthEditorWeek"></div>
       <div class="month-editor-grid" id="monthEditorGrid"></div>
@@ -861,8 +881,10 @@ const state = {
   activeTaskId: null,
   presetTaskDate: null,
   manualMonth: now.getMonth(),
+  monthEditMode: false,
   scheduleBrush: "day",
-  suppressTimelineClick: false
+  suppressTimelineClick: false,
+  returnToWeekPlanner: false
 };
 
 const pageMeta = {
@@ -1061,12 +1083,16 @@ function getScheduleDay(date) {
 
 function displayType(type) {
   if (type === "arrival" || type === "departure") return "travel";
-  if (["day", "night", "mixed", "off"].includes(type)) return type;
+  if (["day", "night", "mixed", "off", "vacation", "study"].includes(type)) return type;
   return "home";
 }
 
 function isShiftType(type) {
   return ["day", "night", "mixed"].includes(type);
+}
+
+function isLeaveType(type) {
+  return ["vacation", "study"].includes(type);
 }
 
 function isOnHitchType(type) {
@@ -1081,6 +1107,8 @@ function scheduleMeta(type) {
     mixed: { label: "Смешанная смена", short: "Смеш.", icon: "◐", className: "mixed" },
     off: { label: "Выходной на вахте", short: "Выход", icon: "•", className: "off" },
     departure: { label: "Отлёт домой", short: "Отлёт", icon: "↙", className: "departure" },
+    vacation: { label: "Отпуск", short: "Отпуск", icon: "О", className: "vacation" },
+    study: { label: "Учебный отпуск", short: "Учеб.", icon: "У", className: "study" },
     home: { label: "Дома", short: "Дом", icon: "⌂", className: "home" },
     travel: { label: "Дорога", short: "Дорога", icon: "↔", className: "travel" }
   }[type] || { label: "Дома", short: "Дом", icon: "⌂", className: "home" };
@@ -1203,6 +1231,8 @@ function renderMonths() {
         arrival: "arrival-day",
         departure: "departure-day",
         off: "off-day",
+        vacation: "vacation-day",
+        study: "study-day",
         home: "home-day"
       }[type] || "home-day";
       return `<i class="${classes} ${hasComment ? "has-comment" : ""}" data-calendar-date="${key}">${day}</i>`;
@@ -1395,7 +1425,7 @@ function renderWeekPlanner() {
         <button data-week-add="${key}" aria-label="Добавить задачу">+</button>
       </div>
       <div class="week-day-tasks">
-        ${tasks.length ? tasks.map(task => `<div class="week-mini-task">
+        ${tasks.length ? tasks.map(task => `<div class="week-mini-task" data-week-task-id="${task.id}">
           <time>${task.time || "авто"}</time><strong>${escapeHtml(task.title)}</strong><i class="${task.priority}"></i>
         </div>`).join("") : '<div class="week-empty">Свободный день</div>'}
       </div>
@@ -1442,6 +1472,20 @@ function closeSheets() {
   });
 }
 
+function closeFormAndMaybeReturn() {
+  const shouldReturn = state.returnToWeekPlanner;
+  closeSheets();
+  state.returnToWeekPlanner = false;
+  if (shouldReturn) {
+    reopenWeekPlanner();
+  }
+}
+
+function reopenWeekPlanner() {
+  renderWeekPlanner();
+  openSheet(document.querySelector("#weekPlannerSheet"));
+}
+
 function setScheduleMode(mode) {
   state.scheduleMode = mode;
   document.querySelectorAll("[data-schedule-mode]").forEach(button => {
@@ -1454,6 +1498,7 @@ function setScheduleMode(mode) {
 function openForm(type, options = {}) {
   const form = document.querySelector("#quickForm");
   form.reset();
+  state.returnToWeekPlanner = Boolean(options.returnToWeekPlanner);
   document.querySelector("#formSheet").classList.toggle("shift-entry", type === "shift");
   document.querySelector("#entryType").value = type;
   document.querySelector("#editTaskId").value = "";
@@ -1617,7 +1662,7 @@ function submitTaskForm() {
   }
   saveState();
   renderAll();
-  closeSheets();
+  closeFormAndMaybeReturn();
 }
 
 function submitShiftForm() {
@@ -1667,10 +1712,11 @@ function toggleTask(id) {
   showToast(task.completed ? "Готово — отлично" : "Задача снова активна");
 }
 
-function openTaskMenu(id) {
+function openTaskMenu(id, options = {}) {
   const task = state.tasks.find(item => item.id === id);
   if (!task) return;
   state.activeTaskId = id;
+  state.returnToWeekPlanner = Boolean(options.returnToWeekPlanner);
   document.querySelector("#taskMenuTitle").textContent = task.title;
   openSheet(document.querySelector("#taskMenuSheet"));
 }
@@ -1679,7 +1725,7 @@ function handleTaskAction(action) {
   const task = state.tasks.find(item => item.id === state.activeTaskId);
   if (!task) return;
   if (action === "edit") {
-    openForm("task", { task });
+    openForm("task", { task, returnToWeekPlanner: state.returnToWeekPlanner });
     return;
   }
   if (action === "tomorrow") {
@@ -1709,25 +1755,38 @@ function handleTaskAction(action) {
   }
   saveState();
   renderAll();
+  const shouldReturn = state.returnToWeekPlanner;
   closeSheets();
+  state.returnToWeekPlanner = false;
+  if (shouldReturn) reopenWeekPlanner();
 }
 
 function openRotationSettings() {
-  state.manualMonth = now.getMonth();
+  openMonthEditor(now.getMonth(), { edit: true });
+}
+
+function openMonthEditor(month = now.getMonth(), options = {}) {
+  state.manualMonth = month;
+  state.monthEditMode = Boolean(options.edit);
   renderMonthEditor();
   openSheet(document.querySelector("#rotationSheet"));
 }
 
-function openMonthEditor(month = now.getMonth()) {
-  state.manualMonth = month;
+function setMonthEditMode(enabled) {
+  state.monthEditMode = enabled;
   renderMonthEditor();
-  openSheet(document.querySelector("#rotationSheet"));
 }
 
 function renderMonthEditor() {
   const month = state.manualMonth;
   const title = `${monthNames[month]} ${CURRENT_YEAR}`;
+  const editMode = state.monthEditMode;
   document.querySelector("#scheduleEditorTitle").textContent = title;
+  document.querySelector("#toggleMonthEdit").textContent = editMode ? "Просмотр" : "Редактировать";
+  document.querySelector("#monthEditControls").style.display = editMode ? "block" : "none";
+  document.querySelector("#fillMonthFromCycle").style.display = editMode ? "block" : "none";
+  document.querySelector("#monthViewHint").style.display = editMode ? "none" : "block";
+  document.querySelector("#rotationSheet").classList.toggle("editing-month", editMode);
   document.querySelector("#defaultShiftHours").value = state.scheduleSettings.defaultShiftHours;
   document.querySelector("#monthEditorWeek").innerHTML = weekLetters.map(letter => `<span>${letter}</span>`).join("");
   document.querySelectorAll("[data-schedule-brush]").forEach(button => {
@@ -1753,22 +1812,47 @@ function renderMonthEditor() {
   document.querySelector("#monthEditorGrid").innerHTML = [...blanks, ...days].join("");
 }
 
+function clearHomeBeforeArrival(key) {
+  const date = parseDate(key);
+  const first = new Date(date.getFullYear(), date.getMonth(), 1, 12);
+  for (let cursor = addDays(date, -1); cursor >= first; cursor = addDays(cursor, -1)) {
+    if (getScheduleDay(cursor).type === "departure") break;
+    delete state.schedule[dateKey(cursor)];
+  }
+}
+
+function clearHomeAfterDeparture(key) {
+  const date = parseDate(key);
+  const last = new Date(date.getFullYear(), date.getMonth() + 1, 0, 12);
+  for (let cursor = addDays(date, 1); cursor <= last; cursor = addDays(cursor, 1)) {
+    if (getScheduleDay(cursor).type === "arrival") break;
+    delete state.schedule[dateKey(cursor)];
+  }
+}
+
 function applyScheduleBrush(key) {
   const brush = state.scheduleBrush;
-  const current = normalizeScheduleEntry(state.schedule[key] || {});
+  const current = getScheduleDay(parseDate(key));
   if (brush === "clear") {
     delete state.schedule[key];
   } else {
     const hoursInput = Number(document.querySelector("#defaultShiftHours").value);
-    const hours = isShiftType(brush)
-      ? Math.max(0, Number.isFinite(hoursInput) ? hoursInput : state.scheduleSettings.defaultShiftHours)
-      : 0;
+    let hours = 0;
+    if (isShiftType(brush)) {
+      hours = Math.max(0, Number.isFinite(hoursInput) ? hoursInput : state.scheduleSettings.defaultShiftHours);
+    } else if (isLeaveType(brush)) {
+      hours = isShiftType(current.type) || isLeaveType(current.type)
+        ? Number(current.hours) || 0
+        : 0;
+    }
     state.schedule[key] = {
       type: brush,
       hours,
       comment: current.comment || ""
     };
     if (isShiftType(brush) && hours > 0) state.scheduleSettings.defaultShiftHours = hours;
+    if (brush === "arrival") clearHomeBeforeArrival(key);
+    if (brush === "departure") clearHomeAfterDeparture(key);
   }
   saveState();
   renderAll();
@@ -1807,15 +1891,24 @@ function sumHours(items) {
     day: result.day + item.day,
     night: result.night + item.night,
     dayHours: result.dayHours + (item.dayHours || 0),
-    nightHours: result.nightHours + (item.nightHours || 0)
-  }), { norm: 0, plan: 0, actual: 0, day: 0, night: 0, dayHours: 0, nightHours: 0 });
+    nightHours: result.nightHours + (item.nightHours || 0),
+    leaveHours: result.leaveHours + (item.leaveHours || 0),
+    vacationDays: result.vacationDays + (item.vacationDays || 0),
+    studyDays: result.studyDays + (item.studyDays || 0)
+  }), { norm: 0, plan: 0, actual: 0, day: 0, night: 0, dayHours: 0, nightHours: 0, leaveHours: 0, vacationDays: 0, studyDays: 0 });
 }
 
 function getHoursForRange(from, to, norm = 0) {
   const today = parseDate(TODAY);
-  const result = { norm, plan: 0, actual: 0, day: 0, night: 0, dayHours: 0, nightHours: 0 };
+  const result = { norm, plan: 0, actual: 0, day: 0, night: 0, dayHours: 0, nightHours: 0, leaveHours: 0, vacationDays: 0, studyDays: 0 };
   for (let date = new Date(from); date <= to; date = addDays(date, 1)) {
     const schedule = getScheduleDay(date);
+    if (isLeaveType(schedule.type)) {
+      result.leaveHours += Number(schedule.hours) || 0;
+      if (schedule.type === "vacation") result.vacationDays += 1;
+      if (schedule.type === "study") result.studyDays += 1;
+      continue;
+    }
     if (!isShiftType(schedule.type)) continue;
     const hours = Number(schedule.hours) || state.scheduleSettings.defaultShiftHours;
     result.plan += hours;
@@ -1833,6 +1926,7 @@ function getHoursForRange(from, to, norm = 0) {
       result.nightHours += hours / 2;
     }
   }
+  result.norm = Math.max(0, result.norm - result.leaveHours);
   return result;
 }
 
@@ -1913,7 +2007,8 @@ function renderStats() {
   document.querySelector("#forecastTitle").textContent =
     delta >= 0 ? `+${formatNumber(delta)} часов к норме` : `${formatNumber(Math.abs(delta))} часов до нормы`;
   document.querySelector("#forecastText").textContent =
-    `Запланировано ${formatNumber(data.plan)} из ${formatNumber(data.norm)} часов`;
+    `Запланировано ${formatNumber(data.plan)} из ${formatNumber(data.norm)} часов` +
+    (data.leaveHours ? ` · отпуск/учёба уменьшили норму на ${formatNumber(data.leaveHours)} ч` : "");
   document.querySelector("#chartPeriodLabel").textContent = data.label;
   document.querySelector("#dayShiftCount").textContent = `${formatNumber(data.day)} смен`;
   document.querySelector("#dayShiftHours").textContent = `${formatNumber(data.dayHours || 0)} часов`;
@@ -1964,7 +2059,9 @@ function openDayInfo(key) {
   document.querySelector("#dayInfoType").textContent = meta.label;
   document.querySelector("#dayInfoHours").textContent = isShiftType(schedule.type)
     ? `${formatNumber(schedule.hours)} рабочих часов`
-    : "Без рабочих часов";
+    : isLeaveType(schedule.type)
+      ? `Факт 0 ч · норма уменьшается на ${formatNumber(schedule.hours || 0)} ч`
+      : "Без рабочих часов";
   document.querySelector("#dayInfoComment").textContent = comment ? `Комментарий: ${comment}` : "";
   openSheet(document.querySelector("#dayInfoSheet"));
 }
@@ -1974,6 +2071,7 @@ function openProfile() {
 }
 
 let todayDrag = null;
+let weekTaskPress = null;
 
 function todayTaskOrder() {
   return state.tasks
@@ -1999,6 +2097,7 @@ function addMinutes(time, minutes) {
 function beginTodayTaskDrag(event) {
   const item = event.target.closest("[data-today-task-id]");
   if (!item || event.target.closest("button")) return;
+  event.preventDefault();
   todayDrag = {
     id: item.dataset.todayTaskId,
     item,
@@ -2063,6 +2162,39 @@ function finishTodayTaskDrag() {
   todayDrag = null;
 }
 
+function beginWeekTaskPress(event) {
+  const item = event.target.closest("[data-week-task-id]");
+  if (!item || event.target.closest("button")) return;
+  event.preventDefault();
+  weekTaskPress = {
+    id: item.dataset.weekTaskId,
+    item,
+    startY: event.clientY,
+    startX: event.clientX,
+    timer: setTimeout(() => {
+      item.classList.add("removing");
+      openTaskMenu(item.dataset.weekTaskId, { returnToWeekPlanner: true });
+      showToast("Можно удалить задачу через меню");
+      weekTaskPress = null;
+    }, 420)
+  };
+}
+
+function moveWeekTaskPress(event) {
+  if (!weekTaskPress) return;
+  if (Math.abs(event.clientY - weekTaskPress.startY) > 12 || Math.abs(event.clientX - weekTaskPress.startX) > 12) {
+    clearTimeout(weekTaskPress.timer);
+    weekTaskPress = null;
+  }
+}
+
+function finishWeekTaskPress() {
+  if (!weekTaskPress) return;
+  clearTimeout(weekTaskPress.timer);
+  weekTaskPress.item.classList.remove("removing");
+  weekTaskPress = null;
+}
+
 function renderAll() {
   renderTodayHeader();
   renderRotationCard();
@@ -2098,9 +2230,18 @@ document.querySelectorAll("[data-add-type]").forEach(button => {
   button.addEventListener("click", () => openForm(button.dataset.addType));
 });
 
-document.querySelectorAll("[data-close-sheet], [data-close-form], [data-close-rotation], [data-close-task-menu], [data-close-week-planner], [data-close-duplicate], [data-close-day-info], [data-close-profile]")
+document.querySelectorAll("[data-close-sheet], [data-close-rotation], [data-close-task-menu], [data-close-week-planner], [data-close-duplicate], [data-close-day-info], [data-close-profile]")
   .forEach(button => button.addEventListener("click", closeSheets));
-backdrop.addEventListener("click", closeSheets);
+document.querySelectorAll("[data-close-form]").forEach(button => {
+  button.addEventListener("click", closeFormAndMaybeReturn);
+});
+backdrop.addEventListener("click", () => {
+  if (document.querySelector("#formSheet").classList.contains("open") && state.returnToWeekPlanner) {
+    closeFormAndMaybeReturn();
+  } else {
+    closeSheets();
+  }
+});
 
 document.querySelectorAll("[data-schedule-mode]").forEach(button => {
   button.addEventListener("click", () => setScheduleMode(button.dataset.scheduleMode));
@@ -2183,15 +2324,22 @@ document.querySelector("#openWeekPlanner").addEventListener("click", () => {
 });
 document.querySelector("#weekPlannerList").addEventListener("click", event => {
   const add = event.target.closest("[data-week-add]");
-  if (add) openForm("task", { date: add.dataset.weekAdd });
+  if (add) {
+    openForm("task", { date: add.dataset.weekAdd, returnToWeekPlanner: true });
+  }
 });
+document.querySelector("#weekPlannerList").addEventListener("pointerdown", beginWeekTaskPress);
+document.querySelector("#weekPlannerList").addEventListener("pointermove", moveWeekTaskPress);
+document.querySelector("#weekPlannerList").addEventListener("pointerup", finishWeekTaskPress);
+document.querySelector("#weekPlannerList").addEventListener("pointercancel", finishWeekTaskPress);
 document.querySelector("#autoArrangeWeek").addEventListener("click", autoArrangeWeek);
 
 document.querySelector("#editRotation").addEventListener("click", openRotationSettings);
-document.querySelector("#rotationCard").addEventListener("click", () => openMonthEditor(now.getMonth()));
+document.querySelector("#rotationCard").addEventListener("click", () => openMonthEditor(now.getMonth(), { edit: false }));
 document.querySelector("#rotationCard").addEventListener("keydown", event => {
-  if (event.key === "Enter" || event.key === " ") openMonthEditor(now.getMonth());
+  if (event.key === "Enter" || event.key === " ") openMonthEditor(now.getMonth(), { edit: false });
 });
+document.querySelector("#toggleMonthEdit").addEventListener("click", () => setMonthEditMode(!state.monthEditMode));
 document.querySelector("#schedulePrevMonth").addEventListener("click", () => {
   state.manualMonth = (state.manualMonth + 11) % 12;
   renderMonthEditor();
@@ -2213,7 +2361,12 @@ document.querySelector("#defaultShiftHours").addEventListener("input", event => 
 });
 document.querySelector("#monthEditorGrid").addEventListener("click", event => {
   const day = event.target.closest("[data-schedule-date]");
-  if (day) applyScheduleBrush(day.dataset.scheduleDate);
+  if (!day) return;
+  if (state.monthEditMode) {
+    applyScheduleBrush(day.dataset.scheduleDate);
+  } else {
+    openDayInfo(day.dataset.scheduleDate);
+  }
 });
 document.querySelector("#fillMonthFromCycle").addEventListener("click", fillMonthFromCycle);
 
@@ -2227,7 +2380,7 @@ document.querySelector("#monthsGrid").addEventListener("click", event => {
     }
   }
   const month = event.target.closest("[data-month]");
-  if (month) openMonthEditor(Number(month.dataset.month));
+  if (month) openMonthEditor(Number(month.dataset.month), { edit: false });
 });
 
 document.querySelectorAll("[data-stats-period]").forEach(button => {
