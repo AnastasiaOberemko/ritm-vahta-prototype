@@ -924,6 +924,16 @@ const monthlyHours = [
   { norm: 176, plan: 168, actual: 0, day: 9, night: 5 }
 ];
 
+const productionCalendar = {
+  2026: {
+    holidays: new Set([
+      "2026-01-01", "2026-01-02", "2026-01-05", "2026-01-06", "2026-01-07", "2026-01-08", "2026-01-09",
+      "2026-02-23", "2026-03-09", "2026-05-01", "2026-05-11", "2026-06-12", "2026-11-04", "2026-12-31"
+    ]),
+    shortDays: new Set(["2026-04-30", "2026-05-08", "2026-06-11", "2026-11-03"])
+  }
+};
+
 const allSheets = [
   "addSheet", "formSheet", "rotationSheet", "taskMenuSheet",
   "weekPlannerSheet", "duplicateTaskSheet", "dayInfoSheet", "profileSheet"
@@ -1093,6 +1103,16 @@ function isShiftType(type) {
 
 function isLeaveType(type) {
   return ["vacation", "study"].includes(type);
+}
+
+function getProductionDayHours(date) {
+  const key = dateKey(date);
+  const calendar = productionCalendar[date.getFullYear()];
+  const weekday = date.getDay();
+  if (weekday === 0 || weekday === 6) return 0;
+  if (calendar?.holidays.has(key)) return 0;
+  if (calendar?.shortDays.has(key)) return 7;
+  return 8;
 }
 
 function isOnHitchType(type) {
@@ -1841,9 +1861,7 @@ function applyScheduleBrush(key) {
     if (isShiftType(brush)) {
       hours = Math.max(0, Number.isFinite(hoursInput) ? hoursInput : state.scheduleSettings.defaultShiftHours);
     } else if (isLeaveType(brush)) {
-      hours = isShiftType(current.type) || isLeaveType(current.type)
-        ? Number(current.hours) || 0
-        : 0;
+      hours = getProductionDayHours(parseDate(key));
     }
     state.schedule[key] = {
       type: brush,
@@ -1904,7 +1922,7 @@ function getHoursForRange(from, to, norm = 0) {
   for (let date = new Date(from); date <= to; date = addDays(date, 1)) {
     const schedule = getScheduleDay(date);
     if (isLeaveType(schedule.type)) {
-      result.leaveHours += Number(schedule.hours) || 0;
+      result.leaveHours += getProductionDayHours(date);
       if (schedule.type === "vacation") result.vacationDays += 1;
       if (schedule.type === "study") result.studyDays += 1;
       continue;
@@ -2060,7 +2078,7 @@ function openDayInfo(key) {
   document.querySelector("#dayInfoHours").textContent = isShiftType(schedule.type)
     ? `${formatNumber(schedule.hours)} рабочих часов`
     : isLeaveType(schedule.type)
-      ? `Факт 0 ч · норма уменьшается на ${formatNumber(schedule.hours || 0)} ч`
+      ? `Факт 0 ч · норма уменьшается на ${formatNumber(getProductionDayHours(date))} ч`
       : "Без рабочих часов";
   document.querySelector("#dayInfoComment").textContent = comment ? `Комментарий: ${comment}` : "";
   openSheet(document.querySelector("#dayInfoSheet"));
