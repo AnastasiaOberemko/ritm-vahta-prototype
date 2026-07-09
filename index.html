@@ -27,8 +27,24 @@
   --shadow: 0 14px 40px rgba(28, 91, 119, .09);
 }
 
+body[data-theme="dark"] {
+  --bg: #101923;
+  --surface: #172433;
+  --surface-strong: #1c2b3b;
+  --ink: #edf7fb;
+  --muted: #9eb3c2;
+  --line: #2c4052;
+  --green: #49bde2;
+  --green-2: #6ad4ef;
+  --green-light: #183c4d;
+  --orange-light: #49381d;
+  --night-light: #222c55;
+  --cyan-light: #17394a;
+  --shadow: 0 18px 45px rgba(0,0,0,.24);
+}
+
 * { box-sizing: border-box; }
-html, body { margin: 0; min-height: 100%; background: #d9e8ee; color: var(--ink); font-family: "Manrope", sans-serif; }
+html, body { margin: 0; min-height: 100%; background: var(--bg); color: var(--ink); font-family: "Manrope", sans-serif; }
 body.sheet-open { overflow: hidden; }
 button, input, select { font: inherit; }
 button { color: inherit; }
@@ -53,6 +69,11 @@ h2 { font-size: 21px; letter-spacing: -.03em; }
 .date-row, .year-title-row, .tasks-title-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
 .date-row .eyebrow, .year-title-row .eyebrow, .tasks-title-row .eyebrow { margin-bottom: 3px; }
 .weather-chip { border: 0; background: rgba(255,255,255,.58); border-radius: 14px; padding: 10px 13px; font-weight: 700; box-shadow: inset 0 0 0 1px rgba(255,255,255,.8); }
+body[data-theme="dark"] .weather-chip,
+body[data-theme="dark"] .month-card,
+body[data-theme="dark"] .task-row,
+body[data-theme="dark"] .planner-toolbar,
+body[data-theme="dark"] .empty-state { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.08); }
 .rotation-card { border-radius: 24px; padding: 21px; background: linear-gradient(135deg, #258eb8 0%, #176e9c 100%); color: white; box-shadow: 0 16px 30px rgba(28,118,158,.24); overflow: hidden; position: relative; cursor: pointer; }
 .rotation-card:after { content: ""; width: 180px; height: 180px; border-radius: 50%; position: absolute; right: -75px; top: -80px; background: rgba(255,255,255,.06); }
 .rotation-card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; position: relative; z-index: 1; }
@@ -108,7 +129,7 @@ h2 { font-size: 21px; letter-spacing: -.03em; }
 .legend { display: flex; flex-wrap: wrap; gap: 13px; font-size: 10px; color: var(--muted); margin: -5px 0 17px; }
 .legend span { display: flex; align-items: center; gap: 5px; }
 .legend i { width: 9px; height: 9px; border-radius: 3px; display: inline-grid; place-items: center; font-style: normal; font-size: 8px; }
-.legend .work { background: var(--orange); color: #6c4a0b; font-size: 6px; }.legend .home { background: #dce8ed; }.legend .travel { background: #ed7864; }.legend .night-legend { background: var(--night); color: white; width: 11px; height: 11px; }.legend .arrival-legend { background: #75c7dd; }.legend .off-legend { background: #d7e5ec; border: 1px dashed #94aab5; }.legend .vacation-legend { background: #b7e3c1; }.legend .study-legend { background: #d9c7ff; }
+.legend .work { background: var(--orange); color: #6c4a0b; font-size: 6px; }.legend .home { background: #dce8ed; }.legend .travel { background: #ed7864; }.legend .night-legend { background: var(--night); color: white; width: 11px; height: 11px; }.legend .arrival-legend { background: #75c7dd; }.legend .off-legend { background: #d7e5ec; border: 1px dashed #94aab5; }.legend .vacation-legend { background: #b7e3c1; }.legend .study-legend { background: #d9c7ff; }.legend .sick-legend { background: #ffc8d2; }
 .next-change-card, .forecast-card { background: var(--surface); border: 1px solid rgba(255,255,255,.8); box-shadow: var(--shadow); padding: 15px; border-radius: 18px; display: flex; align-items: center; gap: 13px; }
 .plane-icon, .forecast-icon { width: 41px; height: 41px; border-radius: 13px; display: grid; place-items: center; background: var(--orange-light); color: #b96a20; font-size: 20px; }
 .next-change-card div:last-child, .forecast-card div:last-child { display: flex; flex-direction: column; }
@@ -122,7 +143,7 @@ h2 { font-size: 21px; letter-spacing: -.03em; }
 .mini-week, .mini-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 1px; }
 .mini-week span { font-size: 5px; text-align: center; color: #9aa39e; }
 .mini-days i { display: grid; place-items: center; aspect-ratio: 1; border-radius: 2px; font-size: 5.5px; font-style: normal; color: #66726d; position: relative; overflow: hidden; }
-.mini-days i.empty { visibility: hidden; }.mini-days i.work-day { background: var(--orange); color: #5e4311; font-weight: 800; }.mini-days i.travel-day { background: #ed7864; color: white; }.mini-days i.arrival-day { background: #75c7dd; color: #0d526c; font-weight: 800; }.mini-days i.departure-day { background: #ed7864; color: white; font-weight: 800; }.mini-days i.off-day { background: #e8f1f5; color: #607987; border: 1px dashed #b8cbd4; }.mini-days i.vacation-day { background: #b7e3c1; color: #23643a; font-weight: 800; }.mini-days i.study-day { background: #d9c7ff; color: #4b348d; font-weight: 800; }.mini-days i.mixed-day { background: linear-gradient(135deg, var(--orange) 0 50%, var(--night) 50% 100%); color: white; font-weight: 800; }.mini-days i.night-day { background: var(--night); color: white; box-shadow: inset 0 0 0 1px #5968a0; }.mini-days i.night-day:after { content: "☾"; color: #dce2ff; position: absolute; transform: translate(3px,-3px); font-size: 4px; }.mini-days i.has-comment:before { content: ""; position: absolute; right: 0; bottom: 0; width: 0; height: 0; border-left: 5px solid transparent; border-bottom: 5px solid #d54f7b; z-index: 2; }
+.mini-days i.empty { visibility: hidden; }.mini-days i.work-day { background: var(--orange); color: #5e4311; font-weight: 800; }.mini-days i.travel-day { background: #ed7864; color: white; }.mini-days i.arrival-day { background: #75c7dd; color: #0d526c; font-weight: 800; }.mini-days i.departure-day { background: #ed7864; color: white; font-weight: 800; }.mini-days i.off-day { background: #e8f1f5; color: #607987; border: 1px dashed #b8cbd4; }.mini-days i.vacation-day { background: #b7e3c1; color: #23643a; font-weight: 800; }.mini-days i.study-day { background: #d9c7ff; color: #4b348d; font-weight: 800; }.mini-days i.sick-day { background: #ffc8d2; color: #8a2939; font-weight: 800; }.mini-days i.mixed-day { background: linear-gradient(135deg, var(--orange) 0 50%, var(--night) 50% 100%); color: white; font-weight: 800; }.mini-days i.night-day { background: var(--night); color: white; box-shadow: inset 0 0 0 1px #5968a0; }.mini-days i.night-day:after { content: "☾"; color: #dce2ff; position: absolute; transform: translate(3px,-3px); font-size: 4px; }.mini-days i.has-comment:before { content: ""; position: absolute; right: 0; bottom: 0; width: 0; height: 0; border-left: 5px solid transparent; border-bottom: 5px solid #d54f7b; z-index: 2; }
 .year-summary { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 14px; background: var(--surface); border-radius: 18px; padding: 16px 8px; }
 .year-summary div { text-align: center; border-right: 1px solid var(--line); }.year-summary div:last-child { border: 0; }
 .year-summary .day-summary strong { color: #be7d0c; }
@@ -172,7 +193,8 @@ h2 { font-size: 21px; letter-spacing: -.03em; }
 .shift-breakdown article { background: var(--surface); border-radius: 17px; padding: 13px; display: flex; align-items: center; gap: 10px; }
 .breakdown-icon { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 11px; }.day-icon { background: var(--orange); color: #68470e; }.moon-icon { background: var(--night); color: white; }
 .shift-breakdown small { font-size: 7px; color: var(--muted); font-weight: 800; letter-spacing: .08em; }.shift-breakdown strong { display: block; font-size: 12px; }.shift-breakdown p { font-size: 8px; color: var(--muted); margin-top: 2px; }
-.bottom-nav { position: fixed; z-index: 30; bottom: 0; width: min(100%, 760px); height: calc(73px + env(safe-area-inset-bottom)); padding: 8px 14px max(8px, env(safe-area-inset-bottom)); background: rgba(249,252,254,.94); backdrop-filter: blur(18px); border-top: 1px solid rgba(202,220,228,.9); display: grid; grid-template-columns: 1fr 1fr 70px 1fr 1fr; align-items: center; }
+.bottom-nav { position: fixed; z-index: 30; bottom: 0; width: min(100%, 760px); height: calc(73px + env(safe-area-inset-bottom)); padding: 8px 10px max(8px, env(safe-area-inset-bottom)); background: rgba(249,252,254,.94); backdrop-filter: blur(18px); border-top: 1px solid rgba(202,220,228,.9); display: grid; grid-template-columns: 1fr 1fr 62px 1fr 1fr 1fr; align-items: center; }
+body[data-theme="dark"] .bottom-nav { background: rgba(18,29,40,.94); border-top-color: rgba(255,255,255,.08); }
 .bottom-nav button { border: 0; background: transparent; display: flex; flex-direction: column; align-items: center; gap: 4px; color: #8b9590; font-size: 8px; font-weight: 700; }
 .bottom-nav button.active { color: var(--green); }
 .nav-icon { font-size: 20px; line-height: 1; font-weight: 500; }
@@ -239,6 +261,7 @@ h2 { font-size: 21px; letter-spacing: -.03em; }
 .schedule-day.departure { background: #ffe0d9; border-color: #ef9b8c; }
 .schedule-day.vacation { background: #def3e3; border-color: #9fd6ad; color: #225d37; }
 .schedule-day.study { background: #eee6ff; border-color: #c9b4ff; color: #4b348d; }
+.schedule-day.sick { background: #ffe1e7; border-color: #ffacbd; color: #8a2939; }
 .schedule-day.has-comment:after { content: ""; position: absolute; right: 0; bottom: 0; width: 0; height: 0; border-left: 12px solid transparent; border-bottom: 12px solid #d54f7b; }
 .schedule-day.today { outline: 2px solid var(--green); outline-offset: 2px; }
 .ghost-button { width: 100%; margin: 14px 0 10px; border: 1px dashed #9ec7d7; background: #eef8fb; color: var(--green); border-radius: 14px; padding: 12px; font-size: 11px; font-weight: 800; }
@@ -262,6 +285,36 @@ h2 { font-size: 21px; letter-spacing: -.03em; }
 .profile-avatar { width: 52px; height: 52px; border-radius: 18px; display: grid; place-items: center; background: var(--green); color: white; font-weight: 800; box-shadow: 0 8px 18px rgba(35,142,183,.2); }
 .profile-card strong { display: block; font-size: 14px; }
 .profile-card p { margin-top: 5px; color: var(--muted); font-size: 11px; line-height: 1.45; }
+
+.profile-hero { display: flex; gap: 16px; align-items: center; padding: 17px; border-radius: 24px; background: linear-gradient(135deg, #258eb8 0%, #176e9c 100%); color: white; box-shadow: 0 16px 30px rgba(28,118,158,.18); margin-bottom: 14px; }
+.profile-hero .eyebrow, .profile-hero p { color: rgba(255,255,255,.74); }
+.profile-avatar.big { width: 68px; height: 68px; border-radius: 23px; background: rgba(255,255,255,.16); box-shadow: inset 0 0 0 1px rgba(255,255,255,.18); font-size: 20px; }
+.profile-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+.profile-panel, .settings-card { background: var(--surface); border: 1px solid rgba(255,255,255,.78); border-radius: 20px; padding: 15px; box-shadow: var(--shadow); }
+body[data-theme="dark"] .profile-panel, body[data-theme="dark"] .settings-card { border-color: rgba(255,255,255,.08); }
+.profile-panel { display: flex; gap: 11px; align-items: flex-start; }
+.panel-icon { width: 37px; height: 37px; flex: 0 0 auto; display: grid; place-items: center; border-radius: 13px; background: var(--green-light); color: var(--green); }
+.profile-panel small, .settings-card small { color: var(--muted); font-size: 8px; font-weight: 800; letter-spacing: .1em; }
+.profile-panel strong { display: block; font-size: 12px; margin-top: 4px; }
+.profile-panel p { color: var(--muted); font-size: 10px; line-height: 1.45; margin-top: 4px; }
+.settings-card { margin-top: 12px; }
+.settings-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.settings-heading span { background: var(--green-light); color: var(--green); border-radius: 99px; padding: 6px 9px; font-size: 9px; font-weight: 800; white-space: nowrap; }
+.settings-row { display: grid; grid-template-columns: 1fr 135px; gap: 12px; align-items: center; padding: 12px 0; border-top: 1px solid var(--line); }
+.settings-row strong, .settings-toggle strong { font-size: 12px; }
+.settings-row p, .settings-toggle p { color: var(--muted); font-size: 9px; line-height: 1.45; margin-top: 3px; }
+.settings-row select { border: 1px solid var(--line); background: var(--surface-strong); color: var(--ink); border-radius: 12px; padding: 10px; font-size: 11px; font-weight: 800; }
+.settings-toggle { display: grid; grid-template-columns: 42px 1fr; gap: 11px; align-items: center; padding: 12px 0; border-top: 1px solid var(--line); cursor: pointer; }
+.settings-toggle input { display: none; }
+.settings-toggle > span { width: 42px; height: 24px; border-radius: 99px; background: #cadce4; position: relative; transition: .2s; }
+.settings-toggle > span:after { content: ""; position: absolute; width: 18px; height: 18px; border-radius: 50%; background: white; left: 3px; top: 3px; transition: .2s; box-shadow: 0 2px 6px rgba(0,0,0,.12); }
+.settings-toggle input:checked + span { background: var(--green); }
+.settings-toggle input:checked + span:after { transform: translateX(18px); }
+.profile-links { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
+.profile-links button { border: 0; border-bottom: 1px solid var(--line); background: transparent; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 13px 0; text-align: left; }
+.profile-links button:last-child { border-bottom: 0; }
+.profile-links strong { font-size: 12px; }
+.profile-links span { color: var(--muted); font-size: 9px; text-align: right; }
 
 .planner-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 13px; padding: 11px 13px; background: rgba(255,255,255,.48); border: 1px solid rgba(255,255,255,.86); border-radius: 15px; }
 .planner-toolbar div { display: flex; flex-direction: column; }
@@ -344,6 +397,23 @@ h2 { font-size: 21px; letter-spacing: -.03em; }
 .week-mini-task i.medium { background: var(--orange); }
 .week-mini-task i.low { background: #9cb3bd; }
 .week-empty { padding: 10px 0; color: var(--muted); font-size: 9px; text-align: center; }
+
+.inline-day-popover { position: sticky; bottom: 10px; z-index: 2; margin: 12px 0 10px; padding: 14px 42px 14px 14px; border: 1px solid #b9ddeb; border-radius: 18px; background: color-mix(in srgb, var(--surface-strong) 94%, var(--green-light)); box-shadow: 0 14px 35px rgba(20,67,88,.18); }
+.inline-day-popover button { position: absolute; top: 10px; right: 10px; border: 0; width: 26px; height: 26px; border-radius: 50%; background: #e9f2f6; color: var(--muted); font-size: 17px; line-height: 1; }
+.inline-day-popover span { display: inline-flex; border-radius: 99px; padding: 4px 8px; background: var(--green-light); color: var(--green); font-size: 8px; font-weight: 800; }
+.inline-day-popover strong { display: block; margin-top: 7px; font-size: 14px; }
+.inline-day-popover p { margin-top: 4px; color: var(--ink); font-size: 12px; font-weight: 800; }
+.inline-day-popover small { display: block; margin-top: 3px; color: var(--muted); font-size: 10px; }
+
+.schedule-import-card { margin: 12px 0 14px; padding: 13px; border: 1px dashed #9ec7d7; border-radius: 17px; background: #eef8fb; }
+body[data-theme="dark"] .schedule-import-card { background: rgba(73,189,226,.08); }
+.schedule-import-card strong { display: block; font-size: 12px; }
+.schedule-import-card p { margin-top: 4px; color: var(--muted); font-size: 9px; line-height: 1.45; }
+.file-picker { margin-top: 10px; display: inline-flex; border-radius: 12px; padding: 10px 12px; background: var(--green); color: white; font-size: 10px; font-weight: 800; cursor: pointer; }
+.file-picker input { display: none; }
+#schedulePhotoPreview { width: 100%; max-height: 190px; object-fit: contain; margin-top: 10px; border-radius: 14px; background: rgba(255,255,255,.5); border: 1px solid var(--line); }
+.import-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-items: center; }
+.import-actions .ghost-button { margin: 10px 0; }
 
 @media (min-width: 620px) {
   .screen { padding-left: 36px; padding-right: 36px; }
@@ -448,6 +518,7 @@ h2 { font-size: 21px; letter-spacing: -.03em; }
           <span><i class="off-legend"></i> Выходной</span>
           <span><i class="vacation-legend"></i> Отпуск</span>
           <span><i class="study-legend"></i> Учебный</span>
+          <span><i class="sick-legend"></i> Больничный</span>
           <span><i class="travel"></i> Отлёт</span>
         </div>
 
@@ -537,6 +608,91 @@ h2 { font-size: 21px; letter-spacing: -.03em; }
           <article><div class="breakdown-icon moon-icon">☾</div><div><small>НОЧНЫЕ</small><strong id="nightShiftCount">52 смены</strong><p id="nightShiftHours">520 часов</p></div></article>
         </div>
       </section>
+
+      <section class="screen" data-screen="profile">
+        <div class="profile-hero">
+          <div class="profile-avatar big">АК</div>
+          <div>
+            <p class="eyebrow">ПРОФИЛЬ</p>
+            <h1>Мой ритм</h1>
+            <p>Личные настройки, помощник, уведомления и данные графика в одном месте.</p>
+          </div>
+        </div>
+
+        <div class="profile-grid">
+          <article class="profile-panel">
+            <div class="panel-icon">👤</div>
+            <div>
+              <small>ИНФОРМАЦИЯ</small>
+              <strong>Вахтовый планировщик</strong>
+              <p>Сейчас профиль хранится только на устройстве: график, задачи, темы и уведомления сохраняются в браузере.</p>
+            </div>
+          </article>
+
+          <article class="profile-panel">
+            <div class="panel-icon">✦</div>
+            <div>
+              <small>ПОМОЩНИК</small>
+              <strong>Спокойные подсказки</strong>
+              <p>Подсказывает, когда лучше закрыть важные задачи, но без навязчивого давления.</p>
+            </div>
+          </article>
+        </div>
+
+        <article class="settings-card">
+          <div class="settings-heading">
+            <div><p class="eyebrow">НАСТРОЙКИ</p><h2>Внешний вид</h2></div>
+            <span id="themeStatus">Светлая тема</span>
+          </div>
+          <div class="settings-row">
+            <div><strong>Световой режим</strong><p>Выберите светлую или тёмную тональность приложения.</p></div>
+            <select id="themeSelect">
+              <option value="light">Светлая</option>
+              <option value="dark">Тёмная</option>
+            </select>
+          </div>
+        </article>
+
+        <article class="settings-card">
+          <div class="settings-heading">
+            <div><p class="eyebrow">УВЕДОМЛЕНИЯ</p><h2>Частота и тишина</h2></div>
+            <span id="notificationStatus">Умеренно</span>
+          </div>
+          <label class="settings-toggle">
+            <input type="checkbox" id="notificationsEnabled">
+            <span></span>
+            <div><strong>Включить уведомления</strong><p>Пока это демо-настройка внутри прототипа; системные push-уведомления подключим на этапе приложения.</p></div>
+          </label>
+          <div class="settings-row">
+            <div><strong>Частота напоминаний</strong><p>Золотая середина — несколько мягких подсказок в день.</p></div>
+            <select id="notificationFrequency">
+              <option value="low">Редко</option>
+              <option value="normal">Умеренно</option>
+              <option value="focus">Активно в рабочие окна</option>
+            </select>
+          </div>
+          <div class="two-fields">
+            <label class="input-label">Тихий режим с<input type="time" id="quietFrom" value="22:00"></label>
+            <label class="input-label">Тихий режим до<input type="time" id="quietTo" value="08:00"></label>
+          </div>
+          <label class="settings-toggle">
+            <input type="checkbox" id="nightShiftQuiet">
+            <span></span>
+            <div><strong>Не тревожить после ночной смены</strong><p>Помощник будет откладывать советы на восстановление.</p></div>
+          </label>
+        </article>
+
+        <article class="settings-card">
+          <div class="settings-heading">
+            <div><p class="eyebrow">ПОЛЕЗНЫЕ РАЗДЕЛЫ</p><h2>Что ещё будет удобно</h2></div>
+          </div>
+          <div class="profile-links">
+            <button type="button" data-profile-action="backup"><strong>Резервная копия</strong><span>Экспорт графика и задач</span></button>
+            <button type="button" data-profile-action="norms"><strong>Нормы часов</strong><span>Проверка плана, факта и переработок</span></button>
+            <button type="button" data-profile-action="privacy"><strong>Приватность</strong><span>Данные остаются на устройстве</span></button>
+          </div>
+        </article>
+      </section>
     </main>
 
     <nav class="bottom-nav" aria-label="Основная навигация">
@@ -545,6 +701,7 @@ h2 { font-size: 21px; letter-spacing: -.03em; }
       <button class="add-main" id="addMain" aria-label="Добавить"><span>+</span></button>
       <button data-nav="tasks"><span class="nav-icon">✓</span><span>Задачи</span></button>
       <button data-nav="stats"><span class="nav-icon">▥</span><span>Часы</span></button>
+      <button data-nav="profile"><span class="nav-icon">◉</span><span>Профиль</span></button>
     </nav>
   </div>
 
@@ -690,17 +847,40 @@ h2 { font-size: 21px; letter-spacing: -.03em; }
           <button type="button" data-schedule-brush="departure">Отлёт</button>
           <button type="button" data-schedule-brush="vacation">Отпуск</button>
           <button type="button" data-schedule-brush="study">Учебный</button>
+          <button type="button" data-schedule-brush="sick">Больничный</button>
           <button type="button" data-schedule-brush="clear">Очистить</button>
         </div>
 
         <label class="input-label">Часов в смене
           <input type="number" inputmode="decimal" min="0" max="24" step="0.5" id="defaultShiftHours" value="12" placeholder="Например, 11 или 7">
         </label>
-        <p class="editor-help">Чтобы изменить часы в уже отмеченной смене: выберите тип смены, впишите новые часы и коснитесь нужной даты. Отпуск/учебный отпуск уменьшит норму только если заменяет рабочую смену.</p>
+        <p class="editor-help">Чтобы изменить часы в уже отмеченной смене: выберите тип смены, впишите новые часы и коснитесь нужной даты. Больничный на смене уменьшит норму на часы этой смены, а на межвахте — на 0 часов.</p>
+
+        <article class="schedule-import-card">
+          <div>
+            <strong>Загрузить фото графика</strong>
+            <p>Лучше загрузить обрезанный скрин/фото одного месяца. Приложение сделает черновой разбор по цветам, а если ошибётся — нажмите “Отменить импорт”.</p>
+          </div>
+          <label class="file-picker">Выбрать фото<input type="file" id="schedulePhotoInput" accept="image/*"></label>
+          <img id="schedulePhotoPreview" alt="Предпросмотр графика" hidden>
+          <div class="import-actions">
+            <button class="ghost-button" type="button" id="analyzeSchedulePhoto">Автозаполнить по фото</button>
+            <button class="outline-button" type="button" id="undoScheduleImport" hidden>Отменить импорт</button>
+          </div>
+          <p class="editor-help" id="scheduleImportStatus">Фото ещё не выбрано.</p>
+        </article>
       </div>
 
       <div class="month-editor-week" id="monthEditorWeek"></div>
       <div class="month-editor-grid" id="monthEditorGrid"></div>
+      <div class="inline-day-popover" id="inlineDayInfo" hidden>
+        <button type="button" data-close-inline-day aria-label="Закрыть">×</button>
+        <span id="inlineDayBadge">День</span>
+        <strong id="inlineDayTitle">Дата</strong>
+        <p id="inlineDayType">Тип дня</p>
+        <small id="inlineDayHours">0 часов</small>
+        <div id="inlineDayComment" class="day-comment"></div>
+      </div>
       <button class="ghost-button" type="button" id="fillMonthFromCycle">Заполнить месяц стартовым шаблоном 30/30</button>
       <button class="save-button" type="button" data-close-rotation>Готово</button>
     </div>
@@ -867,6 +1047,15 @@ const defaultScheduleSettings = {
   defaultShiftHours: 12
 };
 
+const defaultPreferences = {
+  theme: "light",
+  notificationsEnabled: true,
+  notificationFrequency: "normal",
+  quietFrom: "22:00",
+  quietTo: "08:00",
+  nightShiftQuiet: true
+};
+
 const state = {
   screen: localStorage.getItem("ritm-screen") || "today",
   taskTab: localStorage.getItem("ritm-task-tab") || "day",
@@ -877,6 +1066,7 @@ const state = {
   rotation: loadJson("ritm-rotation-v2", defaultRotation),
   schedule: loadJson("ritm-schedule-v1", buildInitialSchedule()),
   scheduleSettings: loadJson("ritm-schedule-settings-v1", defaultScheduleSettings),
+  preferences: loadJson("ritm-preferences-v1", defaultPreferences),
   scheduleMode: "manual",
   activeTaskId: null,
   presetTaskDate: null,
@@ -884,14 +1074,17 @@ const state = {
   monthEditMode: false,
   scheduleBrush: "day",
   suppressTimelineClick: false,
-  returnToWeekPlanner: false
+  returnToWeekPlanner: false,
+  scheduleImportBackup: null,
+  schedulePhotoDataUrl: ""
 };
 
 const pageMeta = {
   today: ["Мой ритм", "Сегодня"],
   year: ["Рабочий цикл", "Год"],
   tasks: ["Планы и дела", "Задачи"],
-  stats: ["Учёт рабочего времени", "Часы"]
+  stats: ["Учёт рабочего времени", "Часы"],
+  profile: ["Личные настройки", "Профиль"]
 };
 
 const monthNames = [
@@ -957,6 +1150,7 @@ function saveState() {
   localStorage.setItem("ritm-rotation-v2", JSON.stringify(state.rotation));
   localStorage.setItem("ritm-schedule-v1", JSON.stringify(state.schedule));
   localStorage.setItem("ritm-schedule-settings-v1", JSON.stringify(state.scheduleSettings));
+  localStorage.setItem("ritm-preferences-v1", JSON.stringify(state.preferences));
   localStorage.setItem("ritm-task-tab", state.taskTab);
   localStorage.setItem("ritm-stats-period", state.statsPeriod);
 }
@@ -1093,7 +1287,7 @@ function getScheduleDay(date) {
 
 function displayType(type) {
   if (type === "arrival" || type === "departure") return "travel";
-  if (["day", "night", "mixed", "off", "vacation", "study"].includes(type)) return type;
+  if (["day", "night", "mixed", "off", "vacation", "study", "sick"].includes(type)) return type;
   return "home";
 }
 
@@ -1102,7 +1296,7 @@ function isShiftType(type) {
 }
 
 function isLeaveType(type) {
-  return ["vacation", "study"].includes(type);
+  return ["vacation", "study", "sick"].includes(type);
 }
 
 function getProductionDayHours(date) {
@@ -1113,6 +1307,21 @@ function getProductionDayHours(date) {
   if (calendar?.holidays.has(key)) return 0;
   if (calendar?.shortDays.has(key)) return 7;
   return 8;
+}
+
+function getLeaveNormHours(schedule, date) {
+  if (schedule.type === "sick") return Number(schedule.hours) || 0;
+  return getProductionDayHours(date);
+}
+
+function getLeaveHoursText(schedule, date) {
+  const hours = getLeaveNormHours(schedule, date);
+  if (schedule.type === "sick") {
+    return hours > 0
+      ? `Факт 0 ч · норма уменьшается на ${formatNumber(hours)} ч по смене`
+      : "Факт 0 ч · межвахта/выходной, норма не уменьшается";
+  }
+  return `Факт 0 ч · норма уменьшается на ${formatNumber(hours)} ч`;
 }
 
 function isOnHitchType(type) {
@@ -1129,6 +1338,7 @@ function scheduleMeta(type) {
     departure: { label: "Отлёт домой", short: "Отлёт", icon: "↙", className: "departure" },
     vacation: { label: "Отпуск", short: "Отпуск", icon: "О", className: "vacation" },
     study: { label: "Учебный отпуск", short: "Учеб.", icon: "У", className: "study" },
+    sick: { label: "Больничный", short: "Больн.", icon: "Б", className: "sick" },
     home: { label: "Дома", short: "Дом", icon: "⌂", className: "home" },
     travel: { label: "Дорога", short: "Дорога", icon: "↔", className: "travel" }
   }[type] || { label: "Дома", short: "Дом", icon: "⌂", className: "home" };
@@ -1253,6 +1463,7 @@ function renderMonths() {
         off: "off-day",
         vacation: "vacation-day",
         study: "study-day",
+        sick: "sick-day",
         home: "home-day"
       }[type] || "home-day";
       return `<i class="${classes} ${hasComment ? "has-comment" : ""}" data-calendar-date="${key}">${day}</i>`;
@@ -1453,6 +1664,37 @@ function renderWeekPlanner() {
   }).join("");
 }
 
+function frequencyLabel(value) {
+  return {
+    low: "Редко",
+    normal: "Умеренно",
+    focus: "Активно"
+  }[value] || "Умеренно";
+}
+
+function applyPreferences() {
+  document.body.dataset.theme = state.preferences.theme === "dark" ? "dark" : "light";
+  document.querySelector('meta[name="theme-color"]')?.setAttribute(
+    "content",
+    state.preferences.theme === "dark" ? "#101923" : "#edf6fa"
+  );
+}
+
+function renderProfile() {
+  applyPreferences();
+  document.querySelector("#themeSelect").value = state.preferences.theme;
+  document.querySelector("#notificationsEnabled").checked = Boolean(state.preferences.notificationsEnabled);
+  document.querySelector("#notificationFrequency").value = state.preferences.notificationFrequency;
+  document.querySelector("#quietFrom").value = state.preferences.quietFrom;
+  document.querySelector("#quietTo").value = state.preferences.quietTo;
+  document.querySelector("#nightShiftQuiet").checked = Boolean(state.preferences.nightShiftQuiet);
+  document.querySelector("#themeStatus").textContent =
+    state.preferences.theme === "dark" ? "Тёмная тема" : "Светлая тема";
+  document.querySelector("#notificationStatus").textContent = state.preferences.notificationsEnabled
+    ? frequencyLabel(state.preferences.notificationFrequency)
+    : "Выключены";
+}
+
 function navigate(screen) {
   state.screen = screen;
   localStorage.setItem("ritm-screen", screen);
@@ -1462,11 +1704,13 @@ function navigate(screen) {
   document.querySelectorAll("[data-nav]").forEach(element => {
     element.classList.toggle("active", element.dataset.nav === screen);
   });
-  document.querySelector("#contextLabel").textContent = pageMeta[screen][0];
-  document.querySelector("#pageTitle").textContent = pageMeta[screen][1];
+  const meta = pageMeta[screen] || pageMeta.today;
+  document.querySelector("#contextLabel").textContent = meta[0];
+  document.querySelector("#pageTitle").textContent = meta[1];
   renderRotationCard();
   if (screen === "tasks") renderTaskView();
   if (screen === "stats") renderStats();
+  if (screen === "profile") renderProfile();
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
@@ -1493,6 +1737,15 @@ function closeSheets() {
 }
 
 function closeFormAndMaybeReturn() {
+  const shouldReturn = state.returnToWeekPlanner;
+  closeSheets();
+  state.returnToWeekPlanner = false;
+  if (shouldReturn) {
+    reopenWeekPlanner();
+  }
+}
+
+function closeTaskMenuAndMaybeReturn() {
   const shouldReturn = state.returnToWeekPlanner;
   closeSheets();
   state.returnToWeekPlanner = false;
@@ -1801,6 +2054,7 @@ function renderMonthEditor() {
   const month = state.manualMonth;
   const title = `${monthNames[month]} ${CURRENT_YEAR}`;
   const editMode = state.monthEditMode;
+  hideInlineDayInfo();
   document.querySelector("#scheduleEditorTitle").textContent = title;
   document.querySelector("#toggleMonthEdit").textContent = editMode ? "Просмотр" : "Редактировать";
   document.querySelector("#monthEditControls").style.display = editMode ? "block" : "none";
@@ -1861,7 +2115,9 @@ function applyScheduleBrush(key) {
     if (isShiftType(brush)) {
       hours = Math.max(0, Number.isFinite(hoursInput) ? hoursInput : state.scheduleSettings.defaultShiftHours);
     } else if (isLeaveType(brush)) {
-      hours = getProductionDayHours(parseDate(key));
+      hours = brush === "sick"
+        ? (isShiftType(current.type) ? Number(current.hours) || state.scheduleSettings.defaultShiftHours : Number(current.hours) || 0)
+        : getProductionDayHours(parseDate(key));
     }
     state.schedule[key] = {
       type: brush,
@@ -1912,19 +2168,21 @@ function sumHours(items) {
     nightHours: result.nightHours + (item.nightHours || 0),
     leaveHours: result.leaveHours + (item.leaveHours || 0),
     vacationDays: result.vacationDays + (item.vacationDays || 0),
-    studyDays: result.studyDays + (item.studyDays || 0)
-  }), { norm: 0, plan: 0, actual: 0, day: 0, night: 0, dayHours: 0, nightHours: 0, leaveHours: 0, vacationDays: 0, studyDays: 0 });
+    studyDays: result.studyDays + (item.studyDays || 0),
+    sickDays: result.sickDays + (item.sickDays || 0)
+  }), { norm: 0, plan: 0, actual: 0, day: 0, night: 0, dayHours: 0, nightHours: 0, leaveHours: 0, vacationDays: 0, studyDays: 0, sickDays: 0 });
 }
 
 function getHoursForRange(from, to, norm = 0) {
   const today = parseDate(TODAY);
-  const result = { norm, plan: 0, actual: 0, day: 0, night: 0, dayHours: 0, nightHours: 0, leaveHours: 0, vacationDays: 0, studyDays: 0 };
+  const result = { norm, plan: 0, actual: 0, day: 0, night: 0, dayHours: 0, nightHours: 0, leaveHours: 0, vacationDays: 0, studyDays: 0, sickDays: 0 };
   for (let date = new Date(from); date <= to; date = addDays(date, 1)) {
     const schedule = getScheduleDay(date);
     if (isLeaveType(schedule.type)) {
-      result.leaveHours += getProductionDayHours(date);
+      result.leaveHours += getLeaveNormHours(schedule, date);
       if (schedule.type === "vacation") result.vacationDays += 1;
       if (schedule.type === "study") result.studyDays += 1;
+      if (schedule.type === "sick") result.sickDays += 1;
       continue;
     }
     if (!isShiftType(schedule.type)) continue;
@@ -2026,7 +2284,7 @@ function renderStats() {
     delta >= 0 ? `+${formatNumber(delta)} часов к норме` : `${formatNumber(Math.abs(delta))} часов до нормы`;
   document.querySelector("#forecastText").textContent =
     `Запланировано ${formatNumber(data.plan)} из ${formatNumber(data.norm)} часов` +
-    (data.leaveHours ? ` · отпуск/учёба уменьшили норму на ${formatNumber(data.leaveHours)} ч` : "");
+    (data.leaveHours ? ` · отпуска/больничные уменьшили норму на ${formatNumber(data.leaveHours)} ч` : "");
   document.querySelector("#chartPeriodLabel").textContent = data.label;
   document.querySelector("#dayShiftCount").textContent = `${formatNumber(data.day)} смен`;
   document.querySelector("#dayShiftHours").textContent = `${formatNumber(data.dayHours || 0)} часов`;
@@ -2078,14 +2336,225 @@ function openDayInfo(key) {
   document.querySelector("#dayInfoHours").textContent = isShiftType(schedule.type)
     ? `${formatNumber(schedule.hours)} рабочих часов`
     : isLeaveType(schedule.type)
-      ? `Факт 0 ч · норма уменьшается на ${formatNumber(getProductionDayHours(date))} ч`
+      ? getLeaveHoursText(schedule, date)
       : "Без рабочих часов";
   document.querySelector("#dayInfoComment").textContent = comment ? `Комментарий: ${comment}` : "";
   openSheet(document.querySelector("#dayInfoSheet"));
 }
 
+function showInlineDayInfo(key) {
+  const date = parseDate(key);
+  const schedule = getScheduleDay(date);
+  const meta = scheduleMeta(schedule.type);
+  const comment = schedule.comment || "";
+  const box = document.querySelector("#inlineDayInfo");
+  document.querySelector("#inlineDayTitle").textContent = formatFullDay(key);
+  document.querySelector("#inlineDayBadge").textContent = meta.short;
+  document.querySelector("#inlineDayType").textContent = meta.label;
+  document.querySelector("#inlineDayHours").textContent = isShiftType(schedule.type)
+    ? `${formatNumber(schedule.hours)} рабочих часов`
+    : isLeaveType(schedule.type)
+      ? getLeaveHoursText(schedule, date)
+      : "Без рабочих часов";
+  document.querySelector("#inlineDayComment").textContent = comment ? `Комментарий: ${comment}` : "";
+  box.hidden = false;
+  box.scrollIntoView({ block: "nearest", behavior: "smooth" });
+}
+
+function hideInlineDayInfo() {
+  document.querySelector("#inlineDayInfo").hidden = true;
+}
+
+function updatePreferencesFromControls() {
+  state.preferences.theme = document.querySelector("#themeSelect").value;
+  state.preferences.notificationsEnabled = document.querySelector("#notificationsEnabled").checked;
+  state.preferences.notificationFrequency = document.querySelector("#notificationFrequency").value;
+  state.preferences.quietFrom = document.querySelector("#quietFrom").value || "22:00";
+  state.preferences.quietTo = document.querySelector("#quietTo").value || "08:00";
+  state.preferences.nightShiftQuiet = document.querySelector("#nightShiftQuiet").checked;
+  saveState();
+  renderProfile();
+  showToast("Настройки сохранены");
+}
+
 function openProfile() {
-  openSheet(document.querySelector("#profileSheet"));
+  closeSheets();
+  navigate("profile");
+}
+
+function readFileAsDataUrl(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+function loadImage(dataUrl) {
+  return new Promise((resolve, reject) => {
+    const image = new Image();
+    image.onload = () => resolve(image);
+    image.onerror = reject;
+    image.src = dataUrl;
+  });
+}
+
+function rgbToHsl(r, g, b) {
+  r /= 255; g /= 255; b /= 255;
+  const max = Math.max(r, g, b);
+  const min = Math.min(r, g, b);
+  let h = 0;
+  let s = 0;
+  const l = (max + min) / 2;
+  if (max !== min) {
+    const d = max - min;
+    s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+    if (max === r) h = (g - b) / d + (g < b ? 6 : 0);
+    if (max === g) h = (b - r) / d + 2;
+    if (max === b) h = (r - g) / d + 4;
+    h *= 60;
+  }
+  return { h, s, l };
+}
+
+function classifyScheduleColor(r, g, b) {
+  const { h, s, l } = rgbToHsl(r, g, b);
+  if (l < 0.24 && s > 0.18) return "night";
+  if (s < 0.16 || l > 0.94) return "home";
+  if (h >= 25 && h <= 62 && l > 0.42) return "day";
+  if (h >= 175 && h <= 210 && l > 0.35) return "arrival";
+  if ((h <= 18 || h >= 345) && r > 180 && b > 125) return "sick";
+  if ((h <= 22 || h >= 345) && r > 170) return "departure";
+  if (h >= 85 && h <= 155) return "vacation";
+  if (h >= 245 && h <= 292) return "study";
+  return "home";
+}
+
+function sampleCellType(context, image, x, y) {
+  const points = [
+    [x, y],
+    [x - image.width * 0.006, y],
+    [x + image.width * 0.006, y],
+    [x, y - image.height * 0.006],
+    [x, y + image.height * 0.006]
+  ];
+  const totals = points.reduce((acc, [px, py]) => {
+    const data = context.getImageData(
+      Math.max(0, Math.min(image.width - 1, Math.round(px))),
+      Math.max(0, Math.min(image.height - 1, Math.round(py))),
+      1,
+      1
+    ).data;
+    acc.r += data[0]; acc.g += data[1]; acc.b += data[2];
+    return acc;
+  }, { r: 0, g: 0, b: 0 });
+  return classifyScheduleColor(totals.r / points.length, totals.g / points.length, totals.b / points.length);
+}
+
+function analyzeImageMonthGrid(image) {
+  const month = state.manualMonth;
+  const count = new Date(CURRENT_YEAR, month + 1, 0).getDate();
+  const offset = (new Date(CURRENT_YEAR, month, 1).getDay() + 6) % 7;
+  const rows = Math.ceil((offset + count) / 7);
+  const canvas = document.createElement("canvas");
+  canvas.width = image.width;
+  canvas.height = image.height;
+  const context = canvas.getContext("2d", { willReadFrequently: true });
+  context.drawImage(image, 0, 0);
+
+  const attempts = [0, 0.08, 0.13, 0.18, 0.24].map(topRatio => {
+    const top = image.height * topRatio;
+    const gridHeight = image.height - top;
+    const result = {};
+    let marked = 0;
+    for (let day = 1; day <= count; day += 1) {
+      const index = offset + day - 1;
+      const row = Math.floor(index / 7);
+      const col = index % 7;
+      const x = (col + 0.5) * image.width / 7;
+      const y = top + (row + 0.55) * gridHeight / rows;
+      const type = sampleCellType(context, image, x, y);
+      if (type !== "home") marked += 1;
+      result[dateKey(new Date(CURRENT_YEAR, month, day, 12))] = type;
+    }
+    return { topRatio, result, marked };
+  });
+
+  return attempts.sort((a, b) => b.marked - a.marked)[0];
+}
+
+async function handleSchedulePhoto(file) {
+  if (!file) return;
+  try {
+    state.schedulePhotoDataUrl = await readFileAsDataUrl(file);
+    const preview = document.querySelector("#schedulePhotoPreview");
+    preview.src = state.schedulePhotoDataUrl;
+    preview.hidden = false;
+    document.querySelector("#scheduleImportStatus").textContent = `Фото выбрано: ${file.name}. Можно запускать автозаполнение.`;
+  } catch {
+    showToast("Не удалось прочитать фото");
+  }
+}
+
+async function importScheduleFromPhoto() {
+  if (!state.schedulePhotoDataUrl) {
+    showToast("Сначала выберите фото графика");
+    return;
+  }
+  try {
+    const image = await loadImage(state.schedulePhotoDataUrl);
+    const analysis = analyzeImageMonthGrid(image);
+    if (!analysis || analysis.marked === 0) {
+      document.querySelector("#scheduleImportStatus").textContent =
+        "Не удалось уверенно распознать цвета. Попробуйте обрезать фото так, чтобы осталась только сетка месяца.";
+      showToast("Фото не распознано");
+      return;
+    }
+    state.scheduleImportBackup = structuredClone(state.schedule);
+    const month = state.manualMonth;
+    const count = new Date(CURRENT_YEAR, month + 1, 0).getDate();
+    for (let day = 1; day <= count; day += 1) {
+      const key = dateKey(new Date(CURRENT_YEAR, month, day, 12));
+      const type = analysis.result[key] || "home";
+      if (type === "home") {
+        delete state.schedule[key];
+        continue;
+      }
+      const previous = getScheduleDay(parseDate(key));
+      const hours = isShiftType(type)
+        ? state.scheduleSettings.defaultShiftHours
+        : type === "sick" && isShiftType(previous.type)
+          ? Number(previous.hours) || state.scheduleSettings.defaultShiftHours
+          : 0;
+      state.schedule[key] = {
+        type,
+        hours,
+        comment: "Импортировано с фото — проверьте"
+      };
+    }
+    saveState();
+    renderAll();
+    renderMonthEditor();
+    document.querySelector("#undoScheduleImport").hidden = false;
+    document.querySelector("#scheduleImportStatus").textContent =
+      `Черновик готов: распознано ${analysis.marked} отмеченных дней. Если сетка съехала — нажмите “Отменить импорт”.`;
+    showToast("График заполнен черновиком с фото");
+  } catch {
+    showToast("Не удалось разобрать фото");
+  }
+}
+
+function undoScheduleImport() {
+  if (!state.scheduleImportBackup) return;
+  state.schedule = structuredClone(state.scheduleImportBackup);
+  state.scheduleImportBackup = null;
+  saveState();
+  renderAll();
+  renderMonthEditor();
+  document.querySelector("#undoScheduleImport").hidden = true;
+  document.querySelector("#scheduleImportStatus").textContent = "Импорт отменён, прежний график восстановлен.";
+  showToast("Импорт отменён");
 }
 
 let todayDrag = null;
@@ -2214,12 +2683,14 @@ function finishWeekTaskPress() {
 }
 
 function renderAll() {
+  applyPreferences();
   renderTodayHeader();
   renderRotationCard();
   renderMonths();
   renderTodayTimeline();
   renderTaskView();
   renderStats();
+  renderProfile();
 }
 
 function showToast(message) {
@@ -2248,8 +2719,11 @@ document.querySelectorAll("[data-add-type]").forEach(button => {
   button.addEventListener("click", () => openForm(button.dataset.addType));
 });
 
-document.querySelectorAll("[data-close-sheet], [data-close-rotation], [data-close-task-menu], [data-close-week-planner], [data-close-duplicate], [data-close-day-info], [data-close-profile]")
+document.querySelectorAll("[data-close-sheet], [data-close-rotation], [data-close-week-planner], [data-close-duplicate], [data-close-day-info], [data-close-profile]")
   .forEach(button => button.addEventListener("click", closeSheets));
+document.querySelectorAll("[data-close-task-menu]").forEach(button => {
+  button.addEventListener("click", closeTaskMenuAndMaybeReturn);
+});
 document.querySelectorAll("[data-close-form]").forEach(button => {
   button.addEventListener("click", closeFormAndMaybeReturn);
 });
@@ -2320,7 +2794,10 @@ document.querySelector("#duplicateTaskForm").addEventListener("submit", event =>
   });
   saveState();
   renderAll();
+  const shouldReturn = state.returnToWeekPlanner;
   closeSheets();
+  state.returnToWeekPlanner = false;
+  if (shouldReturn) reopenWeekPlanner();
   showToast("Копия задачи добавлена");
 });
 
@@ -2341,6 +2818,11 @@ document.querySelector("#openWeekPlanner").addEventListener("click", () => {
   openSheet(document.querySelector("#weekPlannerSheet"));
 });
 document.querySelector("#weekPlannerList").addEventListener("click", event => {
+  const task = event.target.closest("[data-week-task-id]");
+  if (task) {
+    openTaskMenu(task.dataset.weekTaskId, { returnToWeekPlanner: true });
+    return;
+  }
   const add = event.target.closest("[data-week-add]");
   if (add) {
     openForm("task", { date: add.dataset.weekAdd, returnToWeekPlanner: true });
@@ -2383,10 +2865,11 @@ document.querySelector("#monthEditorGrid").addEventListener("click", event => {
   if (state.monthEditMode) {
     applyScheduleBrush(day.dataset.scheduleDate);
   } else {
-    openDayInfo(day.dataset.scheduleDate);
+    showInlineDayInfo(day.dataset.scheduleDate);
   }
 });
 document.querySelector("#fillMonthFromCycle").addEventListener("click", fillMonthFromCycle);
+document.querySelector("[data-close-inline-day]").addEventListener("click", hideInlineDayInfo);
 
 document.querySelector("#monthsGrid").addEventListener("click", event => {
   const day = event.target.closest("[data-calendar-date]");
@@ -2439,11 +2922,36 @@ document.querySelector("#voiceButton").addEventListener("click", () => {
 });
 
 document.querySelector("#notificationButton").addEventListener("click", () => {
-  showToast("Сегодня запланировано одно спокойное напоминание");
+  const pref = state.preferences;
+  showToast(pref.notificationsEnabled
+    ? `Уведомления: ${frequencyLabel(pref.notificationFrequency).toLowerCase()}, тишина ${pref.quietFrom}–${pref.quietTo}`
+    : "Уведомления выключены в профиле");
 });
 document.querySelector("#exportStats").addEventListener("click", () => {
   showToast("Отчёт подготовлен для экспорта");
 });
+
+document.querySelector("#themeSelect").addEventListener("change", updatePreferencesFromControls);
+document.querySelector("#notificationsEnabled").addEventListener("change", updatePreferencesFromControls);
+document.querySelector("#notificationFrequency").addEventListener("change", updatePreferencesFromControls);
+document.querySelector("#quietFrom").addEventListener("change", updatePreferencesFromControls);
+document.querySelector("#quietTo").addEventListener("change", updatePreferencesFromControls);
+document.querySelector("#nightShiftQuiet").addEventListener("change", updatePreferencesFromControls);
+document.querySelectorAll("[data-profile-action]").forEach(button => {
+  button.addEventListener("click", () => {
+    const messages = {
+      backup: "Экспорт данных добавим следующим шагом",
+      norms: "Нормы часов уже учитываются в разделе «Часы»",
+      privacy: "Данные прототипа хранятся локально в браузере"
+    };
+    showToast(messages[button.dataset.profileAction]);
+  });
+});
+document.querySelector("#schedulePhotoInput").addEventListener("change", event => {
+  handleSchedulePhoto(event.target.files?.[0]);
+});
+document.querySelector("#analyzeSchedulePhoto").addEventListener("click", importScheduleFromPhoto);
+document.querySelector("#undoScheduleImport").addEventListener("click", undoScheduleImport);
 
 renderAll();
 navigate(state.screen);
