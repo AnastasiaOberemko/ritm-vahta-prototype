@@ -806,8 +806,17 @@ body[data-theme="dark"] .schedule-import-card { background: rgba(73,189,226,.08)
             <label class="input-label">Норма часов
               <input type="number" inputmode="decimal" min="1" step="0.5" id="paymentNormHours">
             </label>
+            <label class="input-label">Норма прошлого месяца
+              <input type="number" inputmode="decimal" min="1" step="0.5" id="paymentPreviousNormHours">
+            </label>
+            <label class="input-label">Факт прошлого месяца, ч
+              <input type="number" inputmode="decimal" min="0" step="0.5" id="paymentPreviousWorkedHours" placeholder="Если пусто — по графику">
+            </label>
             <label class="input-label">Ночные, %
               <input type="number" inputmode="decimal" min="0" step="1" id="paymentNightPremium" placeholder="Например, 20">
+            </label>
+            <label class="input-label">Вредность, %
+              <input type="number" inputmode="decimal" min="0" step="0.1" id="paymentHarmfulPercent" placeholder="Например, 4">
             </label>
             <label class="input-label">Сверхурочные, коэф.
               <input type="number" inputmode="decimal" min="1" step="0.1" id="paymentOvertimeMultiplier">
@@ -815,14 +824,23 @@ body[data-theme="dark"] .schedule-import-card { background: rgba(73,189,226,.08)
             <label class="input-label">Выходные/праздники, коэф.
               <input type="number" inputmode="decimal" min="1" step="0.1" id="paymentHolidayMultiplier">
             </label>
-            <label class="input-label">Районный коэф.
-              <input type="number" inputmode="decimal" min="0" step="0.01" id="paymentRegionalCoefficient">
+            <label class="input-label">Районный коэфф., %
+              <input type="number" inputmode="decimal" min="0" step="0.1" id="paymentRegionalPercent" placeholder="Например, 70">
             </label>
             <label class="input-label">Северная надбавка, %
               <input type="number" inputmode="decimal" min="0" step="1" id="paymentNorthernPercent">
             </label>
-            <label class="input-label">Премия / доплата
+            <label class="input-label">Премия за прошлый месяц, %
+              <input type="number" inputmode="decimal" min="0" step="0.1" id="paymentMonthlyPremiumPercent" placeholder="Например, 30">
+            </label>
+            <label class="input-label">Доп. премия / доплата
               <input type="number" inputmode="decimal" min="0" step="0.01" id="paymentBonus" placeholder="0">
+            </label>
+            <label class="input-label">Доп. премия — способ
+              <select id="paymentBonusMode">
+                <option value="fixed">Фиксированная сумма</option>
+                <option value="percent">Процент от базы</option>
+              </select>
             </label>
             <label class="input-label">НДФЛ, %
               <input type="number" inputmode="decimal" min="0" max="100" step="0.1" id="paymentTaxRate">
@@ -837,7 +855,9 @@ body[data-theme="dark"] .schedule-import-card { background: rgba(73,189,226,.08)
             <p id="paymentHoursText">По графику: 0 ч</p>
             <div class="payroll-breakdown">
               <div><span>База</span><strong id="paymentBase">0 ₽</strong></div>
-              <div><span>Доплаты</span><strong id="paymentExtras">0 ₽</strong></div>
+              <div><span>Сменные доплаты</span><strong id="paymentShiftExtras">0 ₽</strong></div>
+              <div><span>Премии</span><strong id="paymentPremiums">0 ₽</strong></div>
+              <div><span>Вредность</span><strong id="paymentHarmful">0 ₽</strong></div>
               <div><span>До удержаний</span><strong id="paymentGross">0 ₽</strong></div>
               <div><span>НДФЛ и аванс</span><strong id="paymentDeductions">0 ₽</strong></div>
             </div>
@@ -1235,12 +1255,17 @@ const defaultPayroll = {
   monthlySalary: 0,
   hourlyRate: 0,
   normHours: 0,
+  previousNormHours: 0,
+  previousWorkedHours: null,
   nightPremium: 20,
+  harmfulPercent: 0,
   overtimeMultiplier: 1.5,
   holidayMultiplier: 2,
-  regionalCoefficient: 1,
+  regionalPercent: 0,
   northernPercent: 0,
+  monthlyPremiumPercent: 0,
   bonus: 0,
+  bonusMode: "fixed",
   taxRate: 13,
   advance: 0
 };
@@ -1863,8 +1888,17 @@ function frequencyLabel(value) {
   }[value] || "Умеренно";
 }
 
-function getPaymentNormHours() {
-  return Math.max(1, Number(state.payroll.normHours) || monthlyHours[now.getMonth()]?.norm || 160);
+function getPaymentNormHours(date = now) {
+  const month = date.getMonth();
+  const currentMonth = now.getMonth();
+  const previousMonth = (currentMonth + 11) % 12;
+  if (month === currentMonth && Number(state.payroll.normHours) > 0) {
+    return Math.max(1, Number(state.payroll.normHours));
+  }
+  if (month === previousMonth && Number(state.payroll.previousNormHours) > 0) {
+    return Math.max(1, Number(state.payroll.previousNormHours));
+  }
+  return Math.max(1, Number(monthlyHours[month]?.norm) || 160);
 }
 
 function isWeekendOrHoliday(date) {
@@ -1872,12 +1906,15 @@ function isWeekendOrHoliday(date) {
   return date.getDay() === 0 || date.getDay() === 6 || Boolean(calendar?.holidays.has(dateKey(date)));
 }
 
-function getPaymentPeriodStats() {
-  const month = now.getMonth();
-  const from = new Date(CURRENT_YEAR, month, 1, 12);
-  const end = new Date(CURRENT_YEAR, month + 1, 0, 12);
+function getPaymentPeriodStats(date = now, periodMode = state.payroll.periodMode) {
+  const month = date.getMonth();
+  const year = date.getFullYear();
+  const from = new Date(year, month, 1, 12);
+  const end = new Date(year, month + 1, 0, 12);
   const today = parseDate(TODAY);
-  const to = state.payroll.periodMode === "actual" && today < end ? today : end;
+  const to = periodMode === "actual" && date.getFullYear() === now.getFullYear() && month === now.getMonth() && today < end
+    ? today
+    : end;
   const result = { hours: 0, dayHours: 0, nightHours: 0, overtimeHours: 0, holidayHours: 0, leaveHours: 0 };
   for (let date = new Date(from); date <= to; date = addDays(date, 1)) {
     const schedule = getScheduleDay(date);
@@ -1896,11 +1933,24 @@ function getPaymentPeriodStats() {
     }
     if (isWeekendOrHoliday(date)) result.holidayHours += hours;
   }
-  const individualNorm = Math.max(1, getPaymentNormHours() - result.leaveHours);
+  const individualNorm = Math.max(1, getPaymentNormHours(date) - result.leaveHours);
   result.individualNorm = individualNorm;
   result.regularHours = Math.min(result.hours, individualNorm);
   result.overtimeHours = Math.max(0, result.hours - individualNorm);
   return result;
+}
+
+function getPaymentBase(stats, norm) {
+  const payroll = state.payroll;
+  const hourlyRate = Math.max(0, Number(payroll.hourlyRate) || 0);
+  const monthlySalary = Math.max(0, Number(payroll.monthlySalary) || 0);
+  const salaryPart = (payroll.scheme === "salary" || payroll.scheme === "hybrid")
+    ? monthlySalary * (stats.regularHours / norm)
+    : 0;
+  const hourlyPart = (payroll.scheme === "hourly" || payroll.scheme === "hybrid")
+    ? stats.regularHours * hourlyRate
+    : 0;
+  return salaryPart + hourlyPart;
 }
 
 function formatMoney(value) {
@@ -1916,23 +1966,36 @@ function getPaymentCalculation() {
   const monthlySalary = Math.max(0, Number(payroll.monthlySalary) || 0);
   const salaryRate = monthlySalary / norm;
   const premiumRate = payroll.scheme === "salary" ? salaryRate : hourlyRate || salaryRate;
-  const salaryPart = (payroll.scheme === "salary" || payroll.scheme === "hybrid")
-    ? monthlySalary * (stats.regularHours / norm)
-    : 0;
-  const hourlyPart = (payroll.scheme === "hourly" || payroll.scheme === "hybrid")
-    ? stats.regularHours * hourlyRate
-    : 0;
-  const base = salaryPart + hourlyPart;
+  const base = getPaymentBase(stats, norm);
   const overtime = stats.overtimeHours * premiumRate * Math.max(1, Number(payroll.overtimeMultiplier) || 1);
   const night = stats.nightHours * premiumRate * Math.max(0, Number(payroll.nightPremium) || 0) / 100;
   const holiday = stats.holidayHours * premiumRate * Math.max(0, (Number(payroll.holidayMultiplier) || 1) - 1);
-  const beforeCoefficients = base + overtime + night + holiday + Math.max(0, Number(payroll.bonus) || 0);
-  const regional = Math.max(0, Number(payroll.regionalCoefficient) || 1);
+  const previousDate = new Date(now.getFullYear(), now.getMonth() - 1, 1, 12);
+  const previousStats = getPaymentPeriodStats(previousDate, "forecast");
+  const configuredPreviousHours = payroll.previousWorkedHours;
+  const previousWorkedHours = Number.isFinite(Number(configuredPreviousHours)) && configuredPreviousHours !== null && configuredPreviousHours !== ""
+    ? Math.max(0, Number(configuredPreviousHours))
+    : previousStats.hours;
+  const previousNorm = getPaymentNormHours(previousDate);
+  const previousBase = getPaymentBase({ ...previousStats, regularHours: previousWorkedHours }, previousNorm);
+  const monthlyPremium = previousBase * Math.max(0, Number(payroll.monthlyPremiumPercent) || 0) / 100;
+  const bonus = payroll.bonusMode === "percent"
+    ? base * Math.max(0, Number(payroll.bonus) || 0) / 100
+    : Math.max(0, Number(payroll.bonus) || 0);
+  const harmful = base * Math.max(0, Number(payroll.harmfulPercent) || 0) / 100;
+  const shiftExtras = overtime + night + holiday;
+  const beforeCoefficients = base + shiftExtras + monthlyPremium + bonus + harmful;
+  const regional = 1 + Math.max(0, Number(payroll.regionalPercent) || 0) / 100;
   const northern = 1 + Math.max(0, Number(payroll.northernPercent) || 0) / 100;
   const gross = beforeCoefficients * regional * northern;
   const tax = gross * Math.max(0, Number(payroll.taxRate) || 0) / 100;
   const advance = Math.max(0, Number(payroll.advance) || 0);
-  return { stats, base, extras: overtime + night + holiday + Math.max(0, Number(payroll.bonus) || 0), gross, deductions: tax + advance, net: gross - tax - advance, overtime, night, holiday, tax, advance };
+  return {
+    stats, base, shiftExtras, monthlyPremium, bonus, harmful, gross,
+    deductions: tax + advance, net: gross - tax - advance,
+    overtime, night, holiday, tax, advance, previousStats, previousWorkedHours,
+    previousBase, previousNorm, regional, northern
+  };
 }
 
 function renderPayment() {
@@ -1944,12 +2007,17 @@ function renderPayment() {
     paymentMonthlySalary: payroll.monthlySalary || "",
     paymentHourlyRate: payroll.hourlyRate || "",
     paymentNormHours: getPaymentNormHours(),
+    paymentPreviousNormHours: getPaymentNormHours(new Date(now.getFullYear(), now.getMonth() - 1, 1, 12)),
+    paymentPreviousWorkedHours: payroll.previousWorkedHours ?? "",
     paymentNightPremium: payroll.nightPremium,
+    paymentHarmfulPercent: payroll.harmfulPercent,
     paymentOvertimeMultiplier: payroll.overtimeMultiplier,
     paymentHolidayMultiplier: payroll.holidayMultiplier,
-    paymentRegionalCoefficient: payroll.regionalCoefficient,
+    paymentRegionalPercent: payroll.regionalPercent,
     paymentNorthernPercent: payroll.northernPercent,
+    paymentMonthlyPremiumPercent: payroll.monthlyPremiumPercent,
     paymentBonus: payroll.bonus || "",
+    paymentBonusMode: payroll.bonusMode,
     paymentTaxRate: payroll.taxRate,
     paymentAdvance: payroll.advance || ""
   };
@@ -1965,16 +2033,24 @@ function renderPayment() {
   document.querySelector("#paymentHoursText").textContent =
     `По графику: ${formatNumber(payment.stats.hours)} ч · день ${formatNumber(payment.stats.dayHours)} ч · ночь ${formatNumber(payment.stats.nightHours)} ч`;
   document.querySelector("#paymentBase").textContent = formatMoney(payment.base);
-  document.querySelector("#paymentExtras").textContent = formatMoney(payment.extras);
+  document.querySelector("#paymentShiftExtras").textContent = formatMoney(payment.shiftExtras);
+  document.querySelector("#paymentPremiums").textContent = formatMoney(payment.monthlyPremium + payment.bonus);
+  document.querySelector("#paymentHarmful").textContent = formatMoney(payment.harmful);
   document.querySelector("#paymentGross").textContent = formatMoney(payment.gross);
   document.querySelector("#paymentDeductions").textContent = `−${formatMoney(payment.deductions)}`;
   const extras = [
     payment.overtime ? `сверхурочные ${formatMoney(payment.overtime)}` : "",
     payment.night ? `ночные ${formatMoney(payment.night)}` : "",
-    payment.holiday ? `выходные/праздники ${formatMoney(payment.holiday)}` : ""
+    payment.holiday ? `выходные/праздники ${formatMoney(payment.holiday)}` : "",
+    payment.monthlyPremium ? `премия за прошлый месяц ${formatMoney(payment.monthlyPremium)}` : "",
+    payment.bonus ? `доп. премия ${formatMoney(payment.bonus)}` : "",
+    payment.harmful ? `вредность ${formatMoney(payment.harmful)}` : ""
   ].filter(Boolean);
   document.querySelector("#paymentNote").textContent =
     `Норма ${formatNumber(payment.stats.individualNorm)} ч, сверхурочно ${formatNumber(payment.stats.overtimeHours)} ч` +
+    (Number(payroll.monthlyPremiumPercent) > 0
+      ? ` · прошлый месяц: ${formatNumber(payment.previousWorkedHours)} ч, база ${formatMoney(payment.previousBase)}`
+      : "") +
     (extras.length ? ` · ${extras.join(" · ")}` : "") +
     ". Это прогноз: больничные, отпускные, суточные и правила работодателя добавляются отдельно.";
 }
@@ -1983,7 +2059,8 @@ function updatePayrollFromControls() {
   const stringFields = {
     scheme: "paymentScheme",
     periodMode: "paymentPeriodMode",
-    currencySymbol: "paymentCurrencySymbol"
+    currencySymbol: "paymentCurrencySymbol",
+    bonusMode: "paymentBonusMode"
   };
   Object.entries(stringFields).forEach(([key, id]) => {
     const element = document.querySelector(`#${id}`);
@@ -1993,11 +2070,14 @@ function updatePayrollFromControls() {
     monthlySalary: "paymentMonthlySalary",
     hourlyRate: "paymentHourlyRate",
     normHours: "paymentNormHours",
+    previousNormHours: "paymentPreviousNormHours",
     nightPremium: "paymentNightPremium",
+    harmfulPercent: "paymentHarmfulPercent",
     overtimeMultiplier: "paymentOvertimeMultiplier",
     holidayMultiplier: "paymentHolidayMultiplier",
-    regionalCoefficient: "paymentRegionalCoefficient",
+    regionalPercent: "paymentRegionalPercent",
     northernPercent: "paymentNorthernPercent",
+    monthlyPremiumPercent: "paymentMonthlyPremiumPercent",
     bonus: "paymentBonus",
     taxRate: "paymentTaxRate",
     advance: "paymentAdvance"
@@ -2006,10 +2086,16 @@ function updatePayrollFromControls() {
     const value = Number(document.querySelector(`#${id}`)?.value);
     if (Number.isFinite(value) && value >= 0) state.payroll[key] = value;
   });
+  const previousWorkedField = document.querySelector("#paymentPreviousWorkedHours");
+  if (previousWorkedField) {
+    const rawValue = previousWorkedField.value.trim();
+    state.payroll.previousWorkedHours = rawValue === "" ? null : Math.max(0, Number(rawValue) || 0);
+  }
   state.payroll.normHours = Math.max(1, state.payroll.normHours || getPaymentNormHours());
+  state.payroll.previousNormHours = Math.max(1, state.payroll.previousNormHours || getPaymentNormHours(new Date(now.getFullYear(), now.getMonth() - 1, 1, 12)));
   state.payroll.overtimeMultiplier = Math.max(1, state.payroll.overtimeMultiplier || 1);
   state.payroll.holidayMultiplier = Math.max(1, state.payroll.holidayMultiplier || 1);
-  state.payroll.regionalCoefficient = Math.max(0, state.payroll.regionalCoefficient || 1);
+  state.payroll.regionalPercent = Math.max(0, state.payroll.regionalPercent || 0);
   saveState();
   renderPayment();
 }
@@ -3413,9 +3499,10 @@ document.querySelector("#quietTo").addEventListener("change", updatePreferencesF
 document.querySelector("#nightShiftQuiet").addEventListener("change", updatePreferencesFromControls);
 [
   "paymentScheme", "paymentPeriodMode", "paymentCurrencySymbol", "paymentMonthlySalary",
-  "paymentHourlyRate", "paymentNormHours", "paymentNightPremium", "paymentOvertimeMultiplier",
-  "paymentHolidayMultiplier", "paymentRegionalCoefficient", "paymentNorthernPercent", "paymentBonus",
-  "paymentTaxRate", "paymentAdvance"
+  "paymentHourlyRate", "paymentNormHours", "paymentPreviousNormHours", "paymentPreviousWorkedHours",
+  "paymentNightPremium", "paymentHarmfulPercent", "paymentOvertimeMultiplier", "paymentHolidayMultiplier",
+  "paymentRegionalPercent", "paymentNorthernPercent", "paymentMonthlyPremiumPercent", "paymentBonus",
+  "paymentBonusMode", "paymentTaxRate", "paymentAdvance"
 ].forEach(id => {
   const control = document.querySelector(`#${id}`);
   if (control.tagName === "SELECT") {
