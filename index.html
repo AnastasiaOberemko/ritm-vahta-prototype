@@ -327,6 +327,28 @@ body[data-theme="dark"] .profile-panel, body[data-theme="dark"] .settings-card {
 .profile-links button:last-child { border-bottom: 0; }
 .profile-links strong { font-size: 12px; }
 .profile-links span { color: var(--muted); font-size: 9px; text-align: right; }
+.payroll-intro { margin: -3px 0 13px; color: var(--muted); font-size: 10px; line-height: 1.45; }
+.payment-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10px; }
+.payment-grid .input-label { margin-bottom: 11px; }
+.payment-main-settings { padding-top: 10px; border-top: 1px solid var(--line); }
+.payment-main-settings .input-label:last-child { grid-column: 1 / -1; }
+.payroll-summary { margin-top: 4px; padding: 15px; border-radius: 18px; background: linear-gradient(135deg, #e1f2f8 0%, #d1eaf3 100%); border: 1px solid #b7dce9; }
+.payroll-total { display: flex; flex-direction: column; gap: 3px; }
+.payroll-total span { color: #477084; font-size: 9px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.payroll-total strong { color: #174c64; font-size: 25px; letter-spacing: -.04em; }
+.payroll-summary > p { margin-top: 5px; color: #547989; font-size: 10px; }
+.payroll-breakdown { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 13px; }
+.payroll-breakdown div { padding: 9px; border-radius: 12px; background: rgba(255,255,255,.56); }
+.payroll-breakdown span { display: block; color: #5d7e8d; font-size: 8px; font-weight: 800; }
+.payroll-breakdown strong { display: block; margin-top: 3px; color: #244b5e; font-size: 11px; }
+.payroll-note { margin: 10px 1px 0; color: var(--muted); font-size: 9px; line-height: 1.5; }
+body[data-theme="dark"] .payroll-summary { background: linear-gradient(135deg, #173c4d 0%, #1e5062 100%); border-color: #33718a; }
+body[data-theme="dark"] .payroll-total span,
+body[data-theme="dark"] .payroll-summary > p,
+body[data-theme="dark"] .payroll-breakdown span { color: #b9dce8; }
+body[data-theme="dark"] .payroll-total strong,
+body[data-theme="dark"] .payroll-breakdown strong { color: #f1fbff; }
+body[data-theme="dark"] .payroll-breakdown div { background: rgba(6,20,29,.25); }
 .profile-tool-copy { margin-top: 14px; color: var(--muted); font-size: 11px; line-height: 1.55; }
 .profile-tool-card { margin-top: 14px; padding: 14px; border: 1px solid var(--line); border-radius: 17px; background: var(--surface); }
 .profile-tool-card strong { display: block; font-size: 13px; }
@@ -748,6 +770,81 @@ body[data-theme="dark"] .schedule-import-card { background: rgba(73,189,226,.08)
           </label>
         </article>
 
+        <article class="settings-card payroll-card">
+          <div class="settings-heading">
+            <div><p class="eyebrow">ПРОБНЫЙ РАСЧЁТ</p><h2>Доход за период</h2></div>
+            <span id="paymentPeriodLabel">Прогноз</span>
+          </div>
+          <p class="payroll-intro">Сумма считается по сменам из графика. Заполните только те поля, которые есть в вашем договоре.</p>
+
+          <div class="payment-grid payment-main-settings">
+            <label class="input-label">Схема оплаты
+              <select id="paymentScheme">
+                <option value="hourly">Почасовая</option>
+                <option value="salary">Оклад</option>
+                <option value="hybrid">Оклад + ставка</option>
+              </select>
+            </label>
+            <label class="input-label">Период расчёта
+              <select id="paymentPeriodMode">
+                <option value="forecast">Весь текущий месяц</option>
+                <option value="actual">Факт до сегодня</option>
+              </select>
+            </label>
+            <label class="input-label">Валюта / знак
+              <input type="text" maxlength="6" id="paymentCurrencySymbol" value="₽" placeholder="₽">
+            </label>
+          </div>
+
+          <div class="payment-grid">
+            <label class="input-label">Оклад за месяц
+              <input type="number" inputmode="decimal" min="0" step="0.01" id="paymentMonthlySalary" placeholder="Например, 180000">
+            </label>
+            <label class="input-label">Ставка за час
+              <input type="number" inputmode="decimal" min="0" step="0.01" id="paymentHourlyRate" placeholder="Например, 850">
+            </label>
+            <label class="input-label">Норма часов
+              <input type="number" inputmode="decimal" min="1" step="0.5" id="paymentNormHours">
+            </label>
+            <label class="input-label">Ночные, %
+              <input type="number" inputmode="decimal" min="0" step="1" id="paymentNightPremium" placeholder="Например, 20">
+            </label>
+            <label class="input-label">Сверхурочные, коэф.
+              <input type="number" inputmode="decimal" min="1" step="0.1" id="paymentOvertimeMultiplier">
+            </label>
+            <label class="input-label">Выходные/праздники, коэф.
+              <input type="number" inputmode="decimal" min="1" step="0.1" id="paymentHolidayMultiplier">
+            </label>
+            <label class="input-label">Районный коэф.
+              <input type="number" inputmode="decimal" min="0" step="0.01" id="paymentRegionalCoefficient">
+            </label>
+            <label class="input-label">Северная надбавка, %
+              <input type="number" inputmode="decimal" min="0" step="1" id="paymentNorthernPercent">
+            </label>
+            <label class="input-label">Премия / доплата
+              <input type="number" inputmode="decimal" min="0" step="0.01" id="paymentBonus" placeholder="0">
+            </label>
+            <label class="input-label">НДФЛ, %
+              <input type="number" inputmode="decimal" min="0" max="100" step="0.1" id="paymentTaxRate">
+            </label>
+            <label class="input-label">Полученный аванс
+              <input type="number" inputmode="decimal" min="0" step="0.01" id="paymentAdvance" placeholder="0">
+            </label>
+          </div>
+
+          <div class="payroll-summary" aria-live="polite">
+            <div class="payroll-total"><span id="paymentNetLabel">Ожидаемо на руки</span><strong id="paymentNet">0 ₽</strong></div>
+            <p id="paymentHoursText">По графику: 0 ч</p>
+            <div class="payroll-breakdown">
+              <div><span>База</span><strong id="paymentBase">0 ₽</strong></div>
+              <div><span>Доплаты</span><strong id="paymentExtras">0 ₽</strong></div>
+              <div><span>До удержаний</span><strong id="paymentGross">0 ₽</strong></div>
+              <div><span>НДФЛ и аванс</span><strong id="paymentDeductions">0 ₽</strong></div>
+            </div>
+          </div>
+          <p class="payroll-note" id="paymentNote">Это прогноз. Больничные, отпускные, суточные и индивидуальные правила работодателя добавляются отдельно.</p>
+        </article>
+
         <article class="settings-card">
           <div class="settings-heading">
             <div><p class="eyebrow">ПОЛЕЗНЫЕ РАЗДЕЛЫ</p><h2>Что ещё будет удобно</h2></div>
@@ -1131,6 +1228,23 @@ const defaultPreferences = {
   nightShiftQuiet: true
 };
 
+const defaultPayroll = {
+  scheme: "hourly",
+  periodMode: "forecast",
+  currencySymbol: "₽",
+  monthlySalary: 0,
+  hourlyRate: 0,
+  normHours: 0,
+  nightPremium: 20,
+  overtimeMultiplier: 1.5,
+  holidayMultiplier: 2,
+  regionalCoefficient: 1,
+  northernPercent: 0,
+  bonus: 0,
+  taxRate: 13,
+  advance: 0
+};
+
 const state = {
   screen: localStorage.getItem("ritm-screen") || "today",
   taskTab: localStorage.getItem("ritm-task-tab") || "day",
@@ -1142,6 +1256,7 @@ const state = {
   schedule: loadJson("ritm-schedule-v1", buildInitialSchedule()),
   scheduleSettings: loadJson("ritm-schedule-settings-v1", defaultScheduleSettings),
   preferences: loadJson("ritm-preferences-v1", defaultPreferences),
+  payroll: { ...defaultPayroll, ...loadJson("ritm-payroll-v1", defaultPayroll) },
   scheduleMode: "manual",
   activeTaskId: null,
   presetTaskDate: null,
@@ -1226,6 +1341,7 @@ function saveState() {
   localStorage.setItem("ritm-schedule-v1", JSON.stringify(state.schedule));
   localStorage.setItem("ritm-schedule-settings-v1", JSON.stringify(state.scheduleSettings));
   localStorage.setItem("ritm-preferences-v1", JSON.stringify(state.preferences));
+  localStorage.setItem("ritm-payroll-v1", JSON.stringify(state.payroll));
   localStorage.setItem("ritm-task-tab", state.taskTab);
   localStorage.setItem("ritm-stats-period", state.statsPeriod);
 }
@@ -1747,6 +1863,157 @@ function frequencyLabel(value) {
   }[value] || "Умеренно";
 }
 
+function getPaymentNormHours() {
+  return Math.max(1, Number(state.payroll.normHours) || monthlyHours[now.getMonth()]?.norm || 160);
+}
+
+function isWeekendOrHoliday(date) {
+  const calendar = productionCalendar[date.getFullYear()];
+  return date.getDay() === 0 || date.getDay() === 6 || Boolean(calendar?.holidays.has(dateKey(date)));
+}
+
+function getPaymentPeriodStats() {
+  const month = now.getMonth();
+  const from = new Date(CURRENT_YEAR, month, 1, 12);
+  const end = new Date(CURRENT_YEAR, month + 1, 0, 12);
+  const today = parseDate(TODAY);
+  const to = state.payroll.periodMode === "actual" && today < end ? today : end;
+  const result = { hours: 0, dayHours: 0, nightHours: 0, overtimeHours: 0, holidayHours: 0, leaveHours: 0 };
+  for (let date = new Date(from); date <= to; date = addDays(date, 1)) {
+    const schedule = getScheduleDay(date);
+    if (isLeaveType(schedule.type)) {
+      result.leaveHours += getLeaveNormHours(schedule, date);
+      continue;
+    }
+    if (!isShiftType(schedule.type)) continue;
+    const hours = Number(schedule.hours) || state.scheduleSettings.defaultShiftHours;
+    result.hours += hours;
+    if (schedule.type === "day") result.dayHours += hours;
+    if (schedule.type === "night") result.nightHours += hours;
+    if (schedule.type === "mixed") {
+      result.dayHours += hours / 2;
+      result.nightHours += hours / 2;
+    }
+    if (isWeekendOrHoliday(date)) result.holidayHours += hours;
+  }
+  const individualNorm = Math.max(1, getPaymentNormHours() - result.leaveHours);
+  result.individualNorm = individualNorm;
+  result.regularHours = Math.min(result.hours, individualNorm);
+  result.overtimeHours = Math.max(0, result.hours - individualNorm);
+  return result;
+}
+
+function formatMoney(value) {
+  const symbol = String(state.payroll.currencySymbol || "₽").trim() || "₽";
+  return `${formatNumber(value)} ${symbol}`;
+}
+
+function getPaymentCalculation() {
+  const payroll = state.payroll;
+  const stats = getPaymentPeriodStats();
+  const norm = getPaymentNormHours();
+  const hourlyRate = Math.max(0, Number(payroll.hourlyRate) || 0);
+  const monthlySalary = Math.max(0, Number(payroll.monthlySalary) || 0);
+  const salaryRate = monthlySalary / norm;
+  const premiumRate = payroll.scheme === "salary" ? salaryRate : hourlyRate || salaryRate;
+  const salaryPart = (payroll.scheme === "salary" || payroll.scheme === "hybrid")
+    ? monthlySalary * (stats.regularHours / norm)
+    : 0;
+  const hourlyPart = (payroll.scheme === "hourly" || payroll.scheme === "hybrid")
+    ? stats.regularHours * hourlyRate
+    : 0;
+  const base = salaryPart + hourlyPart;
+  const overtime = stats.overtimeHours * premiumRate * Math.max(1, Number(payroll.overtimeMultiplier) || 1);
+  const night = stats.nightHours * premiumRate * Math.max(0, Number(payroll.nightPremium) || 0) / 100;
+  const holiday = stats.holidayHours * premiumRate * Math.max(0, (Number(payroll.holidayMultiplier) || 1) - 1);
+  const beforeCoefficients = base + overtime + night + holiday + Math.max(0, Number(payroll.bonus) || 0);
+  const regional = Math.max(0, Number(payroll.regionalCoefficient) || 1);
+  const northern = 1 + Math.max(0, Number(payroll.northernPercent) || 0) / 100;
+  const gross = beforeCoefficients * regional * northern;
+  const tax = gross * Math.max(0, Number(payroll.taxRate) || 0) / 100;
+  const advance = Math.max(0, Number(payroll.advance) || 0);
+  return { stats, base, extras: overtime + night + holiday + Math.max(0, Number(payroll.bonus) || 0), gross, deductions: tax + advance, net: gross - tax - advance, overtime, night, holiday, tax, advance };
+}
+
+function renderPayment() {
+  const payroll = state.payroll;
+  const controls = {
+    paymentScheme: payroll.scheme,
+    paymentPeriodMode: payroll.periodMode,
+    paymentCurrencySymbol: payroll.currencySymbol || "₽",
+    paymentMonthlySalary: payroll.monthlySalary || "",
+    paymentHourlyRate: payroll.hourlyRate || "",
+    paymentNormHours: getPaymentNormHours(),
+    paymentNightPremium: payroll.nightPremium,
+    paymentOvertimeMultiplier: payroll.overtimeMultiplier,
+    paymentHolidayMultiplier: payroll.holidayMultiplier,
+    paymentRegionalCoefficient: payroll.regionalCoefficient,
+    paymentNorthernPercent: payroll.northernPercent,
+    paymentBonus: payroll.bonus || "",
+    paymentTaxRate: payroll.taxRate,
+    paymentAdvance: payroll.advance || ""
+  };
+  Object.entries(controls).forEach(([id, value]) => {
+    const element = document.querySelector(`#${id}`);
+    if (element) element.value = value;
+  });
+  const payment = getPaymentCalculation();
+  const periodName = monthNames[now.getMonth()];
+  document.querySelector("#paymentPeriodLabel").textContent = payroll.periodMode === "forecast" ? `${periodName} · прогноз` : `${periodName} · факт`;
+  document.querySelector("#paymentNetLabel").textContent = payroll.periodMode === "forecast" ? "Ожидаемо на руки" : "На руки за период";
+  document.querySelector("#paymentNet").textContent = formatMoney(payment.net);
+  document.querySelector("#paymentHoursText").textContent =
+    `По графику: ${formatNumber(payment.stats.hours)} ч · день ${formatNumber(payment.stats.dayHours)} ч · ночь ${formatNumber(payment.stats.nightHours)} ч`;
+  document.querySelector("#paymentBase").textContent = formatMoney(payment.base);
+  document.querySelector("#paymentExtras").textContent = formatMoney(payment.extras);
+  document.querySelector("#paymentGross").textContent = formatMoney(payment.gross);
+  document.querySelector("#paymentDeductions").textContent = `−${formatMoney(payment.deductions)}`;
+  const extras = [
+    payment.overtime ? `сверхурочные ${formatMoney(payment.overtime)}` : "",
+    payment.night ? `ночные ${formatMoney(payment.night)}` : "",
+    payment.holiday ? `выходные/праздники ${formatMoney(payment.holiday)}` : ""
+  ].filter(Boolean);
+  document.querySelector("#paymentNote").textContent =
+    `Норма ${formatNumber(payment.stats.individualNorm)} ч, сверхурочно ${formatNumber(payment.stats.overtimeHours)} ч` +
+    (extras.length ? ` · ${extras.join(" · ")}` : "") +
+    ". Это прогноз: больничные, отпускные, суточные и правила работодателя добавляются отдельно.";
+}
+
+function updatePayrollFromControls() {
+  const stringFields = {
+    scheme: "paymentScheme",
+    periodMode: "paymentPeriodMode",
+    currencySymbol: "paymentCurrencySymbol"
+  };
+  Object.entries(stringFields).forEach(([key, id]) => {
+    const element = document.querySelector(`#${id}`);
+    if (element) state.payroll[key] = key === "currencySymbol" ? (element.value.trim() || "₽") : element.value;
+  });
+  const numberFields = {
+    monthlySalary: "paymentMonthlySalary",
+    hourlyRate: "paymentHourlyRate",
+    normHours: "paymentNormHours",
+    nightPremium: "paymentNightPremium",
+    overtimeMultiplier: "paymentOvertimeMultiplier",
+    holidayMultiplier: "paymentHolidayMultiplier",
+    regionalCoefficient: "paymentRegionalCoefficient",
+    northernPercent: "paymentNorthernPercent",
+    bonus: "paymentBonus",
+    taxRate: "paymentTaxRate",
+    advance: "paymentAdvance"
+  };
+  Object.entries(numberFields).forEach(([key, id]) => {
+    const value = Number(document.querySelector(`#${id}`)?.value);
+    if (Number.isFinite(value) && value >= 0) state.payroll[key] = value;
+  });
+  state.payroll.normHours = Math.max(1, state.payroll.normHours || getPaymentNormHours());
+  state.payroll.overtimeMultiplier = Math.max(1, state.payroll.overtimeMultiplier || 1);
+  state.payroll.holidayMultiplier = Math.max(1, state.payroll.holidayMultiplier || 1);
+  state.payroll.regionalCoefficient = Math.max(0, state.payroll.regionalCoefficient || 1);
+  saveState();
+  renderPayment();
+}
+
 function applyPreferences() {
   document.body.dataset.theme = state.preferences.theme === "dark" ? "dark" : "light";
   document.querySelector('meta[name="theme-color"]')?.setAttribute(
@@ -1768,6 +2035,7 @@ function renderProfile() {
   document.querySelector("#notificationStatus").textContent = state.preferences.notificationsEnabled
     ? frequencyLabel(state.preferences.notificationFrequency)
     : "Выключены";
+  renderPayment();
 }
 
 function navigate(screen) {
@@ -2470,6 +2738,7 @@ function createBackup() {
       schedule: state.schedule,
       scheduleSettings: state.scheduleSettings,
       preferences: state.preferences,
+      payroll: state.payroll,
       taskTab: state.taskTab,
       statsPeriod: state.statsPeriod
     }
@@ -2509,6 +2778,10 @@ async function restoreBackup(file) {
     state.preferences = {
       ...defaultPreferences,
       ...(data.preferences && typeof data.preferences === "object" ? data.preferences : {})
+    };
+    state.payroll = {
+      ...defaultPayroll,
+      ...(data.payroll && typeof data.payroll === "object" ? data.payroll : {})
     };
     state.taskTab = data.taskTab || "day";
     state.statsPeriod = data.statsPeriod || "year";
@@ -2578,7 +2851,7 @@ function clearPrototypeData() {
   [
     "ritm-tasks-v2", "ritm-shifts-v2", "ritm-notes-v2", "ritm-rotation-v2",
     "ritm-schedule-v1", "ritm-schedule-settings-v1", "ritm-preferences-v1",
-    "ritm-task-tab", "ritm-stats-period", "ritm-screen"
+    "ritm-payroll-v1", "ritm-task-tab", "ritm-stats-period", "ritm-screen"
   ].forEach(key => localStorage.removeItem(key));
   location.reload();
 }
@@ -3138,6 +3411,20 @@ document.querySelector("#notificationFrequency").addEventListener("change", upda
 document.querySelector("#quietFrom").addEventListener("change", updatePreferencesFromControls);
 document.querySelector("#quietTo").addEventListener("change", updatePreferencesFromControls);
 document.querySelector("#nightShiftQuiet").addEventListener("change", updatePreferencesFromControls);
+[
+  "paymentScheme", "paymentPeriodMode", "paymentCurrencySymbol", "paymentMonthlySalary",
+  "paymentHourlyRate", "paymentNormHours", "paymentNightPremium", "paymentOvertimeMultiplier",
+  "paymentHolidayMultiplier", "paymentRegionalCoefficient", "paymentNorthernPercent", "paymentBonus",
+  "paymentTaxRate", "paymentAdvance"
+].forEach(id => {
+  const control = document.querySelector(`#${id}`);
+  if (control.tagName === "SELECT") {
+    control.addEventListener("change", updatePayrollFromControls);
+  } else {
+    control.addEventListener("input", updatePayrollFromControls);
+    control.addEventListener("change", updatePayrollFromControls);
+  }
+});
 document.querySelectorAll("[data-profile-action]").forEach(button => {
   button.addEventListener("click", () => {
     const action = button.dataset.profileAction;
