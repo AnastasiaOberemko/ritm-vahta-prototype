@@ -25,6 +25,8 @@
   --night-light: #e2e7f7;
   --cyan-light: #d9f0f6;
   --shadow: 0 14px 40px rgba(28, 91, 119, .09);
+  --toast-bg: #143447;
+  --toast-ink: #f6fcff;
 }
 
 body[data-theme="dark"] {
@@ -41,6 +43,8 @@ body[data-theme="dark"] {
   --night-light: #222c55;
   --cyan-light: #17394a;
   --shadow: 0 18px 45px rgba(0,0,0,.24);
+  --toast-bg: #08131d;
+  --toast-ink: #f3fbff;
 }
 
 * { box-sizing: border-box; }
@@ -220,7 +224,7 @@ body[data-theme="dark"] .bottom-nav { background: rgba(18,29,40,.94); border-top
 .two-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .shift-fields { display: none; }.shift-fields.visible { display: block; }
 .save-button { width: 100%; border: 0; border-radius: 14px; padding: 13px; background: var(--green); color: white; font-weight: 800; }
-.toast { position: fixed; z-index: 60; bottom: 90px; left: 50%; transform: translate(-50%, 15px); opacity: 0; visibility: hidden; background: var(--ink); color: white; border-radius: 12px; padding: 11px 15px; font-size: 11px; box-shadow: var(--shadow); transition: .25s; max-width: calc(100% - 40px); white-space: nowrap; }
+.toast { position: fixed; z-index: 60; bottom: 90px; left: 50%; transform: translate(-50%, 15px); opacity: 0; visibility: hidden; background: var(--toast-bg); color: var(--toast-ink); border: 1px solid rgba(151,211,232,.24); border-radius: 14px; padding: 11px 15px; font-size: 11px; line-height: 1.4; box-shadow: 0 12px 30px rgba(0,0,0,.24); transition: .25s; max-width: calc(100% - 40px); text-align: center; }
 .toast.show { opacity: 1; visibility: visible; transform: translate(-50%,0); }
 
 .bottom-sheet.open { touch-action: pan-y; -webkit-overflow-scrolling: touch; }
@@ -246,6 +250,7 @@ body[data-theme="dark"] .bottom-nav { background: rgba(18,29,40,.94); border-top
 .month-edit-controls { display: none; }
 .editing-month .month-edit-controls { display: block; }
 .month-editor-week, .month-editor-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
+.month-editor-grid { margin-bottom: 28px; }
 .month-editor-week { margin: 10px 0 6px; }
 .month-editor-week span { text-align: center; color: var(--muted); font-size: 9px; font-weight: 800; }
 .schedule-day { position: relative; min-height: 52px; border: 1px solid var(--line); background: #f7fbfd; border-radius: 14px; padding: 7px 5px 5px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; color: var(--ink); }
@@ -315,6 +320,17 @@ body[data-theme="dark"] .profile-panel, body[data-theme="dark"] .settings-card {
 .profile-links button:last-child { border-bottom: 0; }
 .profile-links strong { font-size: 12px; }
 .profile-links span { color: var(--muted); font-size: 9px; text-align: right; }
+.profile-tool-copy { margin-top: 14px; color: var(--muted); font-size: 11px; line-height: 1.55; }
+.profile-tool-card { margin-top: 14px; padding: 14px; border: 1px solid var(--line); border-radius: 17px; background: var(--surface); }
+.profile-tool-card strong { display: block; font-size: 13px; }
+.profile-tool-card p { margin-top: 5px; color: var(--muted); font-size: 10px; line-height: 1.5; }
+.profile-tool-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 14px; }
+.profile-tool-actions .save-button { width: auto; padding: 11px 13px; font-size: 11px; }
+.profile-tool-actions .outline-button { border-color: var(--line); background: var(--surface-strong); color: var(--ink); }
+.profile-tool-actions .danger-button { border: 1px solid #df8b9b; background: #fff0f3; color: #a0334a; border-radius: 12px; padding: 10px 12px; font-size: 11px; font-weight: 800; }
+.backup-file-picker { display: inline-flex; align-items: center; border: 1px solid var(--line); background: var(--surface-strong); color: var(--ink); border-radius: 12px; padding: 10px 12px; font-size: 11px; font-weight: 800; cursor: pointer; }
+.backup-file-picker input { display: none; }
+body[data-theme="dark"] .profile-tool-actions .danger-button { background: #422331; border-color: #815061; color: #ffdce3; }
 
 .planner-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 13px; padding: 11px 13px; background: rgba(255,255,255,.48); border: 1px solid rgba(255,255,255,.86); border-radius: 15px; }
 .planner-toolbar div { display: flex; flex-direction: column; }
@@ -958,6 +974,15 @@ body[data-theme="dark"] .schedule-import-card { background: rgba(73,189,226,.08)
     </article>
   </section>
 
+  <section class="bottom-sheet compact-sheet" id="profileToolsSheet" aria-hidden="true">
+    <div class="sheet-handle"></div>
+    <div class="sheet-heading">
+      <div><p class="eyebrow">ПРОФИЛЬ</p><h2 id="profileToolTitle">Полезный раздел</h2></div>
+      <button class="close-sheet" type="button" data-close-profile-tools>×</button>
+    </div>
+    <div id="profileToolsContent"></div>
+  </section>
+
   <div class="toast" id="toast" role="status"></div>
   <script>
 const DAY_MS = 86_400_000;
@@ -1129,7 +1154,7 @@ const productionCalendar = {
 
 const allSheets = [
   "addSheet", "formSheet", "rotationSheet", "taskMenuSheet",
-  "weekPlannerSheet", "duplicateTaskSheet", "dayInfoSheet", "profileSheet"
+  "weekPlannerSheet", "duplicateTaskSheet", "dayInfoSheet", "profileSheet", "profileToolsSheet"
 ].map(id => document.querySelector(`#${id}`));
 const backdrop = document.querySelector("#sheetBackdrop");
 let toastTimer;
@@ -2382,6 +2407,132 @@ function openProfile() {
   navigate("profile");
 }
 
+function createBackup() {
+  return {
+    app: "Ритм — планировщик вахты",
+    version: 1,
+    exportedAt: new Date().toISOString(),
+    data: {
+      tasks: state.tasks,
+      shifts: state.shifts,
+      notes: state.notes,
+      rotation: state.rotation,
+      schedule: state.schedule,
+      scheduleSettings: state.scheduleSettings,
+      preferences: state.preferences,
+      taskTab: state.taskTab,
+      statsPeriod: state.statsPeriod
+    }
+  };
+}
+
+function downloadBackup() {
+  const blob = new Blob([JSON.stringify(createBackup(), null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = `ritm-backup-${dateKey(new Date())}.json`;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 500);
+  showToast("Резервная копия сохранена в папку «Загрузки»");
+}
+
+async function restoreBackup(file) {
+  if (!file) return;
+  try {
+    const backup = JSON.parse(await file.text());
+    const data = backup?.data;
+    if (!data || !Array.isArray(data.tasks) || !data.schedule || typeof data.schedule !== "object") {
+      throw new Error("invalid backup");
+    }
+    state.tasks = data.tasks;
+    state.shifts = Array.isArray(data.shifts) ? data.shifts : [];
+    state.notes = Array.isArray(data.notes) ? data.notes : [];
+    state.rotation = data.rotation && typeof data.rotation === "object" ? data.rotation : structuredClone(defaultRotation);
+    state.schedule = data.schedule;
+    state.scheduleSettings = {
+      ...defaultScheduleSettings,
+      ...(data.scheduleSettings && typeof data.scheduleSettings === "object" ? data.scheduleSettings : {})
+    };
+    state.preferences = {
+      ...defaultPreferences,
+      ...(data.preferences && typeof data.preferences === "object" ? data.preferences : {})
+    };
+    state.taskTab = data.taskTab || "day";
+    state.statsPeriod = data.statsPeriod || "year";
+    saveState();
+    renderAll();
+    closeSheets();
+    navigate("profile");
+    showToast("Копия восстановлена");
+  } catch {
+    const status = document.querySelector("#backupRestoreStatus");
+    if (status) status.textContent = "Не удалось восстановить: выберите файл резервной копии «Ритм» в формате JSON.";
+    showToast("Файл резервной копии не распознан");
+  }
+}
+
+function renderProfileTool(kind) {
+  const title = document.querySelector("#profileToolTitle");
+  const content = document.querySelector("#profileToolsContent");
+  if (kind === "backup") {
+    title.textContent = "Резервная копия";
+    content.innerHTML = `
+      <p class="profile-tool-copy">Сохраните график, задачи, заметки и настройки в один файл. Его можно открыть на другом телефоне через «Восстановить».</p>
+      <article class="profile-tool-card">
+        <strong>Сохранить копию</strong>
+        <p>Файл в формате JSON попадёт в загрузки устройства.</p>
+        <div class="profile-tool-actions"><button class="save-button" type="button" data-profile-tool-action="export">Сохранить файл</button></div>
+      </article>
+      <article class="profile-tool-card">
+        <strong>Восстановить копию</strong>
+        <p>Текущие данные будут заменены данными из выбранного файла.</p>
+        <div class="profile-tool-actions"><label class="backup-file-picker">Выбрать файл<input type="file" id="profileBackupInput" accept="application/json,.json"></label></div>
+        <p id="backupRestoreStatus"></p>
+      </article>`;
+  }
+  if (kind === "privacy") {
+    title.textContent = "Приватность";
+    content.innerHTML = `
+      <p class="profile-tool-copy">В этой версии данные не отправляются на сервер: график, задачи и настройки хранятся только в браузере этого устройства.</p>
+      <article class="profile-tool-card">
+        <strong>Перед сменой телефона</strong>
+        <p>Сначала создайте резервную копию, затем восстановите её на новом устройстве. Так график и планы не потеряются.</p>
+      </article>
+      <article class="profile-tool-card">
+        <strong>Очистить данные прототипа</strong>
+        <p>Удалит все локальные задачи, смены, заметки и настройки только с этого устройства.</p>
+        <div class="profile-tool-actions"><button class="danger-button" type="button" data-profile-tool-action="confirm-clear">Очистить данные</button></div>
+      </article>`;
+  }
+  openSheet(document.querySelector("#profileToolsSheet"));
+}
+
+function requestClearPrototypeData() {
+  const content = document.querySelector("#profileToolsContent");
+  content.innerHTML = `
+    <p class="profile-tool-copy">Это действие нельзя отменить. Если есть нужные планы или график — сначала сохраните резервную копию.</p>
+    <article class="profile-tool-card">
+      <strong>Подтвердите очистку</strong>
+      <p>Будут удалены все данные «Ритма», которые сохранены в этом браузере.</p>
+      <div class="profile-tool-actions">
+        <button class="danger-button" type="button" data-profile-tool-action="clear">Да, очистить всё</button>
+        <button class="outline-button" type="button" data-profile-tool-action="cancel-clear">Отмена</button>
+      </div>
+    </article>`;
+}
+
+function clearPrototypeData() {
+  [
+    "ritm-tasks-v2", "ritm-shifts-v2", "ritm-notes-v2", "ritm-rotation-v2",
+    "ritm-schedule-v1", "ritm-schedule-settings-v1", "ritm-preferences-v1",
+    "ritm-task-tab", "ritm-stats-period", "ritm-screen"
+  ].forEach(key => localStorage.removeItem(key));
+  location.reload();
+}
+
 function readFileAsDataUrl(file) {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
@@ -2719,7 +2870,7 @@ document.querySelectorAll("[data-add-type]").forEach(button => {
   button.addEventListener("click", () => openForm(button.dataset.addType));
 });
 
-document.querySelectorAll("[data-close-sheet], [data-close-rotation], [data-close-week-planner], [data-close-duplicate], [data-close-day-info], [data-close-profile]")
+document.querySelectorAll("[data-close-sheet], [data-close-rotation], [data-close-week-planner], [data-close-duplicate], [data-close-day-info], [data-close-profile], [data-close-profile-tools]")
   .forEach(button => button.addEventListener("click", closeSheets));
 document.querySelectorAll("[data-close-task-menu]").forEach(button => {
   button.addEventListener("click", closeTaskMenuAndMaybeReturn);
@@ -2939,13 +3090,25 @@ document.querySelector("#quietTo").addEventListener("change", updatePreferencesF
 document.querySelector("#nightShiftQuiet").addEventListener("change", updatePreferencesFromControls);
 document.querySelectorAll("[data-profile-action]").forEach(button => {
   button.addEventListener("click", () => {
-    const messages = {
-      backup: "Экспорт данных добавим следующим шагом",
-      norms: "Нормы часов уже учитываются в разделе «Часы»",
-      privacy: "Данные прототипа хранятся локально в браузере"
-    };
-    showToast(messages[button.dataset.profileAction]);
+    const action = button.dataset.profileAction;
+    if (action === "norms") {
+      closeSheets();
+      navigate("stats");
+      showToast("Открыл учёт нормы, плана и факта");
+      return;
+    }
+    renderProfileTool(action);
   });
+});
+document.querySelector("#profileToolsContent").addEventListener("click", event => {
+  const action = event.target.closest("[data-profile-tool-action]")?.dataset.profileToolAction;
+  if (action === "export") downloadBackup();
+  if (action === "confirm-clear") requestClearPrototypeData();
+  if (action === "cancel-clear") renderProfileTool("privacy");
+  if (action === "clear") clearPrototypeData();
+});
+document.querySelector("#profileToolsContent").addEventListener("change", event => {
+  if (event.target.matches("#profileBackupInput")) restoreBackup(event.target.files?.[0]);
 });
 document.querySelector("#schedulePhotoInput").addEventListener("change", event => {
   handleSchedulePhoto(event.target.files?.[0]);
