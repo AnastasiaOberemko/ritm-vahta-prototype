@@ -182,6 +182,10 @@ body[data-theme="dark"] .empty-state { background: rgba(255,255,255,.06); border
 .simple-list-row small { color: var(--muted); }
 .stats-title { margin-bottom: 14px; }.stats-title .eyebrow { margin-bottom: 3px; }
 .period-switch { grid-template-columns: repeat(3, 1fr); margin-bottom: 14px; }
+.stats-month-nav { display: grid; grid-template-columns: 38px 1fr 38px; align-items: center; gap: 7px; margin: -4px 0 14px; padding: 5px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+.stats-month-nav[hidden] { display: none; }
+.stats-month-nav button { width: 34px; height: 34px; justify-self: center; border: 0; border-radius: 10px; background: var(--green-light); color: var(--green); font-size: 24px; line-height: 1; }
+.stats-month-nav strong { text-align: center; font-size: 11px; letter-spacing: .04em; }
 .hours-card { padding: 20px; background: var(--surface); border-radius: 22px; display: flex; align-items: center; gap: 23px; box-shadow: var(--shadow); }
 .hours-ring { width: 142px; height: 142px; background: conic-gradient(var(--green) calc(var(--progress) * 1%), #dfeaf0 0); position: relative; }
 .hours-ring:before { width: 116px; height: 116px; background: var(--surface); }
@@ -228,7 +232,9 @@ body[data-theme="dark"] .bottom-nav { background: rgba(18,29,40,.94); border-top
 .input-label { display: flex; flex-direction: column; gap: 6px; font-size: 9px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: .07em; margin-bottom: 12px; }
 .input-label input, .input-label select { width: 100%; border: 1px solid var(--line); background: var(--control-bg); border-radius: 13px; padding: 12px; outline: none; color: var(--ink); text-transform: none; letter-spacing: 0; font-size: 12px; }
 .input-label input:focus, .input-label select:focus { border-color: var(--green); box-shadow: 0 0 0 3px var(--green-light); }
-.two-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.two-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.two-fields > * { min-width: 0; }
+.two-fields .input-label input { min-width: 0; }
 .shift-fields { display: none; }.shift-fields.visible { display: block; }
 .save-button { width: 100%; border: 0; border-radius: 14px; padding: 13px; background: var(--green); color: white; font-weight: 800; }
 .toast { position: fixed; z-index: 60; bottom: 90px; left: 50%; transform: translate(-50%, 15px); opacity: 0; visibility: hidden; background: var(--toast-bg); color: var(--toast-ink); border: 1px solid rgba(151,211,232,.24); border-radius: 14px; padding: 11px 15px; font-size: 11px; line-height: 1.4; box-shadow: 0 12px 30px rgba(0,0,0,.24); transition: .25s; max-width: calc(100% - 40px); text-align: center; }
@@ -403,6 +409,15 @@ body[data-theme="dark"] .day-comment { background: #472b3c; color: #ffdbe6; }
 body[data-theme="dark"] .auto-schedule-note { color: #c7e7f1; }
 body[data-theme="dark"] .auto-schedule-note > span { background: #224052; }
 body[data-theme="dark"] .week-mini-task.removing { background: #4a2a34; }
+body[data-theme="dark"] .segmented,
+body[data-theme="dark"] .period-switch { background: #0d1d2a; border: 1px solid #2d4a5e; }
+body[data-theme="dark"] .segmented button,
+body[data-theme="dark"] .period-switch button { color: #c8dce7; }
+body[data-theme="dark"] .segmented button.active,
+body[data-theme="dark"] .period-switch button.active { background: #2a4b60; color: #ffffff; box-shadow: 0 2px 9px rgba(0,0,0,.28); }
+body[data-theme="dark"] .stats-month-nav { background: #132635; border-color: #315267; }
+body[data-theme="dark"] .stats-month-nav strong { color: #eaf7fc; }
+body[data-theme="dark"] .stats-month-nav button { background: #21465a; color: #91def3; }
 
 .planner-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 13px; padding: 11px 13px; background: rgba(255,255,255,.48); border: 1px solid rgba(255,255,255,.86); border-radius: 15px; }
 .planner-toolbar div { display: flex; flex-direction: column; }
@@ -502,6 +517,8 @@ body[data-theme="dark"] .schedule-import-card { background: rgba(73,189,226,.08)
 #schedulePhotoPreview { width: 100%; max-height: 190px; object-fit: contain; margin-top: 10px; border-radius: 14px; background: rgba(255,255,255,.5); border: 1px solid var(--line); }
 .import-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-items: center; }
 .import-actions .ghost-button { margin: 10px 0; }
+.editing-month #monthEditorGrid { touch-action: none; user-select: none; -webkit-user-select: none; }
+.editing-month #monthEditorGrid .schedule-day { touch-action: none; }
 
 @media (min-width: 620px) {
   .screen { padding-left: 36px; padding-right: 36px; }
@@ -518,6 +535,11 @@ body[data-theme="dark"] .schedule-import-card { background: rgba(73,189,226,.08)
   .hours-ring { width: 125px; height: 125px; }
   .hours-ring:before { width: 101px; height: 101px; }
   .months-grid { gap: 6px; }
+}
+
+@media (max-width: 390px) {
+  #manualScheduleFields { grid-template-columns: 1fr; }
+  .profile-quiet-fields { grid-template-columns: 1fr; }
 }
 
 </style>
@@ -665,6 +687,11 @@ body[data-theme="dark"] .schedule-import-card { background: rgba(73,189,226,.08)
         <div class="period-switch">
           <button data-stats-period="month">Месяц</button><button data-stats-period="quarter">Квартал</button><button class="active" data-stats-period="year">Год</button>
         </div>
+        <div class="stats-month-nav" id="statsMonthNav" hidden>
+          <button type="button" id="statsPrevMonth" aria-label="Предыдущий месяц">‹</button>
+          <strong id="statsMonthLabel">Июль 2026</strong>
+          <button type="button" id="statsNextMonth" aria-label="Следующий месяц">›</button>
+        </div>
 
         <article class="hours-card">
           <div class="hours-ring" id="hoursRing" style="--progress: 83">
@@ -759,7 +786,7 @@ body[data-theme="dark"] .schedule-import-card { background: rgba(73,189,226,.08)
               <option value="focus">Активно в рабочие окна</option>
             </select>
           </div>
-          <div class="two-fields">
+          <div class="two-fields profile-quiet-fields">
             <label class="input-label">Тихий режим с<input type="time" id="quietFrom" value="22:00"></label>
             <label class="input-label">Тихий режим до<input type="time" id="quietTo" value="08:00"></label>
           </div>
@@ -840,7 +867,7 @@ body[data-theme="dark"] .schedule-import-card { background: rgba(73,189,226,.08)
             <label class="input-label">Сверхурочные, коэф.
               <input type="number" inputmode="decimal" min="1" step="0.1" id="paymentOvertimeMultiplier">
             </label>
-            <label class="input-label">Выходные/праздники, коэф.
+            <label class="input-label">Официальные праздники, коэф.
               <input type="number" inputmode="decimal" min="1" step="0.1" id="paymentHolidayMultiplier">
             </label>
             <label class="input-label">Районный коэфф., %
@@ -1056,7 +1083,7 @@ body[data-theme="dark"] .schedule-import-card { background: rgba(73,189,226,.08)
         <label class="input-label">Часов в смене
           <input type="number" inputmode="decimal" min="0" max="24" step="0.5" id="defaultShiftHours" value="12" placeholder="Например, 11 или 7">
         </label>
-        <p class="editor-help">Чтобы изменить часы в уже отмеченной смене: выберите тип смены, впишите новые часы и коснитесь нужной даты. Больничный на смене уменьшит норму на часы этой смены, а на межвахте — на 0 часов.</p>
+        <p class="editor-help">Выберите тип и проведите пальцем по нескольким датам — дни заполнятся подряд. Чтобы изменить часы в сменах, укажите число часов перед проведением. Больничный на смене уменьшит норму на часы этой смены, а на межвахте — на 0 часов.</p>
 
         <article class="schedule-import-card">
           <div>
@@ -1297,6 +1324,10 @@ const state = {
   screen: localStorage.getItem("ritm-screen") || "today",
   taskTab: localStorage.getItem("ritm-task-tab") || "day",
   statsPeriod: localStorage.getItem("ritm-stats-period") || "year",
+  statsMonth: (() => {
+    const value = Number(localStorage.getItem("ritm-stats-month"));
+    return Number.isInteger(value) && value >= 0 && value <= 11 ? value : now.getMonth();
+  })(),
   tasks: loadJson("ritm-tasks-v2", defaultTasks),
   shifts: loadJson("ritm-shifts-v2", defaultShifts),
   notes: loadJson("ritm-notes-v2", []),
@@ -1314,7 +1345,9 @@ const state = {
   suppressTimelineClick: false,
   returnToWeekPlanner: false,
   scheduleImportBackup: null,
-  schedulePhotoDataUrl: ""
+  schedulePhotoDataUrl: "",
+  schedulePaint: null,
+  scheduleSkipClick: false
 };
 
 const pageMeta = {
@@ -1392,6 +1425,7 @@ function saveState() {
   localStorage.setItem("ritm-payroll-v1", JSON.stringify(state.payroll));
   localStorage.setItem("ritm-task-tab", state.taskTab);
   localStorage.setItem("ritm-stats-period", state.statsPeriod);
+  localStorage.setItem("ritm-stats-month", String(state.statsMonth));
 }
 
 function dateKey(date) {
@@ -1823,6 +1857,11 @@ function renderTaskView() {
 
   document.querySelector("#taskPeriodLabel").textContent = labelMap[state.taskTab];
   document.querySelector("#taskPeriodCount").textContent = `${tasks.length} ${pluralTasks(tasks.length)}`;
+  document.querySelector("#openWeekPlanner").textContent = {
+    day: "Настроить день",
+    week: "Настроить неделю",
+    month: "Настроить месяц"
+  }[state.taskTab];
   toolbar.classList.toggle("week-active", state.taskTab === "week");
   document.querySelectorAll("[data-task-tab]").forEach(button => {
     button.classList.toggle("active", button.dataset.taskTab === state.taskTab);
@@ -1966,9 +2005,9 @@ function ensurePayrollMonthlyData() {
   state.payroll.previousWorkedHours = null;
 }
 
-function isWeekendOrHoliday(date) {
+function isPaidHoliday(date) {
   const calendar = productionCalendar[date.getFullYear()];
-  return date.getDay() === 0 || date.getDay() === 6 || Boolean(calendar?.holidays.has(dateKey(date)));
+  return Boolean(calendar?.holidays.has(dateKey(date)));
 }
 
 function getPaymentPeriodStats(date = getPaymentCalculationDate(), periodMode = state.payroll.periodMode) {
@@ -1996,7 +2035,7 @@ function getPaymentPeriodStats(date = getPaymentCalculationDate(), periodMode = 
       result.dayHours += hours / 2;
       result.nightHours += hours / 2;
     }
-    if (isWeekendOrHoliday(date)) result.holidayHours += hours;
+    if (isPaidHoliday(date)) result.holidayHours += hours;
   }
   const individualNorm = Math.max(1, getPaymentNormHours(date) - result.leaveHours);
   result.individualNorm = individualNorm;
@@ -2057,9 +2096,9 @@ function getPaymentCalculation() {
   const harmful = base * Math.max(0, Number(payroll.harmfulPercent) || 0) / 100;
   const shiftExtras = overtime + night + holiday;
   const beforeCoefficients = base + shiftExtras + monthlyPremium + bonus + harmful;
-  const regional = 1 + Math.max(0, Number(payroll.regionalPercent) || 0) / 100;
-  const northern = 1 + Math.max(0, Number(payroll.northernPercent) || 0) / 100;
-  const gross = beforeCoefficients * regional * northern;
+  const regional = Math.max(0, Number(payroll.regionalPercent) || 0) / 100;
+  const northern = Math.max(0, Number(payroll.northernPercent) || 0) / 100;
+  const gross = beforeCoefficients * (1 + regional + northern);
   const tax = gross * Math.max(0, Number(payroll.taxRate) || 0) / 100;
   const advance = Math.max(0, Number(payroll.advance) || 0);
   return {
@@ -2129,6 +2168,9 @@ function renderPayment() {
     `Норма ${formatNumber(payment.stats.individualNorm)} ч, сверхурочно ${formatNumber(payment.stats.overtimeHours)} ч` +
     (Number(payroll.monthlyPremiumPercent) > 0
       ? ` · прошлый месяц: ${formatNumber(payment.previousWorkedHours)} ч, база ${formatMoney(payment.previousBase)}`
+      : "") +
+    (Number(payroll.regionalPercent) || Number(payroll.northernPercent)
+      ? ` · коэффициенты: районный +${formatNumber(payroll.regionalPercent)}% и северный +${formatNumber(payroll.northernPercent)}% начисляются отдельно`
       : "") +
     (extras.length ? ` · ${extras.join(" · ")}` : "") +
     ". Это прогноз: больничные, отпускные, суточные и правила работодателя добавляются отдельно.";
@@ -2628,7 +2670,7 @@ function clearHomeAfterDeparture(key) {
   }
 }
 
-function applyScheduleBrush(key) {
+function applyScheduleBrush(key, options = {}) {
   const brush = state.scheduleBrush;
   const current = getScheduleDay(parseDate(key));
   if (brush === "clear") {
@@ -2652,9 +2694,54 @@ function applyScheduleBrush(key) {
     if (brush === "arrival") clearHomeBeforeArrival(key);
     if (brush === "departure") clearHomeAfterDeparture(key);
   }
+  if (!options.deferRender) {
+    saveState();
+    renderAll();
+    renderMonthEditor();
+  }
+}
+
+function paintScheduleDate(key) {
+  const paint = state.schedulePaint;
+  if (!paint || paint.lastKey === key) return;
+  paint.lastKey = key;
+  paint.changed = true;
+  applyScheduleBrush(key, { deferRender: true });
+}
+
+function scheduleDateAtPointer(event) {
+  const pointed = document.elementFromPoint(event.clientX, event.clientY);
+  return pointed?.closest("[data-schedule-date]") || event.target.closest?.("[data-schedule-date]");
+}
+
+function beginSchedulePaint(event) {
+  if (!state.monthEditMode) return;
+  const day = scheduleDateAtPointer(event);
+  if (!day) return;
+  event.preventDefault();
+  state.schedulePaint = { pointerId: event.pointerId, lastKey: null, changed: false };
+  event.currentTarget.setPointerCapture?.(event.pointerId);
+  paintScheduleDate(day.dataset.scheduleDate);
+}
+
+function moveSchedulePaint(event) {
+  const paint = state.schedulePaint;
+  if (!paint || paint.pointerId !== event.pointerId) return;
+  event.preventDefault();
+  const day = scheduleDateAtPointer(event);
+  if (day) paintScheduleDate(day.dataset.scheduleDate);
+}
+
+function finishSchedulePaint(event) {
+  const paint = state.schedulePaint;
+  if (!paint || (event?.pointerId !== undefined && paint.pointerId !== event.pointerId)) return;
+  state.schedulePaint = null;
+  if (!paint.changed) return;
+  state.scheduleSkipClick = true;
   saveState();
   renderAll();
   renderMonthEditor();
+  setTimeout(() => { state.scheduleSkipClick = false; }, 0);
 }
 
 function fillMonthFromCycle() {
@@ -2737,7 +2824,7 @@ function getMonthHourStats(month) {
 }
 
 function getStatsData(period) {
-  const month = now.getMonth();
+  const month = state.statsMonth;
   if (period === "month") {
     const data = getMonthHourStats(month);
     const weeks = [];
@@ -2798,6 +2885,8 @@ function renderStats() {
   document.querySelectorAll("[data-stats-period]").forEach(button => {
     button.classList.toggle("active", button.dataset.statsPeriod === state.statsPeriod);
   });
+  document.querySelector("#statsMonthNav").hidden = state.statsPeriod !== "month";
+  document.querySelector("#statsMonthLabel").textContent = `${monthNames[state.statsMonth]} ${CURRENT_YEAR}`;
   document.querySelector("#actualHours").textContent = formatNumber(data.actual);
   document.querySelector("#normHours").textContent = `${formatNumber(data.norm)} ч`;
   document.querySelector("#planHours").textContent = `${formatNumber(data.plan)} ч`;
@@ -2815,6 +2904,12 @@ function renderStats() {
   document.querySelector("#nightShiftCount").textContent = `${formatNumber(data.night)} смен`;
   document.querySelector("#nightShiftHours").textContent = `${formatNumber(data.nightHours || 0)} часов`;
   renderChart(data);
+}
+
+function changeStatsMonth(direction) {
+  state.statsMonth = (state.statsMonth + direction + 12) % 12;
+  saveState();
+  renderStats();
 }
 
 function renderChart(data) {
@@ -2921,7 +3016,8 @@ function createBackup() {
       preferences: state.preferences,
       payroll: state.payroll,
       taskTab: state.taskTab,
-      statsPeriod: state.statsPeriod
+      statsPeriod: state.statsPeriod,
+      statsMonth: state.statsMonth
     }
   };
 }
@@ -2966,6 +3062,9 @@ async function restoreBackup(file) {
     };
     state.taskTab = data.taskTab || "day";
     state.statsPeriod = data.statsPeriod || "year";
+    state.statsMonth = Number.isInteger(Number(data.statsMonth)) && Number(data.statsMonth) >= 0 && Number(data.statsMonth) <= 11
+      ? Number(data.statsMonth)
+      : now.getMonth();
     saveState();
     renderAll();
     closeSheets();
@@ -3086,25 +3185,69 @@ function classifyScheduleColor(r, g, b) {
   return "home";
 }
 
-function sampleCellType(context, image, x, y) {
-  const points = [
-    [x, y],
-    [x - image.width * 0.006, y],
-    [x + image.width * 0.006, y],
-    [x, y - image.height * 0.006],
-    [x, y + image.height * 0.006]
+function sampleCellType(context, width, height, x, y, cellWidth, cellHeight) {
+  const offsets = [
+    [-0.18, -0.18], [0, -0.18], [0.18, -0.18],
+    [-0.18, 0], [0.18, 0],
+    [-0.18, 0.18], [0, 0.18], [0.18, 0.18]
   ];
-  const totals = points.reduce((acc, [px, py]) => {
+  const votes = offsets.map(([offsetX, offsetY]) => {
     const data = context.getImageData(
-      Math.max(0, Math.min(image.width - 1, Math.round(px))),
-      Math.max(0, Math.min(image.height - 1, Math.round(py))),
+      Math.max(0, Math.min(width - 1, Math.round(x + cellWidth * offsetX))),
+      Math.max(0, Math.min(height - 1, Math.round(y + cellHeight * offsetY))),
       1,
       1
     ).data;
-    acc.r += data[0]; acc.g += data[1]; acc.b += data[2];
-    return acc;
-  }, { r: 0, g: 0, b: 0 });
-  return classifyScheduleColor(totals.r / points.length, totals.g / points.length, totals.b / points.length);
+    return classifyScheduleColor(data[0], data[1], data[2]);
+  }).filter(type => type !== "home");
+  if (!votes.length) return "home";
+  return votes.sort((a, b) => votes.filter(type => type === b).length - votes.filter(type => type === a).length)[0];
+}
+
+function createScheduleAnalysisCanvas(image, rotation = 0) {
+  const quarterTurn = rotation === 90 || rotation === 270;
+  const canvas = document.createElement("canvas");
+  canvas.width = quarterTurn ? image.height : image.width;
+  canvas.height = quarterTurn ? image.width : image.height;
+  const context = canvas.getContext("2d", { willReadFrequently: true });
+  if (rotation === 90) {
+    context.translate(canvas.width, 0);
+    context.rotate(Math.PI / 2);
+  } else if (rotation === 270) {
+    context.translate(0, canvas.height);
+    context.rotate(-Math.PI / 2);
+  }
+  context.drawImage(image, 0, 0);
+  return { canvas, context };
+}
+
+function detectColoredBounds(context, width, height) {
+  const step = Math.max(8, Math.round(Math.min(width, height) / 100));
+  let minX = width;
+  let maxX = 0;
+  let minY = height;
+  let maxY = 0;
+  let count = 0;
+  for (let y = 0; y < height; y += step) {
+    for (let x = 0; x < width; x += step) {
+      const pixel = context.getImageData(x, y, 1, 1).data;
+      if (classifyScheduleColor(pixel[0], pixel[1], pixel[2]) === "home") continue;
+      minX = Math.min(minX, x);
+      maxX = Math.max(maxX, x);
+      minY = Math.min(minY, y);
+      maxY = Math.max(maxY, y);
+      count += 1;
+    }
+  }
+  if (count < 8 || maxX - minX < width * 0.25 || maxY - minY < height * 0.2) return null;
+  const horizontalPadding = width * 0.06;
+  const verticalPadding = height * 0.08;
+  return {
+    left: Math.max(0, (minX - horizontalPadding) / width),
+    right: Math.min(1, (maxX + horizontalPadding) / width),
+    top: Math.max(0, (minY - verticalPadding) / height),
+    bottom: Math.min(1, (maxY + verticalPadding) / height)
+  };
 }
 
 function analyzeImageMonthGrid(image) {
@@ -3112,31 +3255,40 @@ function analyzeImageMonthGrid(image) {
   const count = new Date(CURRENT_YEAR, month + 1, 0).getDate();
   const offset = (new Date(CURRENT_YEAR, month, 1).getDay() + 6) % 7;
   const rows = Math.ceil((offset + count) / 7);
-  const canvas = document.createElement("canvas");
-  canvas.width = image.width;
-  canvas.height = image.height;
-  const context = canvas.getContext("2d", { willReadFrequently: true });
-  context.drawImage(image, 0, 0);
-
-  const attempts = [0, 0.08, 0.13, 0.18, 0.24].map(topRatio => {
-    const top = image.height * topRatio;
-    const gridHeight = image.height - top;
+  const rotations = image.height > image.width * 1.12 ? [0, 90, 270] : [0];
+  const attempts = rotations.flatMap(rotation => {
+    const { canvas, context } = createScheduleAnalysisCanvas(image, rotation);
+    const coloredBounds = detectColoredBounds(context, canvas.width, canvas.height);
+    const crops = [
+      ...[0, 0.07, 0.13, 0.2, 0.28, 0.35].map(top => ({ left: 0, right: 1, top, bottom: 1 })),
+      ...[0.04, 0.08, 0.12].flatMap(side => [0.05, 0.12, 0.2, 0.28].map(top => ({ left: side, right: 1 - side, top, bottom: 0.96 })))
+    ];
+    if (coloredBounds) crops.push(coloredBounds);
+    return crops.map(crop => {
+    const left = canvas.width * crop.left;
+    const top = canvas.height * crop.top;
+    const gridWidth = canvas.width * (crop.right - crop.left);
+    const gridHeight = canvas.height * (crop.bottom - crop.top);
     const result = {};
     let marked = 0;
     for (let day = 1; day <= count; day += 1) {
       const index = offset + day - 1;
       const row = Math.floor(index / 7);
       const col = index % 7;
-      const x = (col + 0.5) * image.width / 7;
+      const cellWidth = gridWidth / 7;
+      const cellHeight = gridHeight / rows;
+      const x = left + (col + 0.5) * cellWidth;
       const y = top + (row + 0.55) * gridHeight / rows;
-      const type = sampleCellType(context, image, x, y);
+      const type = sampleCellType(context, canvas.width, canvas.height, x, y, cellWidth, cellHeight);
       if (type !== "home") marked += 1;
       result[dateKey(new Date(CURRENT_YEAR, month, day, 12))] = type;
     }
-    return { topRatio, result, marked };
+    const score = marked > 0 && marked < count ? marked : 0;
+    return { rotation, crop, result, marked, score };
+    });
   });
 
-  return attempts.sort((a, b) => b.marked - a.marked)[0];
+  return attempts.sort((a, b) => b.score - a.score || b.marked - a.marked)[0];
 }
 
 async function handleSchedulePhoto(file) {
@@ -3160,9 +3312,9 @@ async function importScheduleFromPhoto() {
   try {
     const image = await loadImage(state.schedulePhotoDataUrl);
     const analysis = analyzeImageMonthGrid(image);
-    if (!analysis || analysis.marked === 0) {
+    if (!analysis || analysis.score === 0) {
       document.querySelector("#scheduleImportStatus").textContent =
-        "Не удалось уверенно распознать цвета. Попробуйте обрезать фото так, чтобы осталась только сетка месяца.";
+        "Не удалось уверенно найти цветную сетку. Попробуйте обрезать фото до одного месяца или повернуть скриншот горизонтально.";
       showToast("Фото не распознано");
       return;
     }
@@ -3193,7 +3345,7 @@ async function importScheduleFromPhoto() {
     renderMonthEditor();
     document.querySelector("#undoScheduleImport").hidden = false;
     document.querySelector("#scheduleImportStatus").textContent =
-      `Черновик готов: распознано ${analysis.marked} отмеченных дней. Если сетка съехала — нажмите “Отменить импорт”.`;
+      `Черновик готов: распознано ${analysis.marked} отмеченных дней${analysis.rotation ? ` (фото повернуто на ${analysis.rotation}°)` : ""}. Если сетка съехала — нажмите “Отменить импорт”.`;
     showToast("График заполнен черновиком с фото");
   } catch {
     showToast("Не удалось разобрать фото");
@@ -3214,6 +3366,7 @@ function undoScheduleImport() {
 
 let todayDrag = null;
 let weekTaskPress = null;
+let statsSwipeStart = null;
 
 function todayTaskOrder() {
   return state.tasks
@@ -3461,16 +3614,19 @@ document.querySelectorAll("[data-task-tab]").forEach(button => {
     state.taskTab = button.dataset.taskTab;
     saveState();
     renderTaskView();
-    if (state.taskTab === "week") {
-      renderWeekPlanner();
-      openSheet(document.querySelector("#weekPlannerSheet"));
-    }
   });
 });
 
 document.querySelector("#openWeekPlanner").addEventListener("click", () => {
-  renderWeekPlanner();
-  openSheet(document.querySelector("#weekPlannerSheet"));
+  if (state.taskTab === "week") {
+    renderWeekPlanner();
+    openSheet(document.querySelector("#weekPlannerSheet"));
+    return;
+  }
+  const date = state.taskTab === "month"
+    ? dateKey(new Date(CURRENT_YEAR, now.getMonth(), 1, 12))
+    : TODAY;
+  openForm("task", { date });
 });
 document.querySelector("#weekPlannerList").addEventListener("click", event => {
   const task = event.target.closest("[data-week-task-id]");
@@ -3515,6 +3671,10 @@ document.querySelector("#defaultShiftHours").addEventListener("input", event => 
   saveState();
 });
 document.querySelector("#monthEditorGrid").addEventListener("click", event => {
+  if (state.scheduleSkipClick) {
+    state.scheduleSkipClick = false;
+    return;
+  }
   const day = event.target.closest("[data-schedule-date]");
   if (!day) return;
   if (state.monthEditMode) {
@@ -3523,6 +3683,10 @@ document.querySelector("#monthEditorGrid").addEventListener("click", event => {
     showInlineDayInfo(day.dataset.scheduleDate);
   }
 });
+document.querySelector("#monthEditorGrid").addEventListener("pointerdown", beginSchedulePaint);
+document.querySelector("#monthEditorGrid").addEventListener("pointermove", moveSchedulePaint);
+document.querySelector("#monthEditorGrid").addEventListener("pointerup", finishSchedulePaint);
+document.querySelector("#monthEditorGrid").addEventListener("pointercancel", finishSchedulePaint);
 document.querySelector("#fillMonthFromCycle").addEventListener("click", fillMonthFromCycle);
 document.querySelector("[data-close-inline-day]").addEventListener("click", hideInlineDayInfo);
 
@@ -3545,6 +3709,22 @@ document.querySelectorAll("[data-stats-period]").forEach(button => {
     saveState();
     renderStats();
   });
+});
+document.querySelector("#statsPrevMonth").addEventListener("click", () => changeStatsMonth(-1));
+document.querySelector("#statsNextMonth").addEventListener("click", () => changeStatsMonth(1));
+document.querySelector("#hoursRing").closest(".hours-card").addEventListener("pointerdown", event => {
+  if (state.statsPeriod !== "month") return;
+  statsSwipeStart = { pointerId: event.pointerId, x: event.clientX };
+});
+document.querySelector("#hoursRing").closest(".hours-card").addEventListener("pointerup", event => {
+  if (!statsSwipeStart || statsSwipeStart.pointerId !== event.pointerId) return;
+  const distance = event.clientX - statsSwipeStart.x;
+  statsSwipeStart = null;
+  if (Math.abs(distance) < 44) return;
+  changeStatsMonth(distance < 0 ? 1 : -1);
+});
+document.querySelector("#hoursRing").closest(".hours-card").addEventListener("pointercancel", () => {
+  statsSwipeStart = null;
 });
 
 document.querySelector("#dismissCoach").addEventListener("click", () => {
